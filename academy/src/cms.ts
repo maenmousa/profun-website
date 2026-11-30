@@ -8,7 +8,11 @@ export function applyCms(c: Cms | null) {
   if (!c) return
   applyCopy('ac', COPY, c.pages)
   fill(TEAM, c.acTeam, r => ({ name: r.name, role: r.role ?? '', bio: r.bio ?? '', photo: rowImage(r, 800) }))
-  fill(PROJECTS, c.acProject, r => ({ title: r.title, about: r.about ?? '', category: r.category ?? '', location: r.location ?? '', image: rowImage(r, 1200) }))
+  fill(PROJECTS, c.acProject, r => ({
+    title: r.title, about: r.about ?? '', category: r.category ?? '', location: r.location ?? '', image: rowImage(r, 1200),
+    ...(r.body ? { body: String(r.body).split(/\n\s*\n/).map((p: string) => p.trim()).filter(Boolean) } : {}),
+    ...(r.caseSlug ? { caseSlug: r.caseSlug } : {}),
+  }))
   fill(PARTNERS, c.acPartner, r => ({ name: r.name, logo: rowImage(r, 600), color: r.color ?? '#000050', ...(r.big ? { big: true } : {}) }))
   fill(STATS, c.acStat, r => ({ numeric: r.numeric ?? 0, suffix: r.suffix ?? '', label: r.label ?? '', color: r.color ?? '#3985FD', ink: inkFor(r.color) }))
 

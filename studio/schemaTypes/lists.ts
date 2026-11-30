@@ -74,6 +74,8 @@ export const acProject = list('acProject', 'Academy project', [
   defineField({ name: 'location', title: 'Location', type: 'string' }),
   photo(), legacy,
   defineField({ name: 'about', title: 'Short description', type: 'text', rows: 3 }),
+  defineField({ name: 'body', title: 'Case study (opens when the card is clicked)', type: 'text', rows: 10, description: 'Leave an empty line between paragraphs. Leave empty and the card has no case study button.' }),
+  defineField({ name: 'caseSlug', title: 'Matching ProFun case study page (optional)', type: 'string', description: 'The end of the ProFun case study link, e.g. "ferrari-world". Adds a "Full case study on ProFun" link.' }),
 ], { title: 'title', subtitle: 'location' })
 export const acPartner = list('acPartner', 'Academy partner', logoRow, { title: 'name' })
 export const acStat = list('acStat', 'Academy key number', stat, { title: 'label', subtitle: 'suffix' })

@@ -37,11 +37,12 @@ export default function Services() {
 
 // Pointy-top hex grid, positions in units of the hex width.
 // Services sit in the ring around the center; a few ghost cells add texture.
-const RING: [number, number][] = [
-  [0.5, -1], [1, 0], [0.5, 1], [-0.5, 1], [-1, 0],
+const RING_ALL: [number, number][] = [
+  [0.5, -1], [1, 0], [0.5, 1], [-0.5, 1], [-1, 0], [-0.5, -1],
 ]
-// One soft ghost completes the ring around the flare
-const GHOSTS: [number, number][] = [[-0.5, -1]]
+// Up to six services fill the ring; any empty cell becomes a soft ghost
+const RING = RING_ALL
+const GHOSTS: [number, number][] = RING_ALL.slice(Math.min(services.length, 6))
 
 function cellStyle([x, y]: [number, number], delay = 0): React.CSSProperties {
   return {
@@ -75,7 +76,7 @@ function Honeycomb({ inView }: { inView: boolean }) {
 
   // Footer links: scroll to the honeycomb, open it and show the chosen service
   useDeepLink(go => {
-    const i = ['strategy', 'workforce', 'design', 'delivery', 'readiness'].indexOf(go)
+    const i = ['strategy', 'workforce', 'design', 'delivery', 'readiness', 'certification'].indexOf(go)
     if (i < 0) return
     scrolledRef.current = true
     pendingRef.current = i

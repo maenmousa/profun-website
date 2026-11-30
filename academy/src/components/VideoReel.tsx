@@ -58,11 +58,9 @@ export default function VideoReel() {
             <p className="text-[18px] sm:text-[19px] text-[#6B6B65] font-light leading-relaxed max-w-[560px] mb-8">
               {P.learning.experiential_text}
             </p>
-            <ul className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+            <ul className="grid grid-cols-1 gap-3">
               {[
-                ['Realistic scenarios', 'Explore situations your teams encounter on the job.', '#8238EB'],
-                ['Simulations', 'Practice decisions and responses in a supported environment.', '#FC026F'],
-                ['Workplace practice', 'Apply skills within day-to-day operations.', '#00AFDC'],
+                [P.learning.experiential_point_title, P.learning.experiential_point_text, '#8238EB'],
               ].map(([t, d, col]) => (
                 <li key={t} className="exp-chip bg-white px-5 py-4 lg:flex lg:items-start lg:gap-5" style={{ ['--brand' as string]: col }}>
                   <span className="block w-6 h-1 mb-3 lg:mt-3 lg:mb-0 flex-shrink-0" style={{ background: col }} aria-hidden="true" />

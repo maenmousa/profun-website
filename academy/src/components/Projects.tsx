@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type React from 'react'
 import { useInView } from '../hooks/useInView'
 import { PROJECTS as projects } from '../data'
 import { COPY as P } from '../copy'
+import { getLenis } from '../lib/smooth'
 
 
 const revealDelays = [
@@ -19,6 +21,7 @@ const revealDelays = [
 
 export default function Projects() {
   const [openCard, setOpenCard] = useState<number | null>(null)
+  const [caseOpen, setCaseOpen] = useState<number | null>(null)
   const { ref, inView } = useInView()
 
   // Close an open summary when tapping anywhere outside the cards
@@ -187,12 +190,79 @@ export default function Projects() {
               <div className="proj-about grid">
                 <div className="overflow-hidden">
                   <p className="pt-4 mt-4 border-t border-white/20 text-[14px] leading-normal lg:text-[15px] lg:leading-relaxed text-white/90">{project.about}</p>
+                  {project.body && project.body.length > 0 && (
+                    <button
+                      type="button"
+                      onMouseDown={e => e.stopPropagation()}
+                      onClick={() => setCaseOpen(index)}
+                      className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium text-white hover:text-[#F85707] transition-colors"
+                    >
+                      {P.home.projects_case} <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
           </article>
         ))}
       </div>
+      {caseOpen !== null && projects[caseOpen] && <CaseStudy project={projects[caseOpen]} onClose={() => setCaseOpen(null)} />}
     </section>
+  )
+}
+
+/* Case study for a project, opened from its card */
+function CaseStudy({ project, onClose }: { project: (typeof projects)[number]; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const lenis = getLenis()
+    lenis?.stop()
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; lenis?.start() }
+  }, [onClose])
+  // Rendered into <body> so no animated parent can shift it
+  return createPortal(
+    <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-[#0A0A1E]/70 backdrop-blur-sm p-0 sm:p-6" onClick={onClose} role="presentation">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.title}
+        onClick={e => e.stopPropagation()}
+        data-lenis-prevent
+        className="relative w-full max-w-[860px] max-h-[92svh] overflow-y-auto overscroll-contain bg-white shadow-[0_40px_80px_-30px_rgba(0,0,40,0.6)]"
+      >
+        <div className="relative aspect-[16/8] bg-[#111110]">
+          <img src={project.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute right-4 top-4 w-10 h-10 rounded-full bg-black/45 text-white border border-white/40 flex items-center justify-center hover:bg-white hover:text-[#000050] transition-colors"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+          </button>
+          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+            <p className="text-[13px] font-medium text-white bg-black/45 inline-block px-2.5 py-[6px] mb-3">{project.category}</p>
+            <h3 className="font-serif text-[clamp(28px,3.4vw,44px)] leading-[1.05] text-white">{project.title}</h3>
+            {project.location && <p className="mt-2 text-[15px] text-white/70 font-light">{project.location}</p>}
+          </div>
+        </div>
+        <div className="p-6 sm:p-10 space-y-4 text-[17px] text-[#1C1C1A] font-light leading-relaxed">
+          {project.body?.map((p, i) => <p key={i}>{p}</p>)}
+          {project.caseSlug && (
+            <a href={`../profun/index.html#/work/${project.caseSlug}`} className="inline-flex items-center gap-2 pt-2 text-[15px] font-medium text-[#F85707] hover:gap-3 transition-all">
+              {P.home.projects_case_full} <span aria-hidden="true">&rarr;</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body,
   )
 }

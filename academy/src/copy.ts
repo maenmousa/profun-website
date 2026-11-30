@@ -7,12 +7,14 @@ import type { Copy } from '../../shared/copy'
 export const COPY = {
   home: {
     hero_title: "Training the people\nbehind the world's\ngreatest experiences.",
-    hero_text: "Tailored learning and capability development for the attractions industry.",
+    hero_text: "Tailored learning, certification and capability development for the attractions industry.",
     hero_button1: "Explore our services",
     hero_button2: "Start a conversation",
     projects_eyebrow: "Featured Work",
     projects_title: "Projects at a glance",
     projects_hint: "Drag to explore",
+    projects_case: "Read the case study",
+    projects_case_full: "Full case study on ProFun",
     quote_text: "Training for operators,\nby operators.",
     quote_name: "The ProFun Academy",
     quote_role: "A division of ProFun, operating since 1980",
@@ -55,6 +57,8 @@ export const COPY = {
     experiential_eyebrow: "Experiential Learning",
     experiential_title: "Practical experience.\nLasting application.",
     experiential_text: "Through realistic scenarios, simulations, and workplace practice, your teams connect knowledge to their roles and build the confidence to apply it.",
+    experiential_point_title: "Scenarios, simulations and workplace practice",
+    experiential_point_text: "Realistic situations your teams face on the job, practiced in a supported setting and applied in day-to-day operations.",
     experiential_image: "./learning-experiential-v2.jpg",
     formats_eyebrow: "Delivery Formats",
     formats_title: "The right format for your team.",
@@ -71,7 +75,7 @@ export const COPY = {
   team: {
     head_eyebrow: "Leadership",
     head_title: "The people who lead our practice",
-    head_text: "ProFun's senior team combines academic rigor with extensive hands-on experience across every discipline relevant to the leisure and attractions industry.",
+    head_text: "ProFun's senior team brings decades of hands-on operating experience across every discipline in the leisure and attractions industry. We train as operators, not academics.",
 
     seo_title: "Team | The ProFun Academy",
     seo_description: "The people who lead the ProFun Academy.",  },
@@ -87,12 +91,13 @@ export const COPY = {
     form_text: "Fill in the form and our team will get back to you.",
 
     form_endpoint: "",
+    phone_label: "Phone",
     done_title: "Thank you",
     done_text: "Your message has been sent. The Academy team will get back to you shortly.",
     seo_title: "Contact | The ProFun Academy",
     seo_description: "Tell us about your team and we will shape the right learning approach with you.",  },
   footer: {
-    tagline: "Tailored learning and capability development for the attractions industry. Riyadh, Kingdom of Saudi Arabia.",
+    tagline: "Tailored learning, certification and capability development for the attractions industry. Riyadh, Kingdom of Saudi Arabia.",
     follow_label: "Follow the Academy",
     linkedin_url: "https://www.linkedin.com/company/the-profun-academy/",
     facebook_url: "https://www.facebook.com/profunacademy",

@@ -2,8 +2,16 @@ import { useState } from 'react'
 import { COPY as P } from '../copy'
 import { sendMessage } from '../../../shared/form'
 
+// Country codes for the phone field (Saudi Arabia first)
+const COUNTRY_CODES: [string, string][] = [
+  ['+966', 'SA'], ['+971', 'AE'], ['+973', 'BH'], ['+974', 'QA'], ['+965', 'KW'], ['+968', 'OM'], ['+962', 'JO'], ['+20', 'EG'],
+  ['+961', 'LB'], ['+212', 'MA'], ['+90', 'TR'], ['+1', 'US'], ['+1', 'CA'], ['+44', 'GB'], ['+33', 'FR'], ['+49', 'DE'], ['+39', 'IT'],
+  ['+34', 'ES'], ['+31', 'NL'], ['+41', 'CH'], ['+61', 'AU'], ['+64', 'NZ'], ['+91', 'IN'], ['+92', 'PK'], ['+63', 'PH'], ['+60', 'MY'],
+  ['+65', 'SG'], ['+66', 'TH'], ['+86', 'CN'], ['+852', 'HK'], ['+81', 'JP'], ['+82', 'KR'], ['+27', 'ZA'], ['+234', 'NG'], ['+254', 'KE'], ['+55', 'BR'], ['+52', 'MX'],
+]
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', organization: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', organization: '', email: '', code: '+966', phone: '', message: '' })
   const [sent, setSent] = useState<false | 'sent' | 'mail'>(false)
   const [sending, setSending] = useState(false)
 
@@ -92,6 +100,7 @@ export default function Contact() {
                     />
                   </div>
                 </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-[15px] font-medium text-[#000050] mb-2.5">
                     Email address
@@ -104,6 +113,32 @@ export default function Contact() {
                     className="w-full bg-[#F4F3F0] border border-transparent px-5 py-4 text-[17px] text-[#1C1C1A] placeholder:text-[#A8A59F] focus:outline-none focus:bg-white focus:border-[#000050] transition-colors duration-200"
                     placeholder="your@email.com"
                   />
+                </div>
+                <div>
+                  <label htmlFor="ac-phone" className="block text-[15px] font-medium text-[#000050] mb-2.5">
+                    {P.contact.phone_label}
+                  </label>
+                  <div className="flex gap-2">
+                    <select
+                      aria-label="Country code"
+                      value={form.code}
+                      onChange={(e) => setForm({ ...form, code: e.target.value })}
+                      className="w-[118px] shrink-0 bg-[#F4F3F0] border border-transparent px-3 py-4 text-[17px] text-[#1C1C1A] focus:outline-none focus:bg-white focus:border-[#000050] transition-colors duration-200"
+                    >
+                      {COUNTRY_CODES.map(([c, n]) => <option key={c + n} value={c}>{n} {c}</option>)}
+                    </select>
+                    <input
+                      id="ac-phone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel-national"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value.replace(/[^\d\s()-]/g, '') })}
+                      className="min-w-0 flex-1 bg-[#F4F3F0] border border-transparent px-5 py-4 text-[17px] text-[#1C1C1A] placeholder:text-[#A8A59F] focus:outline-none focus:bg-white focus:border-[#000050] transition-colors duration-200"
+                      placeholder="50 123 4567"
+                    />
+                  </div>
+                </div>
                 </div>
                 <div>
                   <label className="block text-[15px] font-medium text-[#000050] mb-2.5">

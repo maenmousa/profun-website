@@ -69,7 +69,7 @@ const SETS: { title: string; docs: () => Doc[] }[] = [
     }))) },
   { title: 'Academy: What sets us apart', docs: () => ranked(VALUES.map(x => ({ _id: `acValue-${slug(x.title)}`, _type: 'acValue', title: x.title, desc: x.desc, color: x.color }))) },
   { title: 'Academy: Team', docs: () => ranked(AC_TEAM.map(t => ({ _id: `acTeam-${slug(t.name)}`, _type: 'acTeam', name: t.name, role: t.role, bio: t.bio, legacyImage: t.photo }))) },
-  { title: 'Academy: Projects', docs: () => ranked(PROJECTS.map(p => ({ _id: `acProject-${slug(p.title)}`, _type: 'acProject', title: p.title, category: p.category, location: p.location, about: p.about, legacyImage: p.image }))) },
+  { title: 'Academy: Projects', docs: () => ranked(PROJECTS.map(p => ({ _id: `acProject-${slug(p.title)}`, _type: 'acProject', title: p.title, category: p.category, location: p.location, about: p.about, legacyImage: p.image, ...(p.body ? { body: p.body.join('\n\n') } : {}), ...(p.caseSlug ? { caseSlug: p.caseSlug } : {}) }))) },
   { title: 'Academy: Partners', docs: () => ranked(PARTNERS.map(p => ({ _id: `acPartner-${slug(p.name)}`, _type: 'acPartner', name: p.name, color: p.color, big: !!p.big, legacyImage: p.logo }))) },
   { title: 'Academy: Key numbers', docs: () => ranked(AC_STATS.map((s, i) => ({ _id: `acStat-${i + 1}`, _type: 'acStat', numeric: s.numeric, suffix: s.suffix, label: s.label, color: s.color }))) },
 ]

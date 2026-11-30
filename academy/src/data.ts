@@ -108,7 +108,7 @@ export const TEAM: { name: string; photo: string; role: string; bio: string }[] 
   },
 ]
 
-export const PROJECTS: { title: string; about: string; category: string; location: string; image: string }[] = [
+export const PROJECTS: { title: string; about: string; category: string; location: string; image: string; body?: string[]; caseSlug?: string }[] = [
   {
     title: 'Grand Hyatt Dubai Waterpark',
     about: "A resort waterpark in the heart of Dubai, with slides, pools and water play for the whole family.",
@@ -122,6 +122,8 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     category: 'Leisure Destination',
     location: 'Riyadh, Saudi Arabia',
     image: './qiddiya-entertainment-city-card.jpg',
+    caseSlug: 'qiddiya',
+    body: ["Qiddiya is set to be the entertainment, sports, and cultural capital of Saudi Arabia as a destination offering a range of immersive experiences and attractions and memorable moments. The development is being built around five cornerstones: Parks & Attractions, Sports & Wellness, Motion & Mobility, Arts & Culture, and Nature & Environment.", "ProFun is supporting the development of numerous confidential entertainment assets, which include multiple theme parks, water parks, cultural, e-gaming, sports, location based entertainment, whitewater rafting, surf park, and sports venues. ProFun also completed an extensive regional and global benchmarking exercise of various attractions’ financial performance and ride mix."],
   },
   {
     title: 'Ferrari World Abu Dhabi',
@@ -129,6 +131,8 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     category: 'Commercial Attraction',
     location: 'Abu Dhabi, UAE',
     image: './ferrari-world-abu-dhabi-card.jpg',
+    caseSlug: 'ferrari-world',
+    body: ["The first Ferrari brand theme park is located on Yas Island in the United Arab Emirates. As one of the world’s largest indoor year-round theme parks it has 24+ themed attractions including the F1 coaster, which is the world’s fastest rollercoaster.", "ProFun was heavily involved in the planning, opening, and operation of this 1.5 billion dollar project. To deliver a world-class attraction, ProFun established an operating company, Miral Experiences*, and relocated 10 senior level executives with international experience to guide teams in the areas of ride and show operations, finance, marketing, communication, sales, food & beverage, retail, admissions, and human resources. ProFun operated this iconic theme park until mid 2011 while significantly exceeding the owner’s original financial expectations and winning numerous tourism awards.", "*Miral Experiences was previously called Farah Leisure Parks Management (FLPM). FLPM was a joint venture company established between ALDAR Properties and ProFun for the purposes of setting up and operating the Yas Island attraction projects."],
   },
   {
     title: 'Doha Quest',
@@ -136,6 +140,8 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     category: 'Commercial Attraction',
     location: 'Doha, Qatar',
     image: './doha-quest-card.jpg',
+    caseSlug: 'quest',
+    body: ["Doha Oasis Quest, the “Crown Jewel” of the development, is an indoor theme park located in the heart of Musheireb, State of Qatar. Quest is comprised of 22 attractions, featuring a mix of 7 thrill based, 8 family oriented, and 7 kid focused attractions that opened in 2021. The park is the anchor tenant for a major new development that features a Banyan Tree luxury hotel and residential apartments, a three-story Printemps shopping mall, and a state-of-the-art VOX cinema.", "ProFun was involved in the planning and operation of the project and opened the project in 2021. Our team relocated five senior level executives with international experience to guide the setup of the operation of the park and to hire and train teams in the areas of ride & show operations, finance, marketing, communication, sales, food & beverage, retail, admissions, and human resources."],
   },
   {
     title: 'Merdeka 118',
@@ -150,6 +156,8 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     category: 'Expositions & Mega-Events',
     location: 'Dubai, UAE',
     image: './expo-2020-dubai-card.jpg',
+    caseSlug: 'dubai-world-expo-2020',
+    body: ["Opened to the general public on October 1, 2021, Expo 2020 Dubai ran through March 31, 2022. Hosted in Dubai South across a 438-hectare site, the Expo brought together 192 participating countries under the theme “Connecting Minds, Creating the Future.” The event welcomed more than 24 million visits and served as a global platform for innovation, sustainability, mobility, and opportunity, while laying the foundation for the long-term legacy district now known as Expo City Dubai.", "ProFun’s involvement in Expo 2020 Dubai was during the early concept development phase. Working alongside Thinkwell, the concept master planner, ProFun provided operational input and insight based on prior World Expo and large-scale event experience. Our role focused on contributing operational perspective to the master planning process, including guest flow, capacity planning considerations, operational zoning, back-of-house planning, and long-term legacy functionality, helping to align the creative vision with practical operational realities."],
   },
   {
     title: 'Makkah Clock Royal Tower',
@@ -157,6 +165,8 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     category: 'Science & Culture',
     location: 'Makkah, Kingdom of Saudi Arabia',
     image: './makkah-clock-royal-tower-card.jpg',
+    caseSlug: 'makkah-clock-tower',
+    body: ["ProFun worked in Jeddah providing culturally sensitive start-up support for a unique world-class interactive and educational facility at the top of one of the world’s tallest buildings, in the holy city of Makkah. ProFun was retained to provide practical pre-opening support to the King Abdullah Center for Crescent Observation and Astronomy, a facility that hosts a world-class journey of science and knowledge.", "ProFun provided pre-opening business planning, development of facility standard operating procedures, recruitment support, and the design and delivery of training programs."],
   },
   {
     title: 'Natural History Museum',
@@ -164,6 +174,8 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     category: 'Science & Culture',
     location: 'Los Angeles, USA',
     image: './natural-history-museum-los-angeles-card.jpg',
+    caseSlug: 'nat-history-la',
+    body: ["The Natural History Museum of Los Angeles County (NHM) underwent a major expansion to assist the museum in realizing its mission to inspire wonder, discovery and responsibility for our natural and cultural worlds. One of NHM’s goals is to grow attendance to record levels during these years of expansion and sustain a higher attendance level for future years.", "ProFun has conducted several assignments for the Natural History Museum to assist with their expansion plans. ProFun began with a complete analysis of the museum’s history, market, attendance, and comparables, and developed design day and supply side models resulting in an operational business plan. All these elements were considered with review and input for the master plan. Work was also done on visitor segments, marketing, and sales programs to maximize attendance. ProFun also developed a tour and travel group sales program for the Museum. A separate study focused on special exhibit opportunities, while yet another developed and implemented a Visitor Services Training program.", "The Page Museum is an L.A. icon located in Hancock Park at the famous La Brea Tar Pits. After the bones of the Ice Age creatures are excavated from the Tar Pits outside, they are brought inside the Page Museum, where the best fossils are on display. ProFun assisted the Page with a historical review of their attendance, visitor experience observations and a capacity analysis of the current museum and programming."],
   },
   {
     title: 'Dubai Parks & Resorts',
@@ -171,6 +183,8 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     category: 'Commercial Attraction',
     location: 'Dubai, UAE',
     image: './dubai-parks-resorts-card.jpg',
+    caseSlug: 'dubai-parks-and-resorts-2',
+    body: ["Dubai Parks and Resorts is the Middle East’s largest integrated leisure and theme park destination. The development consists of three theme parks and one waterpark. The entire resort is located on an area of over 25 million square feet and features more than one hundred rides and attractions.", "During the initial development of the resort, ProFun was asked to report on the current options relating to admission and access control systems. The study discussed the current admissions, food & beverage, and retail systems available in local Middle Eastern markets. ProFun was also asked to research and discuss options for having the final adopted system able to integrate with the surrounding resort hotel properties and allow visitors to make purchases in the parks using their room accounts.", "ProFun delivered a comprehensive analysis report relating to the admission, retail and food & beverage systems available at the resort along with a discussion of each system, highlighting their strengths and weaknesses. In addition to scrutinizing the potential POS systems that could be implemented, ProFun also assessed the additional support and back-of-house needs of any system that was adopted."],
   },
 ]
 
@@ -195,11 +209,10 @@ export const VALUES: { title: string; desc: string; color: string }[] = [
   { title: 'Shaped by operational experience', desc: 'Learning shaped by attractions professionals who understand the realities of opening, operating, and leading visitor experiences.', color: '#3985FD' },
   { title: 'Practical learning, real-world application', desc: 'Scenarios, simulations, and practical activities connect learning to the workplace, with on-site delivery where the brief requires it.', color: '#15D2A4' },
   { title: 'Built around each role', desc: 'Programs tailored to specific responsibilities and career stages, from frontline operations to management and leadership.', color: '#99CA32' },
-  { title: 'Culturally grounded, in design and delivery', desc: 'Learning shaped around local cultures, values, and workplace expectations, with delivery that connects with diverse teams across regions.', color: '#FFCA03' },
-  { title: 'Learning that speaks your team\u2019s language', desc: 'Programs delivered in Arabic, English, and other languages to suit your workforce, helping participants understand, engage, and apply their learning.', color: '#FC026F' },
+  { title: 'Culturally grounded, in your team\u2019s language', desc: 'Learning shaped around local cultures and workplace expectations, delivered in Arabic, English, and other languages to suit your workforce.', color: '#FFCA03' },
   { title: 'From frontline to senior leadership', desc: 'Development that supports capability at every level, helping organizations prepare teams, strengthen managers, and develop leaders.', color: '#8238EB' },
-  { title: 'Capability that stays with your team', desc: 'On-site coaching and train-the-trainer options help your people reinforce learning and sustain standards over time.', color: '#00AFDC' },
-  { title: 'Recognized training and specialist partnerships', desc: 'Programs supported by recognized accreditations, certifications, and specialist partnerships, with the applicable recognition specified for each program.', color: '#F85707' },
+  { title: 'Train-the-Trainer, built in', desc: 'We train your trainers and coach them on site, so your own people can deliver and sustain standards over time.', color: '#00AFDC' },
+  { title: 'Recognized certification and partners', desc: 'Accredited certification through specialist partners such as Ellis & Associates.', color: '#F85707' },
 ]
 
 export const SERVICES: { short: string; title: string; desc: string; color: string }[] = [
@@ -233,6 +246,12 @@ export const SERVICES: { short: string; title: string; desc: string; color: stri
     desc: 'Prepare teams for opening through role-specific training, operational simulations, and readiness assessments.',
     color: '#F85707',
   },
+  {
+    short: 'Certification',
+    title: 'Accredited Training and Certification',
+    desc: 'Industry-recognized certification through accredited partners such as Ellis & Associates, from first aid and CPR to ride and aquatic operations.',
+    color: '#15D2A4',
+  },
 ]
 
 export const FORMATS: { id: string; color: string; label: string; title: string; desc: string; tags: string[]; image: string; pos: string }[] = [
@@ -262,7 +281,7 @@ export const FORMATS: { id: string; color: string; label: string; title: string;
     label: 'eLearning',
     title: 'eLearning.',
     desc: 'Self-paced digital learning that helps employees build knowledge and reinforce skills, with language options and progress tracking based on program requirements.',
-    tags: ['SCORM Modules', 'Microlearning', 'Video-Based Learning', 'Knowledge Assessments'],
+    tags: ['Video-Based Learning', 'Knowledge Assessments'],
     image: './academy-elearning.jpg',
     pos: '50% 45%',
   },
@@ -285,11 +304,11 @@ export const TAILORED: Program[] = [
   {
     category: 'Tailored Training Programs',
     title: 'The ProFun Academy',
-    desc: 'Tailored training across every part of an attraction, shaped around your people, culture and operations.',
+    desc: 'Featured topics from our tailored training. Every program is built around your people, culture and operations, so these are examples, not a fixed list.',
     image: './training-programs-v2.jpg',
     pos: '50% 35%',
     color: '#8238EB',
-    label: 'Explore program areas',
+    label: 'Explore featured topics',
     items: [
       { name: 'Leadership & Management', color: '#3985FD', subs: ['Policy & Procedure Development Across All Departments', 'Leadership Development & Capability Building', 'Keynote Speakers', 'Revenue & Financial Management'] },
       { name: 'Industry Experience', color: '#E0A800', subs: ['Global Benchmarking', 'Facility Tours', 'Industry Networking & Association', 'International Study & Exposure Trips'] },
@@ -316,6 +335,6 @@ export const ACCREDITED: Program[] = [
     image: './ellis-first-aid.jpg',
     color: '#00AFDC',
     label: 'Explore courses',
-    items: ['CPR & First Aid', 'Preventing Bloodborne & Airborne Pathogens', 'Supplemental Oxygen Support', 'Active Shooter Assailant Safety', 'Attraction Operator', 'Water Slide Dispatch Operator', 'International Lifeguard Training Program', 'vanGUARD Aquatics Leadership', 'Water Safety Plus', 'Jeff Ellis Swimming', 'Train the Trainer'],
+    items: ['CPR & First Aid', 'Preventing Bloodborne & Airborne Pathogens', 'Supplemental Oxygen Support', 'Active Shooter Assailant Safety', 'Attraction Operator', 'Ride Operator Training', 'Water Slide Dispatch Operator', 'International Lifeguard Training Program', 'vanGUARD Aquatics Leadership', 'Water Safety Plus', 'Jeff Ellis Swimming', 'Train the Trainer'],
   },
 ]

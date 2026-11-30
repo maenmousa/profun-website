@@ -34,7 +34,7 @@ const cols: { title: string; links: [string, string][] }[] = [
     links: [
       ['Strategy', '/services?go=strategy'], ['Workforce', '/services?go=workforce'],
       ['Content Design', '/services?go=design'], ['Facilitation', '/services?go=delivery'],
-      ['Readiness', '/services?go=readiness'],
+      ['Readiness', '/services?go=readiness'], ['Certification', '/services?go=certification'],
     ],
   },
   {
