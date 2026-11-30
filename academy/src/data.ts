@@ -115,6 +115,7 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     category: 'Commercial Attraction',
     location: 'Dubai, UAE',
     image: './grand-hyatt-waterpark-card.jpg',
+    body: ["Set within one of Dubai's best-known resort destinations, the Grand Hyatt Dubai Waterpark brings slides, pools and water play together for hotel guests and day visitors alike.", "ProFun Academy supported the park's team with tailored training focused on guest safety, attraction operations and service standards, helping staff deliver a consistent, confident experience from the first guest of the day to the last."],
   },
   {
     title: 'Qiddiya City',
@@ -149,6 +150,7 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     category: 'Commercial Attraction',
     location: 'Kuala Lumpur, Malaysia',
     image: './merdeka-118-card.jpg',
+    body: ["Merdeka 118 is Malaysia's tallest tower and home to The View at 118, one of the highest observation decks in the world and a landmark visitor experience in the heart of Kuala Lumpur.", "ProFun Academy supported the attraction's operating team with tailored training in guest experience, operational readiness and service delivery, preparing frontline teams to welcome visitors to one of the region's most iconic destinations."],
   },
   {
     title: 'Expo 2020',
