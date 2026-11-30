@@ -59,9 +59,9 @@ export default function Hero() {
           loop
           playsInline
           preload="auto"
-          poster={small ? './hero-academy-v3-poster-720.jpg' : './hero-academy-v3-poster.jpg'}
+          poster={small ? './hero-academy-v4-poster-720.jpg' : './hero-academy-v4-poster.jpg'}
         >
-          <source src={small ? './hero-academy-v3-720.mp4' : './hero-academy-v3.mp4'} type="video/mp4" />
+          <source src={small ? './hero-academy-v4-720.mp4' : './hero-academy-v4.mp4'} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1A]/42 via-[#1C1C1A]/15 to-[#1C1C1A]/22" />
         <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 52%, rgba(28,28,26,0.34), transparent 70%)' }} aria-hidden="true" />

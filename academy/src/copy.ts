@@ -28,7 +28,7 @@ export const COPY = {
 
     seo_title: "The ProFun Academy | Training for the Attractions Industry",
     seo_description: "The ProFun Academy delivers tailored and accredited training for the attractions industry, from frontline teams to senior leaders. Based in Riyadh, Kingdom of Saudi Arabia.",
-    seo_image: "./hero-academy-v3-poster.jpg",  },
+    seo_image: "./hero-academy-v4-poster.jpg",  },
   about: {
     intro_eyebrow: "About the Academy",
     intro_title: "Training the people behind\nthe world’s greatest experiences.",
