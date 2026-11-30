@@ -1,5 +1,6 @@
 import { loadCms, fill, rowImage, inkFor, nestedImage, type Cms } from '../../shared/cms'
-import { applyCopy, pageTypes } from '../../shared/copy'
+import { applyCopy, applyShow, showType, pageTypes } from '../../shared/copy'
+import { SHOW, SHOW_FIELDS } from './show'
 import { HERO_SLIDES, OFFICES, FEATURED, CLIENTS, HOME_CLIENTS, AFFILIATIONS, STATS, SECTORS, SERVICES, CASE_STUDIES, type SectorId, type RegionId } from './data'
 import { CASE_DETAIL } from './content'
 import { TEAM_LIST } from './team'
@@ -19,6 +20,7 @@ const paras = (t?: string) => (t ? t.split(/\n\s*\n/).map(p => p.trim()).filter(
 export function applyCms(c: Cms | null) {
   if (!c) return
   applyCopy('pf', COPY, c.pages)
+  applyShow('pf', SHOW, SHOW_FIELDS, c.pages)
   const slides = c.pages?.find(d => d._type === 'pf_home')?.hero_slides as any[] | undefined
   if (slides?.length) {
     const ok = slides.map(i => ({ desktop: nestedImage(i, '', 2400), mobile: nestedImage(i, '', 1000), hs: i?.hotspot })).filter(x => x.desktop)
@@ -54,4 +56,4 @@ export function applyCms(c: Cms | null) {
   }
 }
 
-export const loadAndApplyCms = () => loadCms(1500, pageTypes('pf', COPY)).then(applyCms)
+export const loadAndApplyCms = () => loadCms(1500, [...pageTypes('pf', COPY), showType('pf')]).then(applyCms)

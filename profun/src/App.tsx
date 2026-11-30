@@ -10,6 +10,7 @@ import Services from './components/Services'
 import { Intro, SectorsGrid, AcademyBand, ClientsStrip } from './components/HomeSections'
 import Footer from './components/Footer'
 import { COPY } from './copy'
+import { SHOW } from './show'
 import { setMeta } from '../../shared/seo'
 import { CASE_DETAIL } from './content'
 
@@ -123,13 +124,13 @@ function Home() {
   return (
     <Layout inner={false}>
       <Hero />
-      <Stats />
-      <Intro />
-      <SectorsGrid />
-      <Services />
-      <Projects />
-      <AcademyBand />
-      <ClientsStrip />
+      {SHOW.home_stats !== false && <Stats />}
+      {SHOW.home_intro !== false && <Intro />}
+      {SHOW.home_sectors !== false && <SectorsGrid />}
+      {SHOW.home_services !== false && <Services />}
+      {SHOW.home_projects !== false && <Projects />}
+      {SHOW.home_academy !== false && <AcademyBand />}
+      {SHOW.home_clients !== false && <ClientsStrip />}
     </Layout>
   )
 }

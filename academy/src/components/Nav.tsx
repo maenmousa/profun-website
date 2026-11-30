@@ -1,16 +1,18 @@
+import { SHOW } from '../show'
+import { COPY as P } from '../copy'
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ProfileSwitch } from './ProfileSwitch'
 
-export const PAGES: [string, string][] = [
-  ['About', '/about'],
-  ['Services', '/services'],
-  ['Programs', '/programs'],
-  ['Projects', '/projects'],
-  ['Team', '/team'],
-  ['News', '/news'],
-  ['Contact', '/contact'],
-]
+export const PAGES: [string, string][] = ([
+  [P.menu.about_label, '/about', 'about'],
+  [P.menu.services_label, '/services', 'services'],
+  [P.menu.programs_label, '/programs', 'programs'],
+  [P.menu.projects_label, '/projects', 'projects'],
+  [P.menu.team_label, '/team', 'team'],
+  [P.menu.news_label, '/news', 'news'],
+  [P.menu.contact_label, '/contact', 'contact'],
+] as [string, string, string][]).filter(([, , k]) => SHOW[`menu_${k}`] !== false).map(([l, to]) => [l, to])
 
 /*
   Three-column stable grid.

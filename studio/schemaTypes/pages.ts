@@ -1,5 +1,7 @@
 import { defineField, defineType } from 'sanity'
-import { isImageKey, docType, type Copy } from '../../shared/copy'
+import { isImageKey, isVideoKey, docType, showType, type Copy } from '../../shared/copy'
+import { SHOW_FIELDS as PF_SHOW } from '../../profun/src/show'
+import { SHOW_FIELDS as AC_SHOW } from '../../academy/src/show'
 import { COPY as PF_COPY } from '../../profun/src/copy'
 import { COPY as AC_COPY } from '../../academy/src/copy'
 
@@ -11,13 +13,13 @@ const human = (s: string) => s.replace(/_/g, ' ').replace(/(\d+)/g, ' $1').repla
 const SECTION: Record<string, string> = {
   hero: 'Top of page (hero)', intro: 'Introduction', head: 'Page heading', projects: 'Featured projects', sectors: 'Sectors',
   academy: 'ProFun Academy', clients: 'Clients', quality: 'Commitment to quality', affiliations: 'Affiliations', cases: 'Case studies',
-  sent: 'After sending (email app)', done: 'After sending (form)', seo: 'Google and link previews', quote: 'Quote band', partners: 'Partners', iaapa: 'IAAPA recognition', values: 'What sets us apart', experiential: 'Experiential learning', formats: 'Delivery formats', location: 'Location', email: 'Email', linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', x: 'X (Twitter)', follow: 'Social links', tagline: 'Tagline', form: 'Contact form', careers: 'Careers', training: 'Training', services: 'Services',
+  sent: 'After sending (email app)', done: 'After sending (form)', seo: 'Google and link previews', quote: 'Quote band', partners: 'Partners', iaapa: 'IAAPA recognition', values: 'What sets us apart', experiential: 'Experiential learning', formats: 'Delivery formats', location: 'Location', email: 'Email', linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', x: 'X (Twitter)', follow: 'Social links', tagline: 'Tagline', form: 'Contact form', careers: 'Careers', training: 'Training', services: 'Services', field: 'Contact form fields', menu: 'Menu labels', media: 'Media inquiries box', case: 'Case study pages', related: 'Related work (case study pages)',
 }
 const FIELD: Record<string, string> = { endpoint: 'Form address (from Formspree)', email: 'Email address', eyebrow: 'Small heading above the title', title: 'Title', text: 'Text', link: 'Link text', button: 'Button text', caption: 'Photo caption', note: 'Small print' }
 
 export const PAGE_TITLES: Record<string, string> = {
   home: 'Home', services: 'Services (header and intro)', about: 'About', sectors: 'Sectors page', work: 'Our Work page',
-  team: 'People page', contact: 'Contact', footer: 'Footer', learning: 'Learning (on Services page)', programs: 'Programs page', news: 'News page', projects: 'Projects page',
+  team: 'People page', contact: 'Contact', footer: 'Footer', learning: 'Learning (on Services page)', programs: 'Programs page', news: 'News page', projects: 'Projects page', menu: 'Menu',
 }
 
 function pageDoc(site: string, page: string, defaults: Record<string, string>, title: string) {
@@ -31,19 +33,21 @@ function pageDoc(site: string, page: string, defaults: Record<string, string>, t
       const [section, ...rest] = key.split('_')
       const tail = rest.join('_')
       const base = tail.replace(/\d+$/, '')
-      const label = (FIELD[base] ? FIELD[base] + (tail.match(/\d+$/)?.[0] ? ` ${tail.match(/\d+$/)![0]}` : '') : human(tail)) || human(key)
+      const label = (/_hint$/.test(tail) ? human(tail.replace(/_hint$/, '')) + ' (gray example text)' : FIELD[base] ? FIELD[base] + (tail.match(/\d+$/)?.[0] ? ` ${tail.match(/\d+$/)![0]}` : '') : human(tail)) || human(key)
+      if (isVideoKey(key)) return defineField({ name: key, title: 'Background video', type: 'file', fieldset: section, options: { accept: 'video/mp4' }, description: 'MP4, 1920 × 1080, no sound, ideally under 8 MB. Leave empty to keep the current video.' })
+      if (key === 'hero_image' && site === 'ac') return defineField({ name: key, title: 'Video still (shows while the video loads)', type: 'image', fieldset: section, description: 'A frame from the video. Leave empty to keep the current one.' })
       if (isImageKey(key)) {
         if (key === 'seo_image') return defineField({ name: key, title: 'Link preview image', type: 'image', fieldset: section, description: 'Shown when the site is shared on WhatsApp, LinkedIn and others. 1200 × 630 works best. Updates after the next site update.' })
         return defineField({ name: key, title: label.replace(/^Image/, 'Photo'), type: 'image', fieldset: section, options: { hotspot: true }, description: 'Leave empty to keep the current photo.' })
       }
       const long = def.length > 80 || def.includes('\n')
       return defineField({
-        name: key, title: label, type: long ? 'text' : 'string', fieldset: section,
+        name: key, title: label, type: long ? 'text' : 'string', fieldset: section, ...(def ? { placeholder: def.replace(/\n/g, ' / ') } : {}),
         ...(long ? { rows: def.includes('\n') ? Math.min(4, def.split('\n').length + 1) : 4 } : {}),
         description: key === 'contact_form_endpoint' || key === 'form_endpoint'
           ? 'Paste the form link from Formspree (https://formspree.io/f/...). Messages then go straight to the inbox. Leave empty to open the visitor’s email app instead.'
           : key.startsWith('seo_') ? 'Shown in Google results and browser tabs.'
-          : def.includes('\n') ? 'Each line starts on a new row. Leave empty to keep the current text.' : 'Leave empty to keep the current text.',
+          : def.includes('\n') ? 'Each line starts on a new row. Gray text is what the site shows now.' : 'Gray text is what the site shows now. Type to change it.',
       })
     }),
     preview: { prepare: () => ({ title }) },
@@ -77,4 +81,17 @@ export const landing = defineType({
   preview: { prepare: () => ({ title: 'Landing page' }) },
 })
 
-export const pageTypes = [...pfPages, ...acPages, landing]
+// Switches that hide a section or menu item
+const showDoc = (site: string, fields: Record<string, string>) => defineType({
+  name: showType(site), title: 'Show or hide sections', type: 'document',
+  fieldsets: [{ name: 'menu', title: 'Menu items' }, { name: 'sections', title: 'Page sections' }],
+  fields: Object.entries(fields).map(([name, title]) => defineField({
+    name, title: title.replace(/^Menu: /, ''), type: 'boolean', initialValue: true, fieldset: name.startsWith('menu_') ? 'menu' : 'sections',
+    description: name.startsWith('menu_') ? 'Off removes it from the top menu. The page still works from other links.' : 'Off hides this section. Its content stays saved.',
+  })),
+  preview: { prepare: () => ({ title: 'Show or hide sections' }) },
+})
+export const pfShow = showDoc('pf', PF_SHOW)
+export const acShow = showDoc('ac', AC_SHOW)
+
+export const pageTypes = [...pfPages, ...acPages, landing, pfShow, acShow]

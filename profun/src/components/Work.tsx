@@ -118,9 +118,9 @@ export function ClientsFilter() {
               ))}
             </Dropdown>
             <label className="relative flex-1 min-w-[180px] sm:max-w-[300px] sm:ml-auto">
-              <span className="sr-only">Search clients</span>
+              <span className="sr-only">{P.work.clients_search}</span>
               <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6B6B65]" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.25" stroke="currentColor" strokeWidth="1.4" /><path d="M11 11l3.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
-              <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search clients" className="w-full h-12 pl-11 pr-4 bg-white border border-[#D4D2CC] text-[15px] text-[#1C1C1A] placeholder:text-[#A8A59F] focus:outline-none focus:border-[#000050]" />
+              <input value={query} onChange={e => setQuery(e.target.value)} placeholder={P.work.clients_search} className="w-full h-12 pl-11 pr-4 bg-white border border-[#D4D2CC] text-[15px] text-[#1C1C1A] placeholder:text-[#A8A59F] focus:outline-none focus:border-[#000050]" />
             </label>
           </div>
           <p className="mt-3 text-[14px] text-[#6B6B65]" aria-live="polite">
@@ -150,7 +150,7 @@ export function ClientsFilter() {
             </ul>
           ) : (
             <div className="bg-white border border-[#E2E0DB] p-10 text-center">
-              <p className="text-[18px] text-[#6B6B65] font-light">No clients match these filters.</p>
+              <p className="text-[18px] text-[#6B6B65] font-light">{P.work.clients_empty}</p>
             </div>
           )}
         </div>
@@ -284,8 +284,8 @@ function CaseStudy({ slug }: { slug: string }) {
 
   if (idx < 0 || !prev || !next) return (
     <section className="bg-[#F9F8F6] px-6 sm:px-12 py-24 text-center">
-      <p className="text-[19px] text-[#6B6B65] font-light mb-6">This case study could not be found.</p>
-      <Link to="/work?go=case-studies" className="inline-flex items-center gap-3 text-[16px] font-medium text-[#000050] hover:text-[#F85707]">All case studies <Arrow /></Link>
+      <p className="text-[19px] text-[#6B6B65] font-light mb-6">{P.work.case_missing}</p>
+      <Link to="/work?go=case-studies" className="inline-flex items-center gap-3 text-[16px] font-medium text-[#000050] hover:text-[#F85707]">{P.work.case_all} <Arrow /></Link>
     </section>
   )
 
@@ -310,16 +310,16 @@ function CaseStudy({ slug }: { slug: string }) {
         <div className="max-w-[1920px] mx-auto">
           <div className={`flex items-center justify-between gap-6 mb-10 sm:mb-14 reveal ${shown ? 'visible' : ''}`}>
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-[#6B6B65] min-w-0">
-              <Link to="/work" className="hover:text-[#F85707] transition-colors">Our Work</Link>
+              <Link to="/work" className="hover:text-[#F85707] transition-colors">{P.menu.work_label}</Link>
               <span aria-hidden="true">/</span>
-              <Link to="/work?go=case-studies" className="hover:text-[#F85707] transition-colors whitespace-nowrap">Case Studies</Link>
+              <Link to="/work?go=case-studies" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.cases_eyebrow}</Link>
             </nav>
             <p className="text-[15px] font-medium text-[#000050] tabular-nums whitespace-nowrap">{pad(idx + 1)} <span className="text-[#A8A59F]">/ {n}</span></p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-5 order-2 lg:order-1">
-              <p className={`text-[20px] font-semibold text-[#F85707] mb-4 reveal ${shown ? 'visible' : ''}`}>Case Study</p>
+              <p className={`text-[20px] font-semibold text-[#F85707] mb-4 reveal ${shown ? 'visible' : ''}`}>{P.work.case_eyebrow}</p>
               <h1 className={`font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] tracking-[-0.01em] mb-6 reveal reveal-delay-1 ${shown ? 'visible' : ''}`}>{name}</h1>
               <p className={`inline-flex items-center gap-2.5 text-[19px] text-[#1C1C1A] font-light mb-10 reveal reveal-delay-2 ${shown ? 'visible' : ''}`}>
                 <svg width="14" height="18" viewBox="0 0 14 18" fill="none" aria-hidden="true"><path d="M7 17s6-5.6 6-10A6 6 0 1 0 1 7c0 4.4 6 10 6 10Z" stroke="#F85707" strokeWidth="1.4" /><circle cx="7" cy="7" r="2.2" fill="#F85707" /></svg>
@@ -328,7 +328,7 @@ function CaseStudy({ slug }: { slug: string }) {
 
               {/* Scope of work: all five services, the ones on this project lit */}
               <div className={`reveal reveal-delay-3 ${shown ? 'visible' : ''}`}>
-                <p className="text-[14px] font-medium text-[#6B6B65] mb-3">Scope of work</p>
+                <p className="text-[14px] font-medium text-[#6B6B65] mb-3">{P.work.case_scope}</p>
                 <ul className="grid grid-cols-5 gap-1.5">
                   {SERVICES.map((v, i) => {
                     const on = services.includes(v.short)
@@ -368,11 +368,11 @@ function CaseStudy({ slug }: { slug: string }) {
                 </div>
                 <dl className="p-6 sm:p-8 space-y-5">
                   <div>
-                    <dt className="text-[14px] font-medium text-[#6B6B65] mb-1.5">Location</dt>
+                    <dt className="text-[14px] font-medium text-[#6B6B65] mb-1.5">{P.work.case_location}</dt>
                     <dd className="text-[17px] text-[#000050]">{d.location}</dd>
                   </div>
                   <div>
-                    <dt className="text-[14px] font-medium text-[#6B6B65] mb-2">Services</dt>
+                    <dt className="text-[14px] font-medium text-[#6B6B65] mb-2">{P.work.case_services}</dt>
                     <dd className="flex flex-col gap-2">
                       {services.map(x => (
                         <Link key={x} to={`/services?go=${x.toLowerCase()}`} className="group inline-flex items-center gap-2.5 text-[17px] text-[#000050] hover:text-[#F85707] transition-colors">
@@ -408,10 +408,10 @@ function CaseStudy({ slug }: { slug: string }) {
         <div ref={relRef as React.RefObject<HTMLDivElement>} className="max-w-[1920px] mx-auto">
           <div className={`flex items-end justify-between gap-6 mb-8 sm:mb-10 reveal ${relVisible ? 'visible' : ''}`}>
             <div>
-              <p className="text-[20px] font-semibold text-[#F85707] mb-3">Related Work</p>
-              <h2 className="font-serif text-[clamp(28px,2.6vw,40px)] text-[#000050] leading-tight tracking-[-0.01em]">More projects like this.</h2>
+              <p className="text-[20px] font-semibold text-[#F85707] mb-3">{P.work.related_eyebrow}</p>
+              <h2 className="font-serif text-[clamp(28px,2.6vw,40px)] text-[#000050] leading-tight tracking-[-0.01em]">{P.work.related_title}</h2>
             </div>
-            <Link to="/work?go=case-studies" className="hidden sm:inline-flex items-center gap-3 text-[16px] font-medium text-[#1C1C1A] hover:text-[#F85707] hover:gap-5 transition-all whitespace-nowrap">All case studies <Arrow /></Link>
+            <Link to="/work?go=case-studies" className="hidden sm:inline-flex items-center gap-3 text-[16px] font-medium text-[#1C1C1A] hover:text-[#F85707] hover:gap-5 transition-all whitespace-nowrap">{P.work.case_all} <Arrow /></Link>
           </div>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {related.map((c, i) => (
@@ -429,7 +429,7 @@ function CaseStudy({ slug }: { slug: string }) {
               </li>
             ))}
           </ul>
-          <Link to="/work?go=case-studies" className="sm:hidden mt-8 inline-flex items-center gap-3 text-[16px] font-medium text-[#1C1C1A]">All case studies <Arrow /></Link>
+          <Link to="/work?go=case-studies" className="sm:hidden mt-8 inline-flex items-center gap-3 text-[16px] font-medium text-[#1C1C1A]">{P.work.case_all} <Arrow /></Link>
         </div>
       </section>
 

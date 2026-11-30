@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useEqualize } from '../hooks/useEqualize'
 import { useInView } from '../hooks/useInView'
 import { NEWS_ALL, NEWS_TAGS, fetchNews, NEWS_TAG_COLOR, newsImage, isLogoImage, type NewsItem } from '../../../shared/news'
+import { COPY as P } from '../copy'
 
 /*
   News, shared with the ProFun Academy site: both read shared/news.ts,
@@ -37,13 +38,13 @@ export default function News() {
           className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 border-b border-[#E2E0DB] pb-8 sm:pb-12 reveal ${inView ? 'visible' : ''}`}
         >
           <div>
-            <p className="text-[20px] font-semibold text-[#F85707] mb-4">News</p>
+            <p className="text-[20px] font-semibold text-[#F85707] mb-4">{P.news.head_eyebrow}</p>
             <h1 className="font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] tracking-[-0.01em]">
-              News from across ProFun.
+              {P.news.head_title}
             </h1>
           </div>
           <p className="max-w-[420px] text-[19px] text-[#6B6B65] leading-relaxed font-light">
-            Company announcements, Academy updates, project milestones and the stories shaping the attractions industry.
+            {P.news.head_text}
           </p>
         </div>
 
@@ -96,14 +97,14 @@ export default function News() {
         {/* Media inquiries */}
         <div className="mt-10 sm:mt-16 bg-[#000050] text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <p className="text-[20px] font-semibold text-[#FFCA03] mb-2">Media Inquiries</p>
-            <p className="text-[19px] text-white/70 font-light">For interviews, images and press information, contact the ProFun team.</p>
+            <p className="text-[20px] font-semibold text-[#FFCA03] mb-2">{P.news.media_title}</p>
+            <p className="text-[19px] text-white/70 font-light">{P.news.media_text}</p>
           </div>
           <Link
             to="/contact"
             className="inline-flex items-center gap-3 text-[16px] font-medium text-white bg-[#F85707] px-6 py-3.5 hover:bg-white hover:text-[#000050] transition-colors duration-300 whitespace-nowrap self-start md:self-auto"
           >
-            Contact the team
+            {P.news.media_button}
             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
               <path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>

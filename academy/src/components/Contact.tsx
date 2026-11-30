@@ -76,7 +76,7 @@ export default function Contact() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-[15px] font-medium text-[#000050] mb-2.5">
-                      Full name
+                      {P.contact.field_name}
                     </label>
                     <input
                       type="text"
@@ -84,26 +84,26 @@ export default function Contact() {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       className="w-full bg-[#F4F3F0] border border-transparent px-5 py-4 text-[17px] text-[#1C1C1A] placeholder:text-[#A8A59F] focus:outline-none focus:bg-white focus:border-[#000050] transition-colors duration-200"
-                      placeholder="Your name"
+                      placeholder={P.contact.field_name_hint}
                     />
                   </div>
                   <div>
                     <label className="block text-[15px] font-medium text-[#000050] mb-2.5">
-                      Organization
+                      {P.contact.field_org}
                     </label>
                     <input
                       type="text"
                       value={form.organization}
                       onChange={(e) => setForm({ ...form, organization: e.target.value })}
                       className="w-full bg-[#F4F3F0] border border-transparent px-5 py-4 text-[17px] text-[#1C1C1A] placeholder:text-[#A8A59F] focus:outline-none focus:bg-white focus:border-[#000050] transition-colors duration-200"
-                      placeholder="Your organization"
+                      placeholder={P.contact.field_org_hint}
                     />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-[15px] font-medium text-[#000050] mb-2.5">
-                    Email address
+                    {P.contact.field_email}
                   </label>
                   <input
                     type="email"
@@ -111,7 +111,7 @@ export default function Contact() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className="w-full bg-[#F4F3F0] border border-transparent px-5 py-4 text-[17px] text-[#1C1C1A] placeholder:text-[#A8A59F] focus:outline-none focus:bg-white focus:border-[#000050] transition-colors duration-200"
-                    placeholder="your@email.com"
+                    placeholder={P.contact.field_email_hint}
                   />
                 </div>
                 <div>
@@ -142,7 +142,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <label className="block text-[15px] font-medium text-[#000050] mb-2.5">
-                    How can we help?
+                    {P.contact.field_message}
                   </label>
                   <textarea
                     rows={4}
@@ -150,7 +150,7 @@ export default function Contact() {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="w-full bg-[#F4F3F0] border border-transparent px-5 py-4 text-[17px] text-[#1C1C1A] placeholder:text-[#A8A59F] focus:outline-none focus:bg-white focus:border-[#000050] transition-colors duration-200 resize-none"
-                    placeholder="Tell us about your team, your learning challenge and the outcome you are working toward"
+                    placeholder={P.contact.field_message_hint}
                   />
                 </div>
                 <div className="pt-2">
@@ -159,7 +159,7 @@ export default function Contact() {
                     disabled={sending}
                     className="disabled:opacity-60 group/btn w-full sm:w-auto justify-center inline-flex items-center gap-3 text-[17px] font-medium text-white bg-[#F85707] px-8 py-4 transition-all duration-300 hover:bg-[#000050]"
                   >
-                    {sending ? 'Sending…' : 'Send message'}
+                    {sending ? 'Sending…' : P.contact.field_button}
                     <svg width="14" height="10" viewBox="0 0 14 10" fill="none" className="transition-transform duration-300 group-hover/btn:translate-x-1">
                       <path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>

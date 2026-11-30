@@ -6,7 +6,9 @@ import { NEWS_ALL, isoDate, hasDay, isLogoImage } from '../../shared/news'
 import { OFFICES, FEATURED, CLIENTS, HOME_CLIENTS, AFFILIATIONS, STATS as PF_STATS, SECTORS, SERVICES, CASE_STUDIES, pf } from '../../profun/src/data'
 import { CASE_DETAIL, LOCAL_IMG } from '../../profun/src/content'
 import { COPY as PF_COPY } from '../../profun/src/copy'
-import { isImageKey, docType } from '../../shared/copy'
+import { isImageKey, isVideoKey, docType, showType } from '../../shared/copy'
+import { SHOW_FIELDS as PF_SHOW } from '../../profun/src/show'
+import { SHOW_FIELDS as AC_SHOW } from '../../academy/src/show'
 import { TEAM_LIST } from '../../profun/src/team'
 import { TEAM as AC_TEAM, PROJECTS, PARTNERS, STATS as AC_STATS, VALUES, SERVICES as AC_SERVICES, FORMATS, TAILORED, ACCREDITED } from '../../academy/src/data'
 import { COPY as AC_COPY } from '../../academy/src/copy'
@@ -23,9 +25,15 @@ const key = (i: number) => `k${i}`
 const pages = (site: string, copy: Record<string, Record<string, string>>): Doc[] =>
   Object.entries(copy).map(([page, f]) => {
     // Text fields only; new fields added to an existing page are filled in without touching edits
-    const text = Object.fromEntries(Object.entries(f).filter(([k, v]) => !isImageKey(k) && v !== ''))
+    const text = Object.fromEntries(Object.entries(f).filter(([k, v]) => !isImageKey(k) && !isVideoKey(k) && v !== ''))
     return { _id: docType(site, page), _type: docType(site, page), ...text, _patch: text }
   })
+
+/* Every switch on, without touching ones already set */
+const showDoc = (site: string, fields: Record<string, string>): Doc => {
+  const on = Object.fromEntries(Object.keys(fields).map(k => [k, true]))
+  return { _id: showType(site), _type: showType(site), ...on, _patch: on }
+}
 
 /* Gives each list item a position, in the order it shows on the site today */
 const ranked = (docs: Doc[]) => {
@@ -46,6 +54,7 @@ const SETS: { title: string; docs: () => Doc[] }[] = [
     })),
   },
   { title: 'ProFun: Pages', docs: () => pages('pf', PF_COPY) },
+  { title: 'ProFun: Show or hide', docs: () => [showDoc('pf', PF_SHOW)] },
   { title: 'ProFun: Sectors', docs: () => ranked(SECTORS.map(x => ({ _id: `pfSector-${x.id}`, _type: 'pfSector', code: x.id, name: x.name, tag: x.tag, color: x.color, title: x.title, lead: x.lead, body: x.body.join('\n\n'), legacyImage: x.cover,
       projects: x.projects.map(([name, location, img], i) => ({ _key: key(i), _type: 'sectorProject', name, location, legacyImage: img })) }))) },
   { title: 'ProFun: Services', docs: () => ranked(SERVICES.map(x => ({ _id: `pfService-${x.id}`, _type: 'pfService', code: x.id, short: x.short, title: x.title, color: x.color, lead: x.lead, desc: x.desc, ...(x.items ? { items: x.items } : {}), cases: x.cases }))) },
@@ -61,6 +70,7 @@ const SETS: { title: string; docs: () => Doc[] }[] = [
   { title: 'ProFun: Affiliations', docs: () => ranked(AFFILIATIONS.map(a => ({ _id: `pfAffiliation-${slug(a.name)}`, _type: 'pfAffiliation', name: a.name, color: a.color, big: !!(a as { big?: boolean }).big, legacyImage: a.logo }))) },
   { title: 'ProFun: Key numbers', docs: () => ranked(PF_STATS.map((s, i) => ({ _id: `pfStat-${i + 1}`, _type: 'pfStat', numeric: s.numeric, suffix: s.suffix, label: s.label, color: s.color }))) },
   { title: 'Academy: Pages', docs: () => pages('ac', AC_COPY) },
+  { title: 'Academy: Show or hide', docs: () => [showDoc('ac', AC_SHOW)] },
   { title: 'Academy: Services', docs: () => ranked(AC_SERVICES.map(x => ({ _id: `acService-${slug(x.short)}`, _type: 'acService', short: x.short, title: x.title, desc: x.desc, color: x.color }))) },
   { title: 'Academy: Delivery formats', docs: () => ranked(FORMATS.map(x => ({ _id: `acFormat-${x.id}`, _type: 'acFormat', code: x.id, label: x.label, title: x.title, desc: x.desc, tags: x.tags, color: x.color, legacyImage: x.image, pos: x.pos }))) },
   { title: 'Academy: Programs', docs: () => ranked([...TAILORED.map(x => ({ ...x, group: 'tailored' })), ...ACCREDITED.map(x => ({ ...x, group: 'accredited' }))].map(x => ({

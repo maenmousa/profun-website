@@ -9,6 +9,7 @@ import Testimonial from './components/Testimonial'
 import Partners from './components/Partners'
 import Footer from './components/Footer'
 import { COPY } from './copy'
+import { SHOW } from './show'
 import { setMeta } from '../../shared/seo'
 
 // Pages other than Home load on demand, then quietly prefetch once the browser is idle
@@ -123,9 +124,9 @@ function Home() {
   return (
     <Layout inner={false}>
       <Hero />
-      <Projects />
-      <Testimonial />
-      <Partners />
+      {SHOW.home_projects !== false && <Projects />}
+      {SHOW.home_quote !== false && <Testimonial />}
+      {SHOW.home_partners !== false && <Partners />}
     </Layout>
   )
 }
@@ -146,8 +147,8 @@ export default function App() {
       <Seo />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<Layout><Stats /><About /></Layout>} />
-        <Route path="/services" element={<Layout><Services /><VideoReel /></Layout>} />
+        <Route path="/about" element={<Layout>{SHOW.about_stats !== false && <Stats />}<About /></Layout>} />
+        <Route path="/services" element={<Layout><Services />{SHOW.services_learning !== false && <VideoReel />}</Layout>} />
         {/* Learning now lives on the Services page */}
         <Route path="/learning" element={<LearningRedirect />} />
         <Route path="/programs" element={<Layout><News /></Layout>} />

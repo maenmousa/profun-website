@@ -3,9 +3,9 @@ import { structureTool } from 'sanity/structure'
 import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list'
 import { schemaTypes } from './schemaTypes'
 import { importTool } from './tools/importTool'
-import { pfPages, acPages } from './schemaTypes/pages'
+import { pfPages, acPages, pfShow, acShow } from './schemaTypes/pages'
 
-const SINGLETONS = [...pfPages, ...acPages].map(t => t.name).concat('site_picker')
+const SINGLETONS = [...pfPages, ...acPages, pfShow, acShow].map(t => t.name).concat('site_picker')
 
 export default defineConfig({
   name: 'default',
@@ -29,6 +29,7 @@ export default defineConfig({
                     pfPages.map(t => S.listItem().title(t.title ?? t.name).id(t.name).child(S.document().schemaType(t.name).documentId(t.name).title(t.title ?? t.name))),
                   ),
                 ),
+                S.listItem().title('Show or hide sections').id('pf_show').child(S.document().schemaType('pf_show').documentId('pf_show').title('Show or hide sections')),
                 S.divider(),
                 ordered('pfSector', 'Sectors'),
                 ordered('pfService', 'Services'),
@@ -48,6 +49,7 @@ export default defineConfig({
                     acPages.map(t => S.listItem().title(t.title ?? t.name).id(t.name).child(S.document().schemaType(t.name).documentId(t.name).title(t.title ?? t.name))),
                   ),
                 ),
+                S.listItem().title('Show or hide sections').id('ac_show').child(S.document().schemaType('ac_show').documentId('ac_show').title('Show or hide sections')),
                 S.divider(),
                 ordered('acService', 'Services'),
                 ordered('acFormat', 'Delivery formats'),
