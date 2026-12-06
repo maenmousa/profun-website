@@ -10,8 +10,8 @@ export const COPY = {
     hero_text: "Tailored learning, certification and capability development for the attractions industry.",
     hero_button1: "Explore our services",
     hero_button2: "Start a conversation",
-    hero_video: "./hero-academy-v4.mp4",
-    hero_image: "./hero-academy-v4-poster.jpg",
+    hero_video: "./hero-academy-v5.mp4",
+    hero_image: "./hero-academy-v5-poster.jpg",
     projects_eyebrow: "Featured Work",
     projects_title: "Projects at a glance",
     projects_hint: "Drag to explore",
@@ -30,7 +30,7 @@ export const COPY = {
 
     seo_title: "The ProFun Academy | Training for the Attractions Industry",
     seo_description: "The ProFun Academy delivers tailored and accredited training for the attractions industry, from frontline teams to senior leaders. Based in Riyadh, Kingdom of Saudi Arabia.",
-    seo_image: "./hero-academy-v4-poster.jpg",  },
+    seo_image: "./hero-academy-v5-poster.jpg",  },
   about: {
     intro_eyebrow: "About the Academy",
     intro_title: "Training the people behind\nthe world’s greatest experiences.",
@@ -132,7 +132,6 @@ export const COPY = {
   menu: {
     about_label: "About",
     services_label: "Services",
-    programs_label: "Programs",
     projects_label: "Projects",
     team_label: "Team",
     news_label: "News",

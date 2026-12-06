@@ -71,11 +71,11 @@ export default function About() {
               {P.about.values_text}
             </p>
           </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          <ul className={`grid grid-cols-1 sm:grid-cols-2 ${VALUES.length % 3 === 0 ? 'xl:grid-cols-3' : 'xl:grid-cols-4'} gap-4 sm:gap-5`}>
             {VALUES.map((v, i) => (
               <li
                 key={v.title}
-                className={`value-card group relative bg-white p-8 sm:p-9 min-h-[240px] flex flex-col overflow-hidden reveal reveal-delay-${(i % 4) + 1} ${inView2 ? 'visible' : ''} ${i === VALUES.length - 1 && VALUES.length % 2 === 1 ? 'sm:col-span-2 xl:col-span-1' : ''} ${i === VALUES.length - 1 && VALUES.length % 4 === 3 ? 'xl:col-span-2' : ''}`}
+                className={`value-card group relative bg-white p-8 sm:p-9 min-h-[240px] flex flex-col overflow-hidden reveal reveal-delay-${(i % 4) + 1} ${inView2 ? 'visible' : ''} ${i === VALUES.length - 1 && VALUES.length % 2 === 1 ? 'sm:col-span-2 xl:col-span-1' : ''} ${i === VALUES.length - 1 && VALUES.length % 4 === 3 && VALUES.length % 3 !== 0 ? 'xl:col-span-2' : ''}`}
                 style={{ ['--brand' as string]: v.color, ['--ink' as string]: LIGHT.includes(v.color) ? '#000050' : '#ffffff' }}
               >
                 <span className="value-fill" aria-hidden="true" />

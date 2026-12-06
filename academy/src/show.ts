@@ -2,7 +2,6 @@
 export const SHOW_FIELDS: Record<string, string> = {
   menu_about: 'Menu: About',
   menu_services: 'Menu: Services',
-  menu_programs: 'Menu: Programs',
   menu_projects: 'Menu: Projects',
   menu_team: 'Menu: Team',
   menu_news: 'Menu: News',
@@ -12,5 +11,6 @@ export const SHOW_FIELDS: Record<string, string> = {
   home_partners: 'Home: Partners and IAAPA',
   about_stats: 'About: Key numbers',
   services_learning: 'Services: How we deliver (learning and formats)',
+  services_programs: 'Services: Programs (tailored and accredited)',
 }
 export const SHOW: Record<string, boolean> = {}

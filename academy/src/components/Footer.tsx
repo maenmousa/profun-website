@@ -47,7 +47,7 @@ const cols: { title: string; links: [string, string][] }[] = [
   {
     title: 'Programs',
     links: [
-      ['Tailored Training', '/programs?go=tailored'], ['Accredited & Certified', '/programs?go=accredited'],
+      ['Tailored Training', '/services?go=tailored'], ['Accredited & Certified', '/services?go=accredited'],
     ],
   },
   {

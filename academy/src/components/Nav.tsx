@@ -7,7 +7,6 @@ import { ProfileSwitch } from './ProfileSwitch'
 export const PAGES: [string, string][] = ([
   [P.menu.about_label, '/about', 'about'],
   [P.menu.services_label, '/services', 'services'],
-  [P.menu.programs_label, '/programs', 'programs'],
   [P.menu.projects_label, '/projects', 'projects'],
   [P.menu.team_label, '/team', 'team'],
   [P.menu.news_label, '/news', 'news'],

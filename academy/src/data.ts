@@ -208,13 +208,12 @@ export const STATS: { numeric: number; suffix: string; label: string; color: str
 
 
 export const VALUES: { title: string; desc: string; color: string }[] = [
-  { title: 'Shaped by operational experience', desc: 'Learning shaped by attractions professionals who understand the realities of opening, operating, and leading visitor experiences.', color: '#3985FD' },
-  { title: 'Practical learning, real-world application', desc: 'Scenarios, simulations, and practical activities connect learning to the workplace, with on-site delivery where the brief requires it.', color: '#15D2A4' },
-  { title: 'Built around each role', desc: 'Programs tailored to specific responsibilities and career stages, from frontline operations to management and leadership.', color: '#99CA32' },
-  { title: 'Culturally grounded, in your team\u2019s language', desc: 'Learning shaped around local cultures and workplace expectations, delivered in Arabic, English, and other languages to suit your workforce.', color: '#FFCA03' },
-  { title: 'From frontline to senior leadership', desc: 'Development that supports capability at every level, helping organizations prepare teams, strengthen managers, and develop leaders.', color: '#8238EB' },
-  { title: 'Train-the-Trainer, built in', desc: 'We train your trainers and coach them on site, so your own people can deliver and sustain standards over time.', color: '#00AFDC' },
-  { title: 'Recognized certification and partners', desc: 'Accredited certification through specialist partners such as Ellis & Associates.', color: '#F85707' },
+  { title: 'Innovative, interactive and experiential delivery methods', desc: 'Scenarios, simulations, and hands-on activities that make learning active and memorable, and connect every session to the realities of the workplace.', color: '#F85707' },
+  { title: 'Culturally aware, multilingual learning', desc: 'Learning shaped around local cultures and workplace expectations, delivered in Arabic, English, and other languages to suit your workforce.', color: '#3985FD' },
+  { title: 'Tailored, role-based learning solutions', desc: 'Programs built around specific responsibilities and career stages, so every learner gains the skills their role actually needs.', color: '#99CA32' },
+  { title: 'On-site coaching and train-the-trainer development', desc: 'We coach your teams on site and train your trainers, so your own people can deliver and sustain standards over time.', color: '#FFCA03' },
+  { title: 'Developing talent at every level, from frontline staff to senior leadership', desc: 'Development that builds capability across the organization, helping you prepare teams, strengthen managers, and grow future leaders.', color: '#00AFDC' },
+  { title: 'Training for operators, by operators', desc: 'Learning designed by attractions professionals who understand the realities of opening, operating, and leading visitor experiences.', color: '#15D2A4' },
 ]
 
 export const SERVICES: { short: string; title: string; desc: string; color: string }[] = [

@@ -19,7 +19,7 @@ const FIELD: Record<string, string> = { endpoint: 'Form address (from Formspree)
 
 export const PAGE_TITLES: Record<string, string> = {
   home: 'Home', services: 'Services (header and intro)', about: 'About', sectors: 'Sectors page', work: 'Our Work page',
-  team: 'People page', contact: 'Contact', footer: 'Footer', learning: 'Learning (on Services page)', programs: 'Programs page', news: 'News page', projects: 'Projects page', menu: 'Menu',
+  team: 'People page', contact: 'Contact', footer: 'Footer', learning: 'Learning (on Services page)', programs: 'Services page: Programs section', news: 'News page', projects: 'Projects page', menu: 'Menu',
 }
 
 function pageDoc(site: string, page: string, defaults: Record<string, string>, title: string) {

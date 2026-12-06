@@ -14,6 +14,7 @@ export default function News() {
   // Footer links: open the matching program card and bring it into view
   const [pick, setPick] = useState<{ i: number; n: number } | null>(null)
   useDeepLink(go => {
+    if (go === 'programs') return scrollToId('programs')
     const i = ['tailored', 'accredited'].indexOf(go)
     if (i < 0) return
     setPick(p => ({ i, n: (p?.n ?? 0) + 1 }))
@@ -131,7 +132,6 @@ function AreaRow({ area, k, open, onToggle }: { area: Area; k: number; open: boo
       >
         <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: area.color }} aria-hidden="true" />
         <span className="flex-1">{area.name}</span>
-        <span className="text-[13px] font-normal text-[#6B6B65] tabular-nums">{area.subs.length}</span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className={`flex-shrink-0 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}>
           <path d="M2 4.5L6 8.5L10 4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

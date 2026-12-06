@@ -101,7 +101,7 @@ const STORIES: NewsItem[] = [
       "Through our partnership with Ellis & Associates, The ProFun Academy offers First Aid, CPR (Cardiopulmonary Resuscitation) and AED (Automated External Defibrillator) training built for the attractions industry.",
       "The course helps professionals develop practical emergency response skills, supporting safer environments for guests and employees.",
     ],
-    cta: { label: "Explore programs", to: "/programs" },
+    cta: { label: "Explore programs", to: "/services?go=programs" },
   },
   {
     id: "merdeka", date: "Oct 2026", tag: "ProFun Academy", label: "Project Spotlight", image: "academy:news-merdeka.jpg", pos: "50% 40%",

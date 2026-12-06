@@ -48,7 +48,7 @@ const SECTION_ALIASES: Record<string, string[]> = {
 }
 const SECTION_ROUTES: Record<string, string> = {
   about: '/about', services: '/services', delivery: '/services', learning: '/services',
-  programs: '/programs', projects: '/projects', team: '/team', news: '/news', contact: '/contact', partners: '/',
+  programs: '/services', projects: '/projects', team: '/team', news: '/news', contact: '/contact', partners: '/',
 }
 
 function useSmoothScroll() {
@@ -92,7 +92,7 @@ function LinkRouter() {
 }
 
 /* Browser title and description for each page, from the dashboard */
-const SEO_PAGE: Record<string, keyof typeof COPY> = {"/": "home", "/about": "about", "/services": "services", "/programs": "programs", "/projects": "projects", "/team": "team", "/news": "news", "/contact": "contact"}
+const SEO_PAGE: Record<string, keyof typeof COPY> = {"/": "home", "/about": "about", "/services": "services", "/projects": "projects", "/team": "team", "/news": "news", "/contact": "contact"}
 function Seo() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -148,10 +148,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<Layout>{SHOW.about_stats !== false && <Stats />}<About /></Layout>} />
-        <Route path="/services" element={<Layout><Services />{SHOW.services_learning !== false && <VideoReel />}</Layout>} />
+        <Route path="/services" element={<Layout><Services />{SHOW.services_learning !== false && <VideoReel />}{SHOW.services_programs !== false && <News />}</Layout>} />
         {/* Learning now lives on the Services page */}
         <Route path="/learning" element={<LearningRedirect />} />
-        <Route path="/programs" element={<Layout><News /></Layout>} />
+        <Route path="/programs" element={<Navigate to="/services?go=programs" replace />} />
         <Route path="/projects" element={<Layout><Projects /></Layout>} />
         <Route path="/team" element={<Layout><Leadership /></Layout>} />
         <Route path="/contact" element={<Layout><Contact /></Layout>} />
