@@ -26,7 +26,7 @@ try {
 const SITES = [
   { file: 'dist/index.html', key: 'picker', title: 'ProFun | Choose your experience', desc: "ProFun, the world's trusted partner in attraction operations, and ProFun Academy, its training arm.", image: '/profun-bg.jpg' },
   { file: 'dist/profun/index.html', key: 'pf', image: '/profun/projects/ferrari-world-hero.jpg' },
-  { file: 'dist/academy/index.html', key: 'ac', image: '/academy/hero-academy-v4-poster.jpg' },
+  { file: 'dist/academy/index.html', key: 'ac', image: '/academy/hero-academy-v5-poster.jpg' },
 ]
 
 const setTag = (html, attr, name, content) => {
