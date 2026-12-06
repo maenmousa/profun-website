@@ -54,7 +54,7 @@ const STORIES: NewsItem[] = [
     ],
   },
   {
-    id: "website", date: "Nov 2026", tag: "ProFun Academy", label: "Announcement", image: "academy:news-website-v3.jpg",
+    id: "website", date: "Dec 2026", tag: "ProFun Academy", label: "Announcement", image: "academy:news-website-v4.jpg",
     title: "Introducing the new home of The ProFun Academy.",
     summary: "A new website bringing our programs, learning formats, projects and people together in one place.",
     body: [
