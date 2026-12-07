@@ -184,7 +184,7 @@ function SectorBlock({ s, alt }: { s: typeof SECTORS[number]; alt: boolean }) {
               <>
                 <img src={img} alt={name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-                {slug && <span className="absolute top-4 right-4 text-[13px] font-medium text-white bg-black/45 px-2.5 py-1.5 inline-flex items-center gap-1.5 transition-colors group-hover:bg-[#F85707]">Case study <Arrow /></span>}
+                {slug && <span className="absolute top-4 right-4 text-[13px] font-medium text-white bg-black/45 px-2.5 py-1.5 inline-flex items-center gap-1.5 transition-colors group-hover:bg-[#F85707]">Case Study <Arrow /></span>}
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                   <h3 className="font-serif text-[21px] sm:text-[23px] text-white leading-tight">{name}</h3>
                   <p className="mt-1 text-[15px] text-white/65 font-light">{place}</p>
@@ -201,7 +201,7 @@ function SectorBlock({ s, alt }: { s: typeof SECTORS[number]; alt: boolean }) {
         {s.projects.length > 8 && (
           <div className="mt-8 flex justify-center">
             <button type="button" onClick={() => setShowAll(v => !v)} className="inline-flex items-center gap-3 h-12 px-6 text-[15px] font-medium border border-[#000050]/25 text-[#000050] hover:border-[#000050] transition-colors">
-              {showAll ? 'Show fewer' : `Show all ${s.projects.length} projects`}
+              {showAll ? 'Show Fewer' : `Show All ${s.projects.length} Projects`}
             </button>
           </div>
         )}

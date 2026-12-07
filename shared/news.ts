@@ -62,7 +62,7 @@ const STORIES: NewsItem[] = [
       "Visitors can explore our tailored and accredited programs, see how we deliver learning in person, virtually, online and blended, browse selected work from landmark destinations, and meet the team behind it.",
       "It is also where we will share Academy news, certifications, events and featured courses, so the industry can follow our work as it grows across Saudi Arabia and the wider region.",
     ],
-    cta: { label: "Start a conversation", to: "/contact" },
+    cta: { label: "Start a Conversation", to: "/contact" },
   },
   {
     id: "iaapa-provider", date: "Oct 2026", tag: "ProFun Academy", label: "Industry Recognition", image: "academy:news-iaapa-provider.jpg",
@@ -91,7 +91,7 @@ const STORIES: NewsItem[] = [
       "IAAPA Expo 2026, Orlando, Florida, 16–20 November 2026. The team will be attending alongside visitor attractions professionals from around the world.",
       "If you’re attending either event, we’d welcome the opportunity to connect and exchange insights on the industry’s latest developments.",
     ],
-    cta: { label: "Connect with our team", to: "/contact" },
+    cta: { label: "Connect with Our Team", to: "/contact" },
   },
   {
     id: "first-aid", date: "Oct 2026", tag: "ProFun Academy", label: "Featured Course", image: "academy:news-first-aid.jpg",
@@ -101,7 +101,7 @@ const STORIES: NewsItem[] = [
       "Through our partnership with Ellis & Associates, The ProFun Academy offers First Aid, CPR (Cardiopulmonary Resuscitation) and AED (Automated External Defibrillator) training built for the attractions industry.",
       "The course helps professionals develop practical emergency response skills, supporting safer environments for guests and employees.",
     ],
-    cta: { label: "Explore programs", to: "/services?go=programs" },
+    cta: { label: "Explore Programs", to: "/services?go=programs" },
   },
   {
     id: "merdeka", date: "Oct 2026", tag: "ProFun Academy", label: "Project Spotlight", image: "academy:news-merdeka.jpg", pos: "50% 40%",
@@ -122,7 +122,7 @@ const STORIES: NewsItem[] = [
       "At the heart of the partnership is a shared belief that well-trained professionals create safer environments, stronger operations and better guest experiences.",
       "“As the attractions industry continues to grow across the region, investing in people has never been more important. We’re excited to work alongside SST and Ellis & Associates to help make world-class learning opportunities more accessible.” Ryan Phillips, General Manager, The ProFun Academy.",
     ],
-    link: { label: 'Read the press release (PDF)', href: 'https://profun.com/wp-content/uploads/2026/06/ProFun-Academy-SST-Ellis-Press-Release-Final-1.pdf' },
+    link: { label: 'Read the Press Release (PDF)', href: 'https://profun.com/wp-content/uploads/2026/06/ProFun-Academy-SST-Ellis-Press-Release-Final-1.pdf' },
   },
   {
     id: "ryan", date: "Jun 2026", tag: "ProFun Academy", label: "Leadership", image: "academy:news-ryan-wide.jpg", pos: "50% 50%",
@@ -306,8 +306,8 @@ export async function fetchNews(): Promise<NewsItem[] | null> {
       logo: r.logo || (!r.img && !!r.legacyImage && isLogoImage(r.legacyImage)),
       summary: r.summary,
       body: r.body ? r.body.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean) : undefined,
-      link: r.link?.href ? { label: r.link.label || 'Read more', href: r.link.href } : undefined,
-      cta: r.cta?.to ? { label: r.cta.label || 'Learn more', to: r.cta.to } : undefined,
+      link: r.link?.href ? { label: r.link.label || 'Read More', href: r.link.href } : undefined,
+      cta: r.cta?.to ? { label: r.cta.label || 'Learn More', to: r.cta.to } : undefined,
     }))
   } catch {
     return null

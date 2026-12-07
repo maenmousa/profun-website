@@ -104,7 +104,7 @@ export default function Nav() {
             tabIndex={scrolled ? 0 : -1}
             aria-hidden={!scrolled}
           >
-            Start a conversation
+            Start a Conversation
           </Link>
         </div>
       </div>
@@ -174,7 +174,7 @@ export default function Nav() {
               to="/contact"
               className="inline-block text-[15px] font-medium text-white bg-[#F85707] px-6 py-3 hover:bg-[#D94A05] transition-colors"
             >
-              Start a conversation
+              Start a Conversation
             </Link>
           </div>
         </div>

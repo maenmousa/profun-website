@@ -88,7 +88,7 @@ export function ClientsFilter() {
               onClick={() => { setSectors([]); setRegions([]); setSort(null); setQuery('') }}
               className={`h-12 px-5 text-[15px] font-medium border transition-colors ${!filtered ? 'bg-[#F85707] text-white border-[#F85707]' : 'bg-white text-[#000050] border-[#D4D2CC] hover:border-[#000050]'}`}
             >
-              All clients
+              All Clients
             </button>
             <Dropdown label="Sectors" count={sectors.length}>
               {() => SECTORS.map(s => (

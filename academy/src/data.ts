@@ -309,7 +309,7 @@ export const TAILORED: Program[] = [
     image: './training-programs-v2.jpg',
     pos: '50% 35%',
     color: '#8238EB',
-    label: 'Explore featured topics',
+    label: 'Explore Featured Topics',
     items: [
       { name: 'Leadership & Management', color: '#3985FD', subs: ['Policy & Procedure Development Across All Departments', 'Leadership Development & Capability Building', 'Keynote Speakers', 'Revenue & Financial Management'] },
       { name: 'Industry Experience', color: '#E0A800', subs: ['Global Benchmarking', 'Facility Tours', 'Industry Networking & Association', 'International Study & Exposure Trips'] },
@@ -335,7 +335,7 @@ export const ACCREDITED: Program[] = [
     desc: 'The gold standard in first aid, CPR and safety certification for attractions teams, plus lifeguard and aquatic programs.',
     image: './ellis-first-aid.jpg',
     color: '#00AFDC',
-    label: 'Explore courses',
+    label: 'Explore Courses',
     items: ['CPR & First Aid', 'Preventing Bloodborne & Airborne Pathogens', 'Supplemental Oxygen Support', 'Active Shooter Assailant Safety', 'Attraction Operator', 'Ride Operator Training', 'Water Slide Dispatch Operator', 'International Lifeguard Training Program', 'vanGUARD Aquatics Leadership', 'Water Safety Plus', 'Jeff Ellis Swimming', 'Train the Trainer'],
   },
 ]

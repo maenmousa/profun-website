@@ -63,9 +63,8 @@ export default function News() {
 
 
 function Card({ a, i, inView, pick }: { a: Program; i: number; inView: boolean; pick: { i: number; n: number } | null }) {
-  const [open, setOpen] = useState(false)
   const [area, setArea] = useState<number | null>(null)
-  useEffect(() => { if (pick) { setOpen(pick.i === i); setArea(null) } }, [pick, i])
+  useEffect(() => { if (pick) setArea(null) }, [pick, i])
   return (
     <article className={`flex-1 bg-[#F9F8F6] group flex flex-col transition-colors duration-300 hover:bg-white reveal reveal-delay-${i + 1} ${inView ? 'visible' : ''}`}>
       <div className="relative aspect-[16/9] overflow-hidden bg-[#E2E0DB]">
@@ -79,32 +78,21 @@ function Card({ a, i, inView, pick }: { a: Program; i: number; inView: boolean; 
         <h4 data-eq="title" className="font-serif text-[clamp(22px,1.8vw,26px)] text-[#000050] leading-tight mb-3">{a.title}</h4>
         <p className="text-[17px] text-[#6B6B65] leading-relaxed font-light mb-6" data-eq="desc">{a.desc}</p>
 
-        <div className="pt-1">
-          <button
-            type="button"
-            onClick={() => { setOpen(o => !o); setArea(null) }}
-            aria-expanded={open}
-            className="inline-flex items-center gap-2 text-[15px] font-medium text-[#000050] hover:text-[#F85707] transition-colors duration-200"
-          >
-            {open ? 'Show less' : a.label}
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`}>
-              <path d="M2 4.5L6 8.5L10 4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
+        <p className="inline-flex items-center gap-2 text-[15px] font-medium text-[#000050]">
+          {a.label}
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2 4.5L6 8.5L10 4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </p>
 
-        {/* Full list, revealed on click */}
-        <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-          <div className="overflow-hidden">
-            <ul className="pt-5 border-b border-[#E2E0DB]" aria-label={`${a.title} list`}>
-              {open && a.items.map((t, k) => (
-                typeof t === 'string'
-                  ? <ListRow key={t} name={t} color={a.color} k={k} />
-                  : <AreaRow key={t.name} area={t} k={k} open={area === k} onToggle={() => setArea(x => (x === k ? null : k))} />
-              ))}
-            </ul>
-          </div>
-        </div>
+        {/* Full list, always shown */}
+        <ul className="pt-5 border-b border-[#E2E0DB]" aria-label={`${a.title} list`}>
+          {a.items.map((t, k) => (
+            typeof t === 'string'
+              ? <ListRow key={t} name={t} color={a.color} k={k} />
+              : <AreaRow key={t.name} area={t} k={k} open={area === k} onToggle={() => setArea(x => (x === k ? null : k))} />
+          ))}
+        </ul>
       </div>
     </article>
   )

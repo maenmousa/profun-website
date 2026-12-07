@@ -71,7 +71,7 @@ export function ProfileSwitch({ current, onDark = false, compact = false }: { cu
           <ProfileRow href={LINKS.academy} logo="./profun-symbol-color.svg" name="ProFun Academy" sub="Training and learning" active={current === 'academy'} highlight />
           <a href={LINKS.picker} role="menuitem" className="group mt-1 flex items-center gap-2 px-3 py-2.5 text-[14px] font-medium text-[#F85707] hover:text-[#000050] border-t border-[#E2E0DB]">
             <svg width="12" height="9" viewBox="0 0 14 10" fill="none" aria-hidden="true" className="rotate-180 transition-transform group-hover:-translate-x-0.5"><path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            Back to main page
+            Back to Main Page
           </a>
         </div>
       )}

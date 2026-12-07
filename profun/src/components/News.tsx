@@ -88,7 +88,7 @@ export default function News() {
               onClick={() => setShown(s => s + PAGE)}
               className="inline-flex items-center gap-3 h-12 px-6 text-[15px] font-medium border border-[#000050]/25 text-[#000050] bg-white hover:border-[#000050] transition-colors"
             >
-              Show more stories
+              Show More Stories
             </button>
             <p className="text-[14px] text-[#6B6B65]">Showing {shown} of {list.length}</p>
           </div>
@@ -170,7 +170,7 @@ function StoryCard({ r, open, onToggle, lead }: { r: NewsItem; open: boolean; on
               aria-expanded={open}
               className={`${lead ? '' : 'mt-auto'} self-start inline-flex items-center gap-2 text-[15px] font-medium text-[#000050] hover:text-[#F85707] transition-colors duration-200`}
             >
-              {open ? 'Close' : 'Read more'}
+              {open ? 'Close' : 'Read More'}
               <ArrowSm className={`transition-transform duration-300 ${open ? '-rotate-90' : 'rotate-90'}`} />
             </button>
           </>
