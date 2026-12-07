@@ -355,3 +355,6 @@ body {
   .proj-card:hover .proj-loc { grid-template-rows: 0fr; opacity: 0; }
   .proj-card:hover .proj-title { font-size: clamp(21px, 1.9vw, 26px); }
 }
+
+/* Focus ring only for keyboard users, never on mouse click */
+button:focus:not(:focus-visible), a:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }

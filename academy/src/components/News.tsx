@@ -116,7 +116,7 @@ function AreaRow({ area, k, open, onToggle }: { area: Area; k: number; open: boo
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="w-full flex items-center gap-3 py-3 text-left text-[15px] sm:text-[16px] font-medium text-[#000050] hover:text-[#F85707] transition-colors duration-200"
+        className="w-[calc(100%+16px)] -mx-2 px-2 rounded-sm flex items-center gap-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#3985FD] text-[15px] sm:text-[16px] font-medium text-[#000050] hover:text-[#F85707] transition-colors duration-200"
       >
         <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: area.color }} aria-hidden="true" />
         <span className="flex-1">{area.name}</span>

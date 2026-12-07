@@ -381,3 +381,6 @@ body {
 .cs-scope { transition: opacity .3s; }
 @keyframes csFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .cs-zoom, .cs-scope-on { animation: none; } }
+
+/* Focus ring only for keyboard users, never on mouse click */
+button:focus:not(:focus-visible), a:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }
