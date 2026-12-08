@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import CaseModal from '../../../shared/CaseModal'
 import { caseBySlug } from '../../../profun/src/cases'
 import type React from 'react'
 import { useInView } from '../hooks/useInView'
@@ -212,80 +212,20 @@ export default function Projects() {
   )
 }
 
-/* Case study for a project, opened from its card */
+/* Case study for a project, opened from its card. Text comes from the matching ProFun case study when there is one */
 function CaseStudy({ project, onClose }: { project: (typeof projects)[number]; onClose: () => void }) {
-  const closeRef = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    const lenis = getLenis()
-    lenis?.stop()
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; lenis?.start() }
-  }, [onClose])
-  // Text comes from the matching ProFun case study when there is one, so both sites stay in step
   const pfCase = caseBySlug(project.caseSlug)
-  const body = pfCase?.body.length ? pfCase.body : (project.body ?? [])
-  // Rendered into <body> so no animated parent can shift it
-  return createPortal(
-    <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-[#0A0A1E]/70 backdrop-blur-sm p-0 sm:p-6" onClick={onClose} role="presentation">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={project.title}
-        onClick={e => e.stopPropagation()}
-        data-lenis-prevent
-        className="relative w-full max-w-[860px] max-h-[92svh] overflow-y-auto overscroll-contain bg-white shadow-[0_40px_80px_-30px_rgba(0,0,40,0.6)]"
-      >
-        <div className="relative aspect-[16/8] bg-[#111110]">
-          <img src={project.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="absolute right-4 top-4 w-10 h-10 rounded-full bg-black/45 text-white border border-white/40 flex items-center justify-center hover:bg-white hover:text-[#000050] transition-colors"
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          </button>
-          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-            <p className="text-[13px] font-medium text-white bg-black/45 inline-block px-2.5 py-[6px] mb-3">{project.category}</p>
-            <h3 className="font-serif text-[clamp(28px,3.4vw,44px)] leading-[1.05] text-white">{project.title}</h3>
-            {project.location && <p className="mt-2 text-[15px] text-white/70 font-light">{project.location}</p>}
-          </div>
-        </div>
-        <div className="p-6 sm:p-10 space-y-4 text-[17px] text-[#1C1C1A] font-light leading-relaxed">
-          {pfCase?.headline && <p className="font-serif text-[clamp(21px,2vw,26px)] text-[#000050] leading-snug">{pfCase.headline}</p>}
-          {/* What the Academy did on this project */}
-          {pfCase?.academy && (
-            <div className="border-l-4 border-[#F85707] bg-[#FFF4EE] px-5 py-4">
-              <p className="text-[14px] font-medium text-[#F85707] mb-1">{P.home.projects_academy_role}</p>
-              <p className="text-[#1C1C1A] font-normal">{pfCase.academy}</p>
-            </div>
-          )}
-          {body.map((p, i) => <p key={i}>{p}</p>)}
-          {!!pfCase?.scope?.length && (
-            <div className="pt-2">
-              <p className="text-[14px] font-medium text-[#6B6B65] mb-2.5">{P.home.projects_scope}</p>
-              <ul className="flex flex-wrap gap-2">
-                {pfCase.scope.map(x => {
-                  const training = /train/i.test(x)
-                  return <li key={x} className={`text-[14px] px-3 py-1.5 border ${training ? 'bg-[#000050] border-[#000050] text-white font-medium' : 'border-[#E2E0DB] text-[#4A4A45]'}`}>{x}</li>
-                })}
-              </ul>
-            </div>
-          )}
-          {project.caseSlug && (
-            pfCase && <a href={`../profun/index.html#/work/${project.caseSlug}`} className="inline-flex items-center gap-2 pt-2 text-[15px] font-medium text-[#F85707] hover:gap-3 transition-all">
-              {P.home.projects_case_full} <span aria-hidden="true">&rarr;</span>
-            </a>
-          )}
-        </div>
-      </div>
-    </div>,
-    document.body,
+  return (
+    <CaseModal
+      data={{
+        title: project.title, category: project.category, location: project.location, image: project.image,
+        headline: pfCase?.headline, academy: pfCase?.academy, scope: pfCase?.scope,
+        body: pfCase?.body.length ? pfCase.body : (project.body ?? []),
+      }}
+      labels={{ academyRole: P.home.projects_academy_role, scope: P.home.projects_scope, full: P.home.projects_case_full }}
+      fullHref={pfCase ? `../profun/index.html#/work/${project.caseSlug}` : undefined}
+      onClose={onClose}
+      lenis={getLenis}
+    />
   )
 }

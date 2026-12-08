@@ -32,6 +32,9 @@ export const COPY = {
     projects_title: "Iconic destinations, operating at their best.",
     projects_hint: "Drag to explore",
     projects_link: "Read the Case Study",
+    projects_case_full: "Read the Full Case Study",
+    projects_academy_role: "The ProFun Academy’s role",
+    projects_scope: "ProFun Scope",
 
     seo_title: "ProFun | Attraction Operations Advisory & Management",
     seo_description: "ProFun is the world’s trusted partner in attraction operations: planning, advisory, training, implementation and management for theme parks, museums, brand centers and world expos.",

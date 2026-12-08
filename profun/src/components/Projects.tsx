@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type React from 'react'
 import { useInView } from '../hooks/useInView'
-import { Link } from 'react-router-dom'
+import CaseModal from '../../../shared/CaseModal'
+import { getLenis } from '../lib/smooth'
 import { FEATURED, sectorById } from '../data'
 import { caseSlugFor } from '../content'
+import { caseBySlug } from '../cases'
 import { COPY as P } from '../copy'
 
 const projects = FEATURED.map(p => ({ ...p, category: sectorById(p.sector).tag }))
@@ -24,6 +26,7 @@ const revealDelays = [
 export default function Projects({ asPage = false }: { asPage?: boolean }) {
   const H = asPage ? 'h1' : 'h2'
   const [openCard, setOpenCard] = useState<number | null>(null)
+  const [caseOpen, setCaseOpen] = useState<number | null>(null)
   const { ref, inView } = useInView()
 
   // Close an open summary when tapping anywhere outside the cards
@@ -195,10 +198,10 @@ export default function Projects({ asPage = false }: { asPage?: boolean }) {
                 <div className="overflow-hidden">
                   <p className="pt-4 mt-4 border-t border-white/20 text-[14px] leading-normal lg:text-[15px] lg:leading-relaxed text-white/90">{project.about}</p>
                   {caseSlugFor(project.title) && (
-                    <Link to={`/work/${caseSlugFor(project.title)}`} onMouseDown={e => e.stopPropagation()} className="mt-3 mr-5 inline-flex items-center gap-2 text-[14px] font-medium text-white hover:text-[#F85707] transition-colors">
+                    <button type="button" onMouseDown={e => e.stopPropagation()} onClick={() => setCaseOpen(index)} className="mt-3 mr-5 inline-flex items-center gap-2 text-[14px] font-medium text-white hover:text-[#F85707] transition-colors">
                       {P.home.projects_link}
                       <svg width="11" height="8" viewBox="0 0 12 9" fill="none" aria-hidden="true"><path d="M7 1L11 4.5M11 4.5L7 8M11 4.5H1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    </Link>
+                    </button>
                   )}
                   {project.link && (
                     <a href={project.link} target="_blank" rel="noopener noreferrer" onMouseDown={e => e.stopPropagation()} className="mt-3 inline-flex items-center gap-2 text-[14px] font-medium text-white hover:text-[#F85707] transition-colors">
@@ -212,6 +215,19 @@ export default function Projects({ asPage = false }: { asPage?: boolean }) {
           </article>
         ))}
       </div>
+      {caseOpen !== null && projects[caseOpen] && (() => {
+        const p = projects[caseOpen]
+        const c = caseBySlug(caseSlugFor(p.title))
+        return c ? (
+          <CaseModal
+            data={{ title: p.title, category: p.category, location: p.location, image: p.image, headline: c.headline, academy: c.academy, scope: c.scope, body: c.body }}
+            labels={{ academyRole: P.home.projects_academy_role, scope: P.home.projects_scope, full: P.home.projects_case_full }}
+            fullHref={`#/work/${c.slug}`}
+            onClose={() => setCaseOpen(null)}
+            lenis={getLenis}
+          />
+        ) : null
+      })()}
     </section>
   )
 }
