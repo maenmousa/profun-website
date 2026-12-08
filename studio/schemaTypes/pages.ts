@@ -12,7 +12,7 @@ import { COPY as AC_COPY } from '../../academy/src/copy'
 const human = (s: string) => s.replace(/_/g, ' ').replace(/(\d+)/g, ' $1').replace(/\s+/g, ' ').trim().replace(/^./, c => c.toUpperCase())
 const SECTION: Record<string, string> = {
   hero: 'Top of page (hero)', intro: 'Introduction', head: 'Page heading', projects: 'Featured projects', sectors: 'Sectors',
-  academy: 'ProFun Academy', clients: 'Clients', quality: 'Commitment to quality', affiliations: 'Affiliations', cases: 'Case studies',
+  academy: 'ProFun Academy', clients: 'Clients', quality: 'Commitment to quality', mission: 'Our mission', why: 'Why ProFun (one point per field)', phases: 'Project phases: heading', phase: 'Project phases (one item per line)', affiliations: 'Affiliations', cases: 'Case studies',
   sent: 'After sending (email app)', done: 'After sending (form)', seo: 'Google and link previews', quote: 'Quote band', partners: 'Partners', iaapa: 'IAAPA recognition', values: 'What sets us apart', experiential: 'Experiential learning', formats: 'Delivery formats', location: 'Location', email: 'Email', linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', x: 'X (Twitter)', follow: 'Social links', tagline: 'Tagline', form: 'Contact form', careers: 'Careers', training: 'Training', services: 'Services', field: 'Contact form fields', menu: 'Menu labels', media: 'Media inquiries box', case: 'Case study pages', related: 'Related work (case study pages)',
 }
 const FIELD: Record<string, string> = { endpoint: 'Form address (from Formspree)', email: 'Email address', eyebrow: 'Small heading above the title', title: 'Title', text: 'Text', link: 'Link text', button: 'Button text', caption: 'Photo caption', note: 'Small print' }
@@ -23,17 +23,21 @@ export const PAGE_TITLES: Record<string, string> = {
 }
 
 function pageDoc(site: string, page: string, defaults: Record<string, string>, title: string) {
-  const sections = [...new Set(Object.keys(defaults).map(k => k.split('_')[0]))]
+  const sections = [...new Set(Object.keys(defaults).map(k => k.split('_')[0].replace(/\d+$/, '')))]
   return defineType({
     name: docType(site, page),
     title,
     type: 'document',
     fieldsets: sections.map(s => ({ name: s, title: SECTION[s] ?? human(s), options: { collapsible: true, collapsed: sections.length > 3 } })),
     fields: Object.entries(defaults).map(([key, def]) => {
-      const [section, ...rest] = key.split('_')
+      const [part, ...rest] = key.split('_')
+      // Numbered groups (quality1, why2, phase3) share one fieldset; the number goes on the label
+      const section = part.replace(/\d+$/, '')
+      const num = part.match(/\d+$/)?.[0]
       const tail = rest.join('_')
       const base = tail.replace(/\d+$/, '')
-      const label = (/_hint$/.test(tail) ? human(tail.replace(/_hint$/, '')) + ' (gray example text)' : FIELD[base] ? FIELD[base] + (tail.match(/\d+$/)?.[0] ? ` ${tail.match(/\d+$/)![0]}` : '') : human(tail)) || human(key)
+      const label0 = (/_hint$/.test(tail) ? human(tail.replace(/_hint$/, '')) + ' (gray example text)' : FIELD[base] ? FIELD[base] + (tail.match(/\d+$/)?.[0] ? ` ${tail.match(/\d+$/)![0]}` : '') : human(tail)) || human(key)
+      const label = num ? `${label0} ${num}` : label0
       if (isVideoKey(key)) return defineField({ name: key, title: 'Background video', type: 'file', fieldset: section, options: { accept: 'video/mp4' }, description: 'MP4, 1920 × 1080, no sound, ideally under 8 MB. Leave empty to keep the current video.' })
       if (key === 'hero_image' && site === 'ac') return defineField({ name: key, title: 'Video still (shows while the video loads)', type: 'image', fieldset: section, description: 'A frame from the video. Leave empty to keep the current one.' })
       if (isImageKey(key)) {

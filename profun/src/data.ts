@@ -149,33 +149,33 @@ export const SERVICES: { id: string; short: string; title: string; lead: string;
   {
     id: 'planning', short: 'Planning', title: 'Strategies designed to operate.', color: '#3985FD',
     lead: 'We create plans that are executable, resilient and commercially grounded.',
-    desc: 'Strong planning ensures creative ambition translates into operational success. ProFun develops strategies that balance guest expectations with cost structures, workforce realities and financial feasibility.',
+    desc: 'Ensure projects have realistic and achievable goals to acquire and maintain long-term success. This includes formulated analysis and development of revenue opportunities, capacity and sizing requirements, organizational structure, and operating budgets.',
     items: ['Strategic, business and operational planning', 'Facility programming and operational input into design', 'Market analysis and ticketing strategy', 'Staffing and workforce planning', 'Owner representation and operational readiness'],
     cases: ['Osaka World Expo 2025', 'Dubai World Expo 2020', '2012 London Olympics', 'Absolut Home Experience', 'The Johnnie Walker Experience', 'Newfields', 'Newport Mansions', 'Dubai Parks and Resorts', 'Ain Dubai', 'Baha Mar Bay'],
   },
   {
     id: 'advisory', short: 'Advisory', title: 'Insight that powers operations.', color: '#15D2A4',
     lead: 'We combine sharp analysis with practical recommendations, at every stage of a project, to drive measurable impact.',
-    desc: 'Every attraction faces the same challenge: increasing revenue while controlling cost without sacrificing the visitor experience. ProFun’s advisory services deliver the strategies, audits and interventions needed to unlock performance.',
+    desc: 'Deliver expert advice and consultation to achieve operational efficiencies that maximize attendance and revenues and minimize costs. This includes development of a detailed roadmap on how to reach, measure, and sustain success metrics.',
     items: ['Operations, marketing and organizational audits', 'Revenue growth strategies (pricing, promotions, ticketing)', 'Employee engagement and leadership training', 'Service excellence improvement programs', 'Destination travel and relationship marketing strategies'],
     cases: ['Osaka World Expo 2025', 'Dubai World Expo 2020', 'Absolut Home Experience', 'The Johnnie Walker Experience', 'Dubai Parks and Resorts', 'Baha Mar Bay', 'Desert Falls Water & Adventure Park', 'Qiddiya', 'Please Touch Museum', 'QUEST'],
   },
   {
     id: 'training', short: 'Training', title: 'Developing and training teams that deliver.', color: '#FC026F',
     lead: 'We equip staff and leaders with the skills to improve guest experience, operations, safety, service and profitability.',
-    desc: 'Training is delivered through ProFun Academy, our training arm. We design training “by operators, for operators,” ensuring every module is grounded in best practice and tailored to client needs. Many of our programs have been recognized with IAAPA Brass Ring Awards for innovation and impact.',
+    desc: 'Design, develop and deliver training programs across the full range of attraction departments. This includes standard operating procedure development, certification programs, and tailored, role-specific learning programs, delivered through ProFun Academy, our training arm, by operators, for operators.',
     cases: ['Ferrari World', 'Paisley Park', 'The Strat', 'Qiddiya', 'Rock & Roll Hall of Fame', 'Natural History Museum LA', 'Expo 2010 Shanghai', 'Exploratorium', 'QUEST', 'The Crayola Experience'],
   },
   {
     id: 'implementation', short: 'Implementation', title: 'From strategy to opening day.', color: '#FFCA03',
     lead: 'We close the gap between planning and reality with hands-on execution.',
-    desc: 'A strategy is only as strong as its execution. ProFun supports full operational launch, from staff recruitment and training to systems integration and opening-day management. We anticipate risks, resolve bottlenecks and ensure the operation is positioned for long-term success.',
+    desc: 'Execute a strategy to ensure clients achieve fixed and measurable goals, mitigate arising challenges, and favorably position the operation for success. This includes full venue opening, training, and management to achieve an efficient, profitable long-term operation.',
     cases: ['Paisley Park', 'The Park at OWA', 'One Vanderbilt', 'Desert Falls Water & Adventure Park', 'The Strat', 'Qiddiya', 'Please Touch Museum', 'Natural History Museum LA', 'Expo 2010 Shanghai', 'Warner Bros. Studio Tour, The Making of Harry Potter', 'World of Coca-Cola', 'Mystic Seaport Museum', 'The Henry Ford', 'Exploratorium', 'QUEST', 'CNN Studio Tour', 'American Museum of Natural History', 'The Crayola Experience', 'Aquarium of the Pacific', 'Hershey’s Chocolate World'],
   },
   {
     id: 'management', short: 'Management', title: 'Operational excellence, sustained.', color: '#8238EB',
     lead: 'We manage attractions day-to-day so they run efficiently, profitably and consistently.',
-    desc: 'Design and construction are milestones, not endpoints. Sustained performance requires management discipline. ProFun provides on-site operational leadership across all functions, from guest services and ticketing to food & beverage, retail, finance, HR and maintenance. Our role: to safeguard guest satisfaction, optimize efficiency and protect profitability long after the ribbon is cut.',
+    desc: 'Deploy on-site teams to address all critical operations, including pre-opening and ongoing management, guest services, front gate and ticketing, ride and show systems, food and beverage, retail, maintenance, safety, finance, marketing, and human resources.',
     cases: ['2012 London Olympics', 'The Park at OWA', 'Desert Falls Water & Adventure Park', 'Qiddiya', 'Sky Deck Chicago', 'Rock & Roll Hall of Fame', 'uShaka Marine World', 'Mystic Seaport Museum', 'QUEST', 'CNN Studio Tour', 'College Football Hall of Fame', 'Mahanakhon Skywalk', 'Hershey’s Chocolate World'],
   },
 ]
@@ -393,10 +393,11 @@ export const AFFILIATIONS = [
 
 /* ── Key numbers ─────────────────────────────────────────────── */
 export const STATS: { numeric: number; suffix: string; label: string; color: string; ink: string }[] = [
-  { numeric: 45, suffix: '+', label: 'Years in the industry, since 1980', color: '#3985FD', ink: '#2F6FE0' },
+  { numeric: 45, suffix: '+', label: 'Years in business, since 1980', color: '#3985FD', ink: '#2F6FE0' },
   { numeric: 500, suffix: '+', label: 'Clients & projects on every continent', color: '#15D2A4', ink: '#0E9F7C' },
-  { numeric: 50, suffix: '', label: 'Countries, a record unmatched in the industry', color: '#FFCA03', ink: '#C99A00' },
-  { numeric: 5, suffix: '', label: 'Services, from planning to daily management', color: '#FC026F', ink: '#E0025F' },
+  { numeric: 50, suffix: '+', label: 'Countries served worldwide', color: '#99CA32', ink: '#7DA621' },
+  { numeric: 33, suffix: '', label: 'World expos & major events', color: '#FC026F', ink: '#E0025F' },
+  { numeric: 10, suffix: 'K+', label: 'Professionals trained', color: '#8238EB', ink: '#6B2AC9' },
 ]
 
 export const ACADEMY_URL = '../academy/index.html#/'

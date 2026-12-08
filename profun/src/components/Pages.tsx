@@ -11,6 +11,7 @@ import Stats from './Stats'
 import { AcademyBand } from './HomeSections'
 import Leadership from './Leadership'
 import { COPY as P } from '../copy'
+import { SHOW } from '../show'
 
 /* ── About ─────────────────────────────────────────────────────── */
 const LIGHT = ['#15D2A4', '#99CA32', '#FFCA03', '#00AFDC']
@@ -43,9 +44,10 @@ export function AboutPage() {
               <p className="text-[20px] text-[#6B6B65] leading-relaxed font-light mb-6">
                 {P.about.intro_text2}
               </p>
-              <p className="text-[20px] text-[#6B6B65] leading-relaxed font-light mb-12">
+              <p className="text-[20px] text-[#6B6B65] leading-relaxed font-light mb-6">
                 {P.about.intro_text3}
               </p>
+              {P.about.intro_text4 && <p className="text-[20px] text-[#6B6B65] leading-relaxed font-light mb-12">{P.about.intro_text4}</p>}
               <TextLink to="/team">{P.about.intro_link}</TextLink>
             </div>
             <div className={`lg:col-span-7 relative reveal reveal-delay-2 ${inView ? 'visible' : ''}`}>
@@ -82,6 +84,9 @@ export function AboutPage() {
         </div>
       </section>
 
+      {SHOW.about_mission !== false && <Mission />}
+      {SHOW.about_why !== false && <WhyProFun />}
+
       <section id="affiliations" className="bg-[#F9F8F6] px-6 sm:px-12 py-16 sm:py-20 lg:py-24">
         <div className="max-w-[1920px] mx-auto">
           <SectionHead eyebrow={P.about.affiliations_eyebrow} title={P.about.affiliations_title} />
@@ -99,6 +104,102 @@ export function AboutPage() {
       </section>
       <AcademyBand />
     </>
+  )
+}
+
+/* Our mission: photo beside the statement */
+function Mission() {
+  const { ref, inView } = useInView()
+  return (
+    <section id="mission" className="bg-[#000050] text-white px-6 sm:px-12 py-16 sm:py-20 lg:py-24 overflow-hidden">
+      <div ref={ref as React.RefObject<HTMLDivElement>} className="max-w-[1920px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div className={`lg:col-span-6 reveal ${inView ? 'visible' : ''}`}>
+          <div className={`aspect-[4/3] overflow-hidden bg-[#1C1C1A] img-reveal ${inView ? 'visible' : ''}`}>
+            <img src={P.about.mission_image} alt={P.about.mission_caption} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+          </div>
+          <p className="mt-4 text-[15px] text-white/60 font-light">{P.about.mission_caption}</p>
+        </div>
+        <div className={`lg:col-span-6 reveal reveal-delay-2 ${inView ? 'visible' : ''}`}>
+          <p className="text-[20px] font-semibold text-[#F85707] mb-4">{P.about.mission_eyebrow}</p>
+          <h2 className="font-serif text-balance text-[clamp(32px,3.2vw,50px)] leading-[1.12] tracking-[-0.01em] mb-8">{P.about.mission_title}</h2>
+          <div className="border-l-4 border-[#3985FD] pl-6 space-y-5 text-[19px] text-white/80 font-light leading-relaxed">
+            <p>{P.about.mission_text1}</p>
+            {P.about.mission_text2 && <p>{P.about.mission_text2}</p>}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* Why ProFun: the reasons, as a grid of cards */
+const WHY_COLORS = ['#3985FD', '#15D2A4', '#99CA32', '#FC026F', '#8238EB', '#F85707', '#00AFDC', '#FFCA03']
+function WhyProFun() {
+  const { ref, inView } = useInView()
+  const copy = P.about as Record<string, string>
+  const items = Object.keys(copy).filter(k => /^why\d+_text$/.test(k)).map(k => copy[k]).filter(Boolean)
+  return (
+    <section id="why" className="bg-[#F2F1EF] px-6 sm:px-12 py-16 sm:py-20 lg:py-24">
+      <div ref={ref as React.RefObject<HTMLDivElement>} className="max-w-[1920px] mx-auto">
+        <div className={`flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 reveal ${inView ? 'visible' : ''}`}>
+          <div>
+            <p className="text-[20px] font-semibold text-[#F85707] mb-4">{P.about.why_eyebrow}</p>
+            <h2 className="font-serif text-[clamp(32px,3vw,48px)] text-[#1C1C1A] leading-tight tracking-[-0.01em]">{P.about.why_title}</h2>
+          </div>
+          <p className="max-w-[460px] text-[18px] text-[#6B6B65] leading-relaxed font-light">{P.about.why_text}</p>
+        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {items.map((t, i) => (
+            <li key={i} className={`bg-white p-6 sm:p-8 flex items-start gap-5 ${i === items.length - 1 && items.length % 2 ? 'md:col-span-2' : ''} reveal reveal-delay-${Math.min(i + 1, 5)} ${inView ? 'visible' : ''}`}>
+              <span className="w-11 h-11 rounded-full flex-none flex items-center justify-center text-[16px] font-semibold text-white" style={{ background: WHY_COLORS[i % WHY_COLORS.length] }} aria-hidden="true">{i + 1}</span>
+              <p className="text-[18px] text-[#1C1C1A] leading-relaxed font-light pt-1.5">{t}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* What we deliver at every phase of a project */
+const PHASE_COLORS = ['#3985FD', '#15D2A4', '#99CA32', '#FC026F']
+function Phases() {
+  const { ref, inView } = useInView()
+  const copy = P.services as Record<string, string>
+  const phases = [1, 2, 3, 4].map(n => ({ label: copy[`phase${n}_label`], title: copy[`phase${n}_title`], items: (copy[`phase${n}_items`] ?? '').split('\n').map(x => x.trim()).filter(Boolean) })).filter(p => p.title)
+  return (
+    <section id="phases" className="bg-[#F2F1EF] px-6 sm:px-12 py-16 sm:py-20 lg:py-24">
+      <div ref={ref as React.RefObject<HTMLDivElement>} className="max-w-[1920px] mx-auto">
+        <div className={`flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 reveal ${inView ? 'visible' : ''}`}>
+          <div>
+            <p className="text-[20px] font-semibold text-[#F85707] mb-4">{P.services.phases_eyebrow}</p>
+            <h2 className="font-serif text-[clamp(32px,3vw,48px)] text-[#1C1C1A] leading-tight tracking-[-0.01em]">{P.services.phases_title}</h2>
+          </div>
+          <p className="max-w-[460px] text-[18px] text-[#6B6B65] leading-relaxed font-light">{P.services.phases_text}</p>
+        </div>
+        <ol className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          {phases.map((p, i) => (
+            <li key={i} className={`bg-white flex flex-col reveal reveal-delay-${i + 1} ${inView ? 'visible' : ''}`}>
+              <span className="h-1" style={{ background: PHASE_COLORS[i] }} aria-hidden="true" />
+              <div className="p-6 sm:p-8 flex-1">
+                <div className="flex items-center gap-4 mb-5">
+                  <span className="w-11 h-11 rounded-full flex-none flex items-center justify-center text-[17px] font-semibold text-white" style={{ background: PHASE_COLORS[i] }}>{i + 1}</span>
+                  <p className="text-[14px] font-semibold tracking-[0.08em] uppercase" style={{ color: PHASE_COLORS[i] === '#99CA32' ? '#7DA621' : PHASE_COLORS[i] }}>{p.label}</p>
+                </div>
+                <h3 className="font-serif text-[24px] text-[#000050] leading-snug mb-5">{p.title}</h3>
+                <ul className="space-y-2.5">
+                  {p.items.map(x => (
+                    <li key={x} className="flex gap-3 text-[16px] text-[#4A4A45] font-light leading-snug">
+                      <span className="mt-[8px] w-1.5 h-1.5 rounded-full flex-none" style={{ background: PHASE_COLORS[i] }} aria-hidden="true" />{x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   )
 }
 
@@ -221,6 +322,7 @@ export function ServicesPage() {
       <div className="bg-[#F9F8F6]">
         {SERVICES.map((s, i) => <ServiceBlock key={s.id} s={s} i={i} focus={focus?.id === s.id ? focus.n : 0} />)}
       </div>
+      {SHOW.services_phases !== false && <Phases />}
     </>
   )
 }

@@ -14,5 +14,8 @@ export const SHOW_FIELDS: Record<string, string> = {
   home_projects: 'Home: Featured projects',
   home_academy: 'Home: ProFun Academy band',
   home_clients: 'Home: Client logo strip',
+  about_mission: 'About: Our mission',
+  about_why: 'About: Why ProFun',
+  services_phases: 'Services: What we deliver at every phase',
 }
 export const SHOW: Record<string, boolean> = {}
