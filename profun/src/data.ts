@@ -163,7 +163,7 @@ export const SERVICES: { id: string; short: string; title: string; lead: string;
   {
     id: 'training', short: 'Training', title: 'Developing and training teams that deliver.', color: '#FC026F',
     lead: 'We equip staff and leaders with the skills to improve guest experience, operations, safety, service and profitability.',
-    desc: 'Design, develop and deliver training programs across the full range of attraction departments. This includes standard operating procedure development, certification programs, and tailored, role-specific learning programs, delivered through ProFun Academy, our training arm, by operators, for operators.',
+    desc: 'Design, develop and deliver training programs across the full range of attraction departments. This includes standard operating procedure development, certification programs, and tailored, role-specific learning programs, delivered through ProFun Academy, our training arm, by operators, for operators. Many of our programs have been recognized with IAAPA Brass Ring Awards for innovation and impact.',
     cases: ['Ferrari World', 'Paisley Park', 'The Strat', 'Qiddiya', 'Rock & Roll Hall of Fame', 'Natural History Museum LA', 'Expo 2010 Shanghai', 'Exploratorium', 'QUEST', 'The Crayola Experience'],
   },
   {
