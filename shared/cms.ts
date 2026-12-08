@@ -1,3 +1,4 @@
+import { wpLocal } from './wp'
 /*
   Content from the dashboard (Sanity Studio at /studio).
   Both sites call loadCms() once before they render, then copy the lists they
@@ -22,7 +23,7 @@ export type Cms = Partial<Record<ListType, Row[]>> & { pages?: Record<string, an
 
 /* Photo URL for a row: the uploaded photo (resized by Sanity), else the original one */
 export const rowImage = (r: Row, width = 1200) =>
-  r.imageUrl ? `${r.imageUrl}?w=${width}&auto=format` : (r.legacyImage ?? '')
+  r.imageUrl ? `${r.imageUrl}?w=${width}&auto=format` : wpLocal(r.legacyImage ?? '')
 
 /* Focus point set in the dashboard, as CSS object-position */
 export const rowFocus = (r: Row) => (r.imageUrl && r.imageHs ? `${Math.round(r.imageHs.x * 100)}% ${Math.round(r.imageHs.y * 100)}%` : undefined)
@@ -42,7 +43,7 @@ export async function loadCms(timeoutMs = 1500, pageTypes: string[] = []): Promi
 export const nestedImage = (img: any, legacy?: string, width = 1200) => {
   const ref = img?.asset?._ref as string | undefined
   const m = ref && /^image-([a-f0-9]+)-(\d+x\d+)-(\w+)$/.exec(ref)
-  return m ? `https://cdn.sanity.io/images/hxe3wh04/production/${m[1]}-${m[2]}.${m[3]}?w=${width}&auto=format` : (legacy ?? '')
+  return m ? `https://cdn.sanity.io/images/hxe3wh04/production/${m[1]}-${m[2]}.${m[3]}?w=${width}&auto=format` : wpLocal(legacy ?? '')
 }
 
 /* Replace the contents of a built-in list with the dashboard rows (only if the dashboard has any) */

@@ -2,8 +2,9 @@
   ProFun content, taken from profun.com.
   Images are served from profun.com's media library (PF) until final files are supplied.
 */
+import { wpLocal } from '../../shared/wp'
 export const PF = 'https://profun.com/wp-content/uploads/'
-export const pf = (p: string) => (/^(https?:|\.\/|\.\.\/)/.test(p) ? p : PF + p)
+export const pf = (p: string) => wpLocal(/^(https?:|\.\/|\.\.\/)/.test(p) ? p : PF + p)
 
 /* ── Sectors (the four approved tags) ─────────────────────────── */
 export type SectorId = 'commercial' | 'science' | 'brand' | 'expos'

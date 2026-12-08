@@ -4,6 +4,7 @@
 set -e
 rm -rf dist && mkdir -p dist
 (cd academy && npx vite build --outDir ../dist/academy --emptyOutDir)
+node scripts/wp-manifest.mjs
 (cd profun && npx vite build --outDir ../dist/profun --emptyOutDir)
 cp -r picker/. dist/
 # The content dashboard (Sanity Studio) at /studio
