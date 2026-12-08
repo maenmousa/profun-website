@@ -3,7 +3,7 @@ import { useClient, type Tool } from 'sanity'
 import { Box, Button, Card, Stack, Text, Heading } from '@sanity/ui'
 import { LexoRank } from 'lexorank'
 import { NEWS_ALL, isoDate, hasDay, isLogoImage } from '../../shared/news'
-import { OFFICES, FEATURED, CLIENTS, HOME_CLIENTS, AFFILIATIONS, STATS as PF_STATS, SECTORS, SERVICES, CASE_STUDIES, pf } from '../../profun/src/data'
+import { CLIENT_GROUPS, OFFICES, FEATURED, CLIENTS, HOME_CLIENTS, AFFILIATIONS, STATS as PF_STATS, SECTORS, SERVICES, CASE_STUDIES, pf } from '../../profun/src/data'
 import { CASE_DETAIL, LOCAL_IMG } from '../../profun/src/content'
 import { COPY as PF_COPY } from '../../profun/src/copy'
 import { isImageKey, isVideoKey, docType, showType } from '../../shared/copy'
@@ -60,13 +60,14 @@ const SETS: { title: string; docs: () => Doc[] }[] = [
   { title: 'ProFun: Services', docs: () => ranked(SERVICES.map(x => ({ _id: `pfService-${x.id}`, _type: 'pfService', code: x.id, short: x.short, title: x.title, color: x.color, lead: x.lead, desc: x.desc, ...(x.items ? { items: x.items } : {}), cases: x.cases }))) },
   { title: 'ProFun: Case studies', docs: () => ranked(CASE_STUDIES.map(([name, services, logo]) => {
       const d = CASE_DETAIL[name]
-      const photo = d ? (LOCAL_IMG[d.slug] ? `./projects/${LOCAL_IMG[d.slug]}.jpg` : pf(d.image)) : undefined
-      return { _id: `pfCaseStudy-${slug(name)}`, _type: 'pfCaseStudy', name, services, legacyLogo: pf(logo), ...(d ? { slug: d.slug, location: d.location, legacyImage: photo, body: d.body.join('\n\n') } : {}) }
+      const photo = d ? (/^\.\//.test(d.image) ? d.image : LOCAL_IMG[d.slug] ? `./projects/${LOCAL_IMG[d.slug]}.jpg` : pf(d.image)) : undefined
+      return { _id: `pfCaseStudy-${slug(name)}`, _type: 'pfCaseStudy', name, services, legacyLogo: pf(logo), ...(d ? { slug: d.slug, location: d.location, legacyImage: photo, body: d.body.join('\n\n'), ...(d.headline ? { headline: d.headline } : {}), ...(d.client ? { client: d.client } : {}), ...(d.scope ? { scope: d.scope } : {}), ...(d.academy ? { academyNote: d.academy } : {}) } : {}) }
     })) },
   { title: 'ProFun: Offices', docs: () => ranked(OFFICES.map(o => ({ _id: `pfOffice-${slug(o.name)}`, _type: 'pfOffice', name: o.name, address: o.lines.join('\n'), phone: o.phone, email: o.email }))) },
   { title: 'ProFun: Team', docs: () => ranked(TEAM_LIST.map(t => ({ _id: `pfTeam-${slug(t.name)}`, _type: 'pfTeam', name: t.name, role: t.role, bio: t.bio, legacyImage: t.photo }))) },
   { title: 'ProFun: Featured projects', docs: () => ranked(FEATURED.map(p => ({ _id: `pfFeatured-${slug(p.title)}`, _type: 'pfFeatured', title: p.title, location: p.location, sector: p.sector, about: p.about, legacyImage: p.image, ...(p.link ? { link: p.link } : {}), ...(p.linkLabel ? { linkLabel: p.linkLabel } : {}) }))) },
   { title: 'ProFun: Clients', docs: () => ranked(CLIENTS.map(([name, sectors, region, logo]) => ({ _id: `pfClient-${slug(name)}`, _type: 'pfClient', name, sectors, region, legacyImage: pf(logo), home: HOME_CLIENTS.includes(name), _patch: { home: HOME_CLIENTS.includes(name) } }))) },
+  { title: 'ProFun: Full client list', docs: () => ranked(CLIENT_GROUPS.map(g => ({ _id: `pfClientGroup-${slug(g.name)}`, _type: 'pfClientGroup', name: g.name, color: g.color, clients: g.clients }))) },
   { title: 'ProFun: Affiliations', docs: () => ranked(AFFILIATIONS.map(a => ({ _id: `pfAffiliation-${slug(a.name)}`, _type: 'pfAffiliation', name: a.name, color: a.color, big: !!(a as { big?: boolean }).big, legacyImage: a.logo }))) },
   { title: 'ProFun: Key numbers', docs: () => ranked(PF_STATS.map((s, i) => ({ _id: `pfStat-${i + 1}`, _type: 'pfStat', numeric: s.numeric, suffix: s.suffix, label: s.label, color: s.color }))) },
   { title: 'Academy: Pages', docs: () => pages('ac', AC_COPY) },

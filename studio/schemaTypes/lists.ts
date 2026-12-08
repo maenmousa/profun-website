@@ -74,8 +74,8 @@ export const acProject = list('acProject', 'Academy project', [
   defineField({ name: 'location', title: 'Location', type: 'string' }),
   photo(), legacy,
   defineField({ name: 'about', title: 'Short description', type: 'text', rows: 3 }),
-  defineField({ name: 'body', title: 'Case study (opens when the card is clicked)', type: 'text', rows: 10, description: 'Leave an empty line between paragraphs. Leave empty and the card has no case study button.' }),
-  defineField({ name: 'caseSlug', title: 'Matching ProFun case study page (optional)', type: 'string', description: 'The end of the ProFun case study link, e.g. "ferrari-world". Adds a "Full case study on ProFun" link.' }),
+  defineField({ name: 'body', title: 'Own case study text (only if there is no matching ProFun case study)', type: 'text', rows: 10, description: 'Leave an empty line between paragraphs. When the ProFun case study below is set, its text is shown instead, so both sites stay the same.' }),
+  defineField({ name: 'caseSlug', title: 'Matching ProFun case study page', type: 'string', description: 'The end of the ProFun case study link, e.g. "ferrari-world". The card then shows that case study, its scope and the Academy’s role, and links to the full page.' }),
 ], { title: 'title', subtitle: 'location' })
 export const acPartner = list('acPartner', 'Academy partner', logoRow, { title: 'name' })
 export const acStat = list('acStat', 'Academy key number', stat, { title: 'label', subtitle: 'suffix' })
@@ -112,19 +112,29 @@ export const pfService = list('pfService', 'ProFun service', [
   defineField({ name: 'lead', title: 'One-line summary', type: 'text', rows: 2 }),
   defineField({ name: 'desc', title: 'Description', type: 'text', rows: 5 }),
   defineField({ name: 'items', title: 'What’s included', type: 'array', of: [{ type: 'string' }] }),
-  defineField({ name: 'cases', title: 'Related case studies', type: 'array', of: [{ type: 'string' }], description: 'Use the exact case study name so it links to its page.' }),
+  defineField({ name: 'cases', title: 'Related case studies (no longer used)', type: 'array', of: [{ type: 'string' }], hidden: true, description: 'Related case studies now come from the services ticked on each case study.' }),
   defineField({ name: 'code', title: 'Code', type: 'string', hidden: true }),
 ], { title: 'short', subtitle: 'title' })
 export const pfCaseStudy = list('pfCaseStudy', 'ProFun case study', [
   defineField({ name: 'name', title: 'Name', type: 'string', validation: req }),
   defineField({ name: 'services', title: 'Services provided', type: 'array', of: [{ type: 'string' }], options: { list: SERVICE_NAMES } }),
+  defineField({ name: 'headline', title: 'Headline', type: 'string', description: 'One line under the name, e.g. "Opening the world\'s first Ferrari theme park."' }),
+  defineField({ name: 'client', title: 'Client', type: 'string' }),
   defineField({ name: 'location', title: 'Location', type: 'string' }),
+  defineField({ name: 'scope', title: 'ProFun scope', type: 'array', of: [{ type: 'string' }], description: 'The detailed scope items, e.g. "Training Program Design & Delivery".' }),
+  defineField({ name: 'academyNote', title: 'The ProFun Academy’s role (shown on the Academy site)', type: 'text', rows: 3, description: 'Shown highlighted when this case study opens from an Academy project card. Leave empty if the Academy was not involved.' }),
   defineField({ name: 'logo', title: 'Logo (in the case study grid)', type: 'image' }),
   defineField({ name: 'legacyLogo', title: 'Current logo', type: 'string', readOnly: true, hidden: ({ document }) => !document?.legacyLogo }),
   photo('Main photo (case study page)'), legacy,
   paragraphs('body', 'Case study text'),
   defineField({ name: 'slug', title: 'Page address', type: 'string', description: 'The end of the page link, e.g. "ferrari-world". Leave empty to show this case study without its own page.' }),
 ], { title: 'name', subtitle: 'location' })
+
+export const pfClientGroup = list('pfClientGroup', 'ProFun full client list group', [
+  defineField({ name: 'name', title: 'Sector name', type: 'string', validation: req }),
+  color,
+  defineField({ name: 'clients', title: 'Clients', type: 'array', of: [{ type: 'string' }], description: 'One client or project per row. Drag to reorder.' }),
+], { title: 'name' })
 
 export const pfOffice = list('pfOffice', 'ProFun office', [
   defineField({ name: 'name', title: 'Office name', type: 'string', validation: req }),
@@ -177,4 +187,4 @@ export const acProgram = list('acProgram', 'Academy program', [
   defineField({ name: 'pos', title: 'Focus', type: 'string', hidden: true }),
 ], { title: 'title', subtitle: 'category' })
 
-export const listTypes = [pfOffice, acValue, acService, acFormat, acProgram, pfSector, pfService, pfCaseStudy, pfTeam, pfFeatured, pfClient, pfAffiliation, pfStat, acTeam, acProject, acPartner, acStat]
+export const listTypes = [pfClientGroup, pfOffice, acValue, acService, acFormat, acProgram, pfSector, pfService, pfCaseStudy, pfTeam, pfFeatured, pfClient, pfAffiliation, pfStat, acTeam, acProject, acPartner, acStat]

@@ -36,6 +36,7 @@ export default defineConfig({
                 ordered('pfCaseStudy', 'Case studies'),
                 ordered('pfFeatured', 'Featured projects (Home)'),
                 ordered('pfClient', 'Clients'),
+                ordered('pfClientGroup', 'Full client list'),
                 ordered('pfTeam', 'Team (People page)'),
                 ordered('pfStat', 'Key numbers'),
                 ordered('pfAffiliation', 'Affiliations'),

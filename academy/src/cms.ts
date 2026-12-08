@@ -2,6 +2,7 @@ import { loadCms, fill, rowImage, rowFocus, inkFor, type Cms } from '../../share
 import { applyCopy, applyShow, showType, pageTypes } from '../../shared/copy'
 import { SHOW, SHOW_FIELDS } from './show'
 import { COPY } from './copy'
+import { applyCaseStudies } from '../../profun/src/cases'
 import { TEAM, PROJECTS, PARTNERS, STATS, VALUES, SERVICES, FORMATS, TAILORED, ACCREDITED, type Program } from './data'
 
 /* Copies the dashboard lists into the site's built-in lists. Runs once, before the first render. */
@@ -9,6 +10,7 @@ export function applyCms(c: Cms | null) {
   if (!c) return
   applyCopy('ac', COPY, c.pages)
   applyShow('ac', SHOW, SHOW_FIELDS, c.pages)
+  applyCaseStudies(c.pfCaseStudy) // ProFun case studies, shown inside the Academy project cards
   fill(TEAM, c.acTeam, r => ({ name: r.name, role: r.role ?? '', bio: r.bio ?? '', photo: rowImage(r, 800) }))
   fill(PROJECTS, c.acProject, r => ({
     title: r.title, about: r.about ?? '', category: r.category ?? '', location: r.location ?? '', image: rowImage(r, 1200),

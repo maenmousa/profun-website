@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type React from 'react'
 import { useInView } from '../hooks/useInView'
 import { useDeepLink, scrollToId } from '../lib/deeplink'
-import { CLIENTS, SECTORS, REGIONS, CASE_STUDIES, SERVICES, pf, type SectorId, type RegionId } from '../data'
+import { CLIENTS, CLIENT_GROUPS, SECTORS, REGIONS, CASE_STUDIES, SERVICES, pf, type SectorId, type RegionId } from '../data'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { SectionHead, Arrow } from './ui'
 import { LOCAL_IMG, CASE_DETAIL } from '../content'
@@ -159,8 +159,51 @@ export function ClientsFilter() {
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-[#6B6B65]">
           {SECTORS.map(s => <span key={s.id} className="inline-flex items-center gap-2"><span className="w-2 h-2 rounded-full" style={{ background: s.color }} />{s.name}</span>)}
         </div>
+
+        {/* Full client list, by sector */}
+        <FullClientList query={query} />
       </div>
     </section>
+  )
+}
+
+function FullClientList({ query }: { query: string }) {
+  const [open, setOpen] = useState(false)
+  const q = query.trim().toLowerCase()
+  const groups = CLIENT_GROUPS.map(g => ({ ...g, clients: q ? g.clients.filter(c => c.toLowerCase().includes(q)) : g.clients })).filter(g => g.clients.length)
+  const total = CLIENT_GROUPS.reduce((n, g) => n + g.clients.length, 0)
+  const show = open || !!q
+  if (!groups.length) return null
+  return (
+    <div className="mt-14 sm:mt-16 border-t border-[#E2E0DB] pt-10 sm:pt-12">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p className="text-[20px] font-semibold text-[#F85707] mb-2">{P.work.clients_full_eyebrow}</p>
+          <h3 className="font-serif text-[clamp(26px,2.4vw,36px)] text-[#000050] leading-tight tracking-[-0.01em]">{P.work.clients_full_title}</h3>
+        </div>
+        {!q && (
+          <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="inline-flex items-center gap-2.5 text-[16px] font-medium text-[#000050] hover:text-[#F85707] transition-colors">
+            {open ? P.work.clients_full_hide : `${P.work.clients_full_show} (${total})`}
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`}><path d="M2 4.5L6 8.5L10 4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+        )}
+      </div>
+      <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${show ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+        <div className="overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-10">
+            {groups.map(g => (
+              <section key={g.name} className={g.clients.length > 30 ? 'md:col-span-2' : ''}>
+                <span className="block h-1 mb-4" style={{ background: g.color }} aria-hidden="true" />
+                <h4 className="text-[15px] font-semibold tracking-[0.08em] uppercase mb-4" style={{ color: g.color }}>{g.name}</h4>
+                <ul className={`text-[15px] text-[#1C1C1A] font-light leading-relaxed ${g.clients.length > 30 ? 'sm:columns-2 lg:columns-3' : g.clients.length > 12 ? 'sm:columns-2' : ''} gap-x-8`}>
+                  {g.clients.map(c => <li key={c} className="break-inside-avoid py-0.5">{c}</li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -195,7 +238,9 @@ export function CaseStudies() {
             <li key={name} className="flex">
               <Link to={`/work/${CASE_DETAIL[name].slug}`} className="group flex-1 bg-white flex items-center gap-5 p-5 min-h-[112px] border border-transparent hover:border-[#000050] transition-colors">
                 <div className="w-20 h-16 flex-none flex items-center justify-center">
-                  <img src={pf(logo)} alt="" loading="lazy" decoding="async" className="max-w-full max-h-full object-contain" />
+                  {logo
+                    ? <img src={pf(logo)} alt="" loading="lazy" decoding="async" className="max-w-full max-h-full object-contain" />
+                    : <span className="w-14 h-14 rounded-full bg-[#F2F1EF] flex items-center justify-center text-[15px] font-semibold text-[#000050]" aria-hidden="true">{name.split(/\s+/).slice(0, 2).map(w => w[0]).join('')}</span>}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[16px] font-medium text-[#000050] leading-snug mb-2 group-hover:text-[#F85707] transition-colors">{name}</p>
@@ -321,6 +366,7 @@ function CaseStudy({ slug }: { slug: string }) {
             <div className="lg:col-span-5 order-2 lg:order-1">
               <p className={`text-[20px] font-semibold text-[#F85707] mb-4 reveal ${shown ? 'visible' : ''}`}>{P.work.case_eyebrow}</p>
               <h1 className={`font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] tracking-[-0.01em] mb-6 reveal reveal-delay-1 ${shown ? 'visible' : ''}`}>{name}</h1>
+              {d.headline && <p className={`text-[clamp(19px,1.5vw,23px)] text-[#4A4A45] font-light leading-snug mb-6 reveal reveal-delay-1 ${shown ? 'visible' : ''}`}>{d.headline}</p>}
               <p className={`inline-flex items-center gap-2.5 text-[19px] text-[#1C1C1A] font-light mb-10 reveal reveal-delay-2 ${shown ? 'visible' : ''}`}>
                 <svg width="14" height="18" viewBox="0 0 14 18" fill="none" aria-hidden="true"><path d="M7 17s6-5.6 6-10A6 6 0 1 0 1 7c0 4.4 6 10 6 10Z" stroke="#F85707" strokeWidth="1.4" /><circle cx="7" cy="7" r="2.2" fill="#F85707" /></svg>
                 {d.location}
@@ -363,10 +409,18 @@ function CaseStudy({ slug }: { slug: string }) {
           <aside className="lg:col-span-4 order-2 lg:order-1">
             <div className={`lg:sticky lg:top-32 reveal ${bodyVisible ? 'visible' : ''}`}>
               <div className="bg-white border border-[#E2E0DB]">
-                <div className="h-36 flex items-center justify-center p-8 border-b border-[#E2E0DB]">
-                  <img src={pf(logo)} alt={`${name} logo`} className="max-w-[70%] max-h-full object-contain" />
-                </div>
+                {logo && (
+                  <div className="h-36 flex items-center justify-center p-8 border-b border-[#E2E0DB]">
+                    <img src={pf(logo)} alt={`${name} logo`} className="max-w-[70%] max-h-full object-contain" />
+                  </div>
+                )}
                 <dl className="p-6 sm:p-8 space-y-5">
+                  {d.client && (
+                    <div>
+                      <dt className="text-[14px] font-medium text-[#6B6B65] mb-1.5">{P.work.case_client}</dt>
+                      <dd className="text-[17px] text-[#000050]">{d.client}</dd>
+                    </div>
+                  )}
                   <div>
                     <dt className="text-[14px] font-medium text-[#6B6B65] mb-1.5">{P.work.case_location}</dt>
                     <dd className="text-[17px] text-[#000050]">{d.location}</dd>
@@ -382,6 +436,16 @@ function CaseStudy({ slug }: { slug: string }) {
                       ))}
                     </dd>
                   </div>
+                  {!!d.scope?.length && (
+                    <div>
+                      <dt className="text-[14px] font-medium text-[#6B6B65] mb-2">{P.work.case_detail_scope}</dt>
+                      <dd>
+                        <ul className="space-y-1.5">
+                          {d.scope.map(x => <li key={x} className="flex gap-2.5 text-[15px] text-[#1C1C1A] leading-snug"><span className="mt-[8px] w-1 h-1 rounded-full bg-[#000050] flex-none" aria-hidden="true" />{x}</li>)}
+                        </ul>
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               </div>
               <Link to="/contact" className="mt-4 flex items-center justify-between gap-4 bg-[#000050] text-white px-6 sm:px-8 py-5 hover:bg-[#F85707] transition-colors group">

@@ -1,8 +1,8 @@
 import { loadCms, fill, rowImage, inkFor, nestedImage, type Cms } from '../../shared/cms'
 import { applyCopy, applyShow, showType, pageTypes } from '../../shared/copy'
 import { SHOW, SHOW_FIELDS } from './show'
-import { HERO_SLIDES, OFFICES, FEATURED, CLIENTS, HOME_CLIENTS, AFFILIATIONS, STATS, SECTORS, SERVICES, CASE_STUDIES, type SectorId, type RegionId } from './data'
-import { CASE_DETAIL } from './content'
+import { HERO_SLIDES, OFFICES, FEATURED, CLIENTS, CLIENT_GROUPS, HOME_CLIENTS, AFFILIATIONS, STATS, SECTORS, SERVICES, CASE_STUDIES, type SectorId, type RegionId } from './data'
+import { applyCaseStudies } from './cases'
 import { TEAM_LIST } from './team'
 import { COPY } from './copy'
 
@@ -32,6 +32,7 @@ export function applyCms(c: Cms | null) {
     title: r.title, location: r.location ?? '', sector: r.sector as SectorId, image: rowImage(r, 1600), about: r.about ?? '',
     ...(r.link ? { link: r.link, linkLabel: r.linkLabel || undefined } : {}),
   }))
+  fill(CLIENT_GROUPS, c.pfClientGroup, r => ({ name: r.name ?? '', color: r.color ?? '#3985FD', clients: (r.clients ?? []) as string[] }))
   fill(CLIENTS, c.pfClient, r => [r.name, (r.sectors ?? []) as SectorId[], r.region as RegionId, rowImage(r, 400)] as [string, SectorId[], RegionId, string])
   if (c.pfClient?.some(r => r.home)) HOME_CLIENTS.splice(0, HOME_CLIENTS.length, ...c.pfClient.filter(r => r.home).map(r => r.name))
   fill(AFFILIATIONS, c.pfAffiliation, r => ({ name: r.name, logo: rowImage(r, 600), color: r.color ?? '#000050', ...(r.big ? { big: true } : {}) }))
@@ -46,14 +47,7 @@ export function applyCms(c: Cms | null) {
     id: r.code, short: r.short ?? '', title: r.title ?? '', lead: r.lead ?? '', desc: r.desc ?? '', color: r.color ?? '#3985FD',
     ...(r.items?.length ? { items: r.items as string[] } : {}), cases: (r.cases ?? []) as string[],
   }))
-  if (c.pfCaseStudy?.length) {
-    fill(CASE_STUDIES, c.pfCaseStudy, r => [r.name, (r.services ?? []) as string[], nestedImage(r.logo, r.legacyLogo, 600)] as [string, string[], string])
-    for (const k of Object.keys(CASE_DETAIL)) delete CASE_DETAIL[k]
-    for (const r of c.pfCaseStudy) {
-      if (!r.slug) continue
-      CASE_DETAIL[r.name] = { slug: r.slug, location: r.location ?? '', image: rowImage(r, 1800), body: paras(r.body) }
-    }
-  }
+  applyCaseStudies(c.pfCaseStudy)
 }
 
 export const loadAndApplyCms = () => loadCms(1500, [...pageTypes('pf', COPY), showType('pf')]).then(applyCms)

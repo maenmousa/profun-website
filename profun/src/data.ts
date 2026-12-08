@@ -182,10 +182,24 @@ export const SERVICES: { id: string; short: string; title: string; lead: string;
 
 /* ── Case studies (with the services involved) ────────────────── */
 export const CASE_STUDIES: [string, string[], string][] = [
+  ["Qiddiya", ["Advisory", "Planning", "Training"], "2024/03/Qiddiya-logo.jpg"],
+  ["Saudi Entertainment Ventures (SEVEN)", ["Advisory", "Planning", "Implementation", "Training"], "./logos/seven.png"],
+  ["The Mukaab", ["Advisory", "Planning"], "./logos/the-mukaab.png"],
+  ["The Rig", ["Advisory", "Planning"], "./logos/the-rig.png"],
+  ["Merdeka 118", ["Planning", "Implementation", "Management", "Training"], "./logos/merdeka-118.png"],
+  ["Grand Hyatt Dubai Waterpark", ["Planning", "Implementation", "Management", "Training"], "./logos/grand-hyatt-dubai-waterpark.png"],
+  ["Ferrari World", ["Planning", "Implementation", "Management", "Training"], "2024/05/200x150-1.jpg"],
+  ["Yas Waterworld", ["Planning", "Implementation", "Training"], ""],
+  ["Doha Oasis Quest", ["Advisory", "Planning", "Implementation", "Management", "Training"], "2023/10/Doha-Oasis.png"],
+  ["Warner Bros. Studio Tour, The Making of Harry Potter", ["Implementation", "Planning"], "2023/10/Warner-Bros.jpg"],
+  ["American Museum of Natural History", ["Advisory", "Implementation", "Planning"], "2023/10/Amer-Museum-of-Nat-History.jpg"],
+  ["Longwood Gardens", ["Advisory", "Implementation", "Planning"], "./logos/longwood-gardens.png"],
+  ["Guggenheim Abu Dhabi", ["Advisory", "Implementation"], "./logos/guggenheim-abu-dhabi.png"],
+  ["Islamic Civilization Village", ["Advisory", "Planning", "Management"], "./logos/islamic-civilization-village.png"],
+  ["World Expos and Olympic Games", ["Planning", "Implementation", "Management", "Training"], "./logos/global-events.png"],
   ['Osaka World Expo 2025', ['Advisory', 'Planning'], '2026/02/expo-2025.jpg'],
   ['Dubai World Expo 2020', ['Advisory', 'Planning'], '2026/02/Expo-2020.png'],
   ['2012 London Olympics', ['Management', 'Planning'], '2026/02/London-2012-Logo-375x284.png'],
-  ['Ferrari World', ['Training'], '2024/05/200x150-1.jpg'],
   ['Absolut Home Experience', ['Advisory', 'Planning'], '2024/03/Absolut-Home-Experience-logo.jpg'],
   ['The Johnnie Walker Experience', ['Advisory', 'Planning'], '2024/03/Johnnie-Walker-Logo.jpg'],
   ['Newfields', ['Planning'], '2024/03/Newfields-logo.jpg'],
@@ -199,24 +213,20 @@ export const CASE_STUDIES: [string, string[], string][] = [
   ['Hudson Yards', ['Planning'], '2024/03/Hudson-Yards-logo.jpg'],
   ['Desert Falls Water & Adventure Park', ['Advisory', 'Implementation', 'Management', 'Planning'], '2024/03/Salwa.png'],
   ['The Strat', ['Implementation', 'Planning', 'Training'], '2024/03/Strat-logo.jpg'],
-  ['Qiddiya', ['Advisory', 'Implementation', 'Management', 'Planning', 'Training'], '2024/03/Qiddiya-logo.jpg'],
   ['Sky Deck Chicago', ['Management'], '2024/03/Sky-Deck-logo.jpg'],
   ['Rock & Roll Hall of Fame', ['Management', 'Planning', 'Training'], '2023/10/Rock-N-Rol-Hall.jpg'],
   ['Please Touch Museum', ['Advisory', 'Implementation', 'Planning'], '2024/03/Please-Touch-Museum-Logo.jpg'],
   ['Natural History Museum LA', ['Implementation', 'Planning', 'Training'], '2023/10/Nat-History-Museum-of-LAC.jpg'],
   ['Expo 2010 Shanghai', ['Implementation', 'Planning', 'Training'], '2023/10/003.png'],
   ['uShaka Marine World', ['Management', 'Planning'], '2023/10/Ushaka.png'],
-  ['Warner Bros. Studio Tour, The Making of Harry Potter', ['Implementation', 'Planning'], '2023/10/Warner-Bros.jpg'],
   ['World of Coca-Cola', ['Implementation', 'Planning'], '2023/10/Coca-Cola.jpg'],
   ['Mystic Seaport Museum', ['Implementation', 'Management', 'Planning'], '2023/10/Mystic-Seaport.jpg'],
   ['The Field Museum', ['Planning'], '2023/10/Field-Museum.jpg'],
   ['The Henry Ford', ['Implementation', 'Planning'], '2023/10/Ford.jpg'],
   ['Exploratorium', ['Implementation', 'Planning', 'Training'], '2023/10/Exploratorium.jpg'],
-  ['QUEST', ['Advisory', 'Implementation', 'Management', 'Planning', 'Training'], '2023/10/Doha-Oasis.png'],
   ['9/11 Memorial and Museum', ['Planning'], '2023/10/9-11-Memorial.jpg'],
   ['CNN Studio Tour', ['Implementation', 'Management', 'Planning'], '2023/10/CNN-tour.jpg'],
   ['California Academy of Sciences', ['Planning'], '2023/10/CA-Academy-of-Sciences.jpg'],
-  ['American Museum of Natural History', ['Implementation', 'Planning'], '2023/10/Amer-Museum-of-Nat-History.jpg'],
   ['College Football Hall of Fame', ['Management', 'Planning'], '2023/10/College-Football-Hall.jpg'],
   ['The Crayola Experience', ['Implementation', 'Planning', 'Training'], '2023/10/Crayola.jpg'],
   ['Aquarium of the Pacific', ['Implementation', 'Planning'], '2023/10/Aquarium-of-the-Pacific.jpg'],
@@ -315,6 +325,15 @@ export const CLIENTS: [string, SectorId[], RegionId, string][] = [
 ]
 
 /* Rotating photos behind the Home headline (desktop + lighter phone version). Editable in the dashboard. */
+/* Full client list by sector, as in the capabilities deck (shown under the logo wall) */
+export const CLIENT_GROUPS: { name: string; color: string; clients: string[] }[] = [
+  { name: "Commercial Attractions", color: "#F85707", clients: ["20th Century Fox World Malaysia", "Ain Dubai", "Angry Birds World - Doha", "Baha Mar", "Cartoon Network Water Park – Bali", "Cartoon Network Water Park – Orlando", "Chimelong Forest Kingdom", "Cirque Du Soleil", "City of Irvine, California", "City of Mammoth, California", "City of Miami, Florida", "Desert Falls Water & Adventure Park", "Doha Quest", "Dubai Parks and Resorts", "Electric Playhouse", "Ferrari World Abu Dhabi", "Grand Hyatt Dubai Waterpark", "Hudson Yards", "Katara Hospitality", "Lionsgate", "MahaNakhon Tower Bangkok", "Makkah Royal Clock Tower", "Meow Wolf", "Merdeka 118", "MGM", "Nakheel - Palm Jumeirah", "New Murabba", "Ocean Park Waterpark", "One Vanderbilt", "Paramount Studios", "The Park at OWA", "Qiddiya", "The RIG", "Salwa Resort Qatar", "Saudi Entertainment Ventures (SEVEN)", "Sky Deck Chicago (Willis Tower)", "Sony Pictures", "The STRAT", "Takamol", "Toro Verde Urban Park", "uShaka Marine World", "Warner Bros. Abu Dhabi", "Warner Bros. Studio Tour Hollywood", "Warner Bros. Studio Tour London", "Yas Waterworld Abu Dhabi"] },
+  { name: "Brand Centers", color: "#8238EB", clients: ["Absolut Home Experience", "Autostadt", "The Boeing Company", "Crayola Experience", "Diageo", "HASBRO", "Heineken", "Hershey’s Chocolate World", "Johnnie Walker Experience", "Las Vegas Raiders (NFL)", "National Basketball Association (NBA)", "National Football League (NFL)", "World of Coca-Cola"] },
+  { name: "Expositions & Events", color: "#3985FD", clients: ["British Columbia Tourism", "1982 World’s Fair, Knoxville", "1984 World’s Fair, New Orleans", "Expo 1986 Vancouver", "Expo 1988 Brisbane", "1992 AmeriFlora, Columbus", "Expo 1992 Seville", "1995 World’s Fair, Vienna/Budapest", "1998 Philippine National Exposition", "Expo 1998 Lisbon", "Expo 2000 Hanover", "Expo 2010 Shanghai", "Expo 2015 Canada", "Expo 2020 Dubai", "Expo 2025 Osaka", "Olympics (Multiple Summer and Winter)"] },
+  { name: "Cultural Experiences", color: "#15D2A4", clients: ["Academy of Motion Picture Arts & Sciences", "Alliance for Downtown New York", "American Museum of Natural History", "Aquarium of the Pacific", "Audubon Nature Institute", "Baltimore Zoo", "Bill & Melinda Gates Foundation", "Brookfield Zoo", "Brooklyn Botanic Garden", "Buffalo Bill Museum", "California Academy of Sciences", "Children’s Museum of Los Angeles", "Children’s Museum of Manhattan", "Clinton Presidential Center and Park", "College Football Hall of Fame", "Dallas Holocaust & Human Rights Museum", "Delaware Children’s Museum", "EdVenture", "ExpERIEnce Children’s Museum", "Exploratorium", "Federal Hall National Memorial", "Field Museum", "Ford Foundation", "Franklin D. Roosevelt Visitor Center", "Franklin Institute", "Georgia Aquarium", "Grand Ole Opry", "Guggenheim – Abu Dhabi", "The Henry Ford Museum", "Hershey Museum", "Independence Visitor Center", "Indianapolis Museum of Art", "Intrepid Sea, Air, & Space Museum", "Islamic Civilization Village", "Kennedy Space Center", "Liberty Science Center", "Lights of Liberty", "Long Beach Museum of Art", "Longwood Gardens", "Madison Square Garden", "The Mercer Museum", "MoMA", "Museum of Exploration and Innovation", "Museum of the American Revolution", "Mystic Seaport", "National Aquarium", "National Children’s Museum", "National Civil and Human Rights Museum", "National D-Day Museum/ WWII Museum", "National Museum of the US Army", "National Sept. 11th Memorial & Museum", "National Space Park", "Natural History Museum of L.A. County", "New York Botanical Garden", "Newport Mansions", "Obama Foundation", "Omaha Children’s Museum", "Orange County Marine Institute", "Paisley Park", "Philadelphia Zoo", "Please Touch Museum", "Powerhouse Science Center", "Pretend City", "Radio City Music Hall", "Rock & Roll Hall of Fame and Museum", "Ronald O. Perelman Performing Arts Ctr.", "San Antonio Children’s Museum", "SF MoMA", "The Shed", "Shedd Aquarium", "Smithsonian", "Space Center Houston", "Sports Museum of America", "Texas Rangers Hall of Fame", "Tubman African American Museum", "United Nations (UN) Live", "Whitney Museum of American Art", "Zayed National Museum Abu Dhabi"] },
+  { name: "Surf Pools", color: "#FC026F", clients: ["Cactus Surf", "Florida Surf Reserve", "La Vague Grand Paris", "Los Vientos Resort", "Neptune Beach Surf Club", "Pegasus Lodges & Resorts", "PHX Surf", "Shell Point Beach & Surf Club", "South Britannia Surf", "Wave House Rancho Mission Viejo"] },
+]
+
 export const HERO_SLIDES: { desktop: string; mobile: string; pos?: string }[] = ['ferrari-world', 'the-edge', 'quest-hero', 'amnh-rose', 'makkah-royal', 'mahanakhon']
   .map(n => ({ desktop: `./projects/${n}-hero.jpg`, mobile: `./projects/${n}-hero-720.jpg` }))
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type React from 'react'
 import { useInView } from '../hooks/useInView'
 import { useDeepLink, scrollToId } from '../lib/deeplink'
-import { SECTORS, SERVICES, AFFILIATIONS, ACADEMY_URL } from '../data'
+import { SECTORS, SERVICES, AFFILIATIONS, ACADEMY_URL, CASE_STUDIES } from '../data'
 import { Link } from 'react-router-dom'
 import { SectionHead, Arrow, TextLink } from './ui'
 import Services from './Services'
@@ -297,13 +297,16 @@ function ServiceBlock({ s, i, focus }: { s: typeof SERVICES[number]; i: number; 
                 </ul>
               </Fold>
             )}
-            <Fold label="Related case studies" count={s.cases.length} color={s.color} open={open === 'cases'} onToggle={() => toggle('cases')}>
+            {/* Case studies tagged with this service (tags are set on each case study) */}
+            {(() => { const cases = CASE_STUDIES.filter(c => c[1].includes(s.short)).map(c => c[0]); return (
+            <Fold label="Related Case Studies" count={cases.length} color={s.color} open={open === 'cases'} onToggle={() => toggle('cases')}>
               <p className="flex flex-wrap gap-2">
-                {s.cases.map(c => CASE_DETAIL[c]
+                {cases.map(c => CASE_DETAIL[c]
                   ? <Link key={c} to={`/work/${CASE_DETAIL[c].slug}`} className="inline-flex items-center gap-2 text-[14px] text-[#4A4A45] bg-white border border-[#E2E0DB] px-3 py-1.5 hover:border-[#000050] hover:text-[#000050] transition-colors">{c}</Link>
                   : <span key={c} className="text-[14px] text-[#4A4A45] bg-white border border-[#E2E0DB] px-3 py-1.5">{c}</span>)}
               </p>
             </Fold>
+            ) })()}
           </div>
         </div>
       </div>

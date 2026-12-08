@@ -17,6 +17,8 @@ export const COPY = {
     projects_hint: "Drag to explore",
     projects_case: "Read the Case Study",
     projects_case_full: "Full Case Study on ProFun",
+    projects_academy_role: "The ProFun Academy’s role",
+    projects_scope: "ProFun Scope",
     quote_text: "Training for operators,\nby operators.",
     quote_name: "The ProFun Academy",
     quote_role: "A division of ProFun, operating since 1980",

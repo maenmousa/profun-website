@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { caseBySlug } from '../../../profun/src/cases'
 import type React from 'react'
 import { useInView } from '../hooks/useInView'
 import { PROJECTS as projects } from '../data'
@@ -190,7 +191,7 @@ export default function Projects() {
               <div className="proj-about grid">
                 <div className="overflow-hidden">
                   <p className="pt-4 mt-4 border-t border-white/20 text-[14px] leading-normal lg:text-[15px] lg:leading-relaxed text-white/90">{project.about}</p>
-                  {project.body && project.body.length > 0 && (
+                  {((project.body && project.body.length > 0) || caseBySlug(project.caseSlug)) && (
                     <button
                       type="button"
                       onMouseDown={e => e.stopPropagation()}
@@ -224,6 +225,9 @@ function CaseStudy({ project, onClose }: { project: (typeof projects)[number]; o
     window.addEventListener('keydown', onKey)
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; lenis?.start() }
   }, [onClose])
+  // Text comes from the matching ProFun case study when there is one, so both sites stay in step
+  const pfCase = caseBySlug(project.caseSlug)
+  const body = pfCase?.body.length ? pfCase.body : (project.body ?? [])
   // Rendered into <body> so no animated parent can shift it
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-[#0A0A1E]/70 backdrop-blur-sm p-0 sm:p-6" onClick={onClose} role="presentation">
@@ -254,9 +258,28 @@ function CaseStudy({ project, onClose }: { project: (typeof projects)[number]; o
           </div>
         </div>
         <div className="p-6 sm:p-10 space-y-4 text-[17px] text-[#1C1C1A] font-light leading-relaxed">
-          {project.body?.map((p, i) => <p key={i}>{p}</p>)}
+          {pfCase?.headline && <p className="font-serif text-[clamp(21px,2vw,26px)] text-[#000050] leading-snug">{pfCase.headline}</p>}
+          {/* What the Academy did on this project */}
+          {pfCase?.academy && (
+            <div className="border-l-4 border-[#F85707] bg-[#FFF4EE] px-5 py-4">
+              <p className="text-[14px] font-medium text-[#F85707] mb-1">{P.home.projects_academy_role}</p>
+              <p className="text-[#1C1C1A] font-normal">{pfCase.academy}</p>
+            </div>
+          )}
+          {body.map((p, i) => <p key={i}>{p}</p>)}
+          {!!pfCase?.scope?.length && (
+            <div className="pt-2">
+              <p className="text-[14px] font-medium text-[#6B6B65] mb-2.5">{P.home.projects_scope}</p>
+              <ul className="flex flex-wrap gap-2">
+                {pfCase.scope.map(x => {
+                  const training = /train/i.test(x)
+                  return <li key={x} className={`text-[14px] px-3 py-1.5 border ${training ? 'bg-[#000050] border-[#000050] text-white font-medium' : 'border-[#E2E0DB] text-[#4A4A45]'}`}>{x}</li>
+                })}
+              </ul>
+            </div>
+          )}
           {project.caseSlug && (
-            <a href={`../profun/index.html#/work/${project.caseSlug}`} className="inline-flex items-center gap-2 pt-2 text-[15px] font-medium text-[#F85707] hover:gap-3 transition-all">
+            pfCase && <a href={`../profun/index.html#/work/${project.caseSlug}`} className="inline-flex items-center gap-2 pt-2 text-[15px] font-medium text-[#F85707] hover:gap-3 transition-all">
               {P.home.projects_case_full} <span aria-hidden="true">&rarr;</span>
             </a>
           )}
