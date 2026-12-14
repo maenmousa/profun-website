@@ -12,6 +12,7 @@ import { AcademyBand } from './HomeSections'
 import Leadership from './Leadership'
 import { COPY as P } from '../copy'
 import { SHOW } from '../show'
+import ValueCards from '../../../shared/ValueCards'
 
 /* ── About ─────────────────────────────────────────────────────── */
 const LIGHT = ['#15D2A4', '#99CA32', '#FFCA03', '#00AFDC']
@@ -132,30 +133,18 @@ function Mission() {
   )
 }
 
-/* Why ProFun: the reasons, as a grid of cards */
-const WHY_COLORS = ['#3985FD', '#15D2A4', '#99CA32', '#FC026F', '#8238EB', '#F85707', '#00AFDC', '#FFCA03']
+/* Why ProFun: same cards as the Academy's "Built Differently" */
+const WHY_COLORS = ['#F85707', '#3985FD', '#99CA32', '#FFCA03', '#00AFDC', '#15D2A4', '#8238EB', '#FC026F']
 function WhyProFun() {
   const { ref, inView } = useInView()
   const copy = P.about as Record<string, string>
-  const items = Object.keys(copy).filter(k => /^why\d+_text$/.test(k)).map(k => copy[k]).filter(Boolean)
+  const items = [1, 2, 3, 4, 5, 6, 7, 8]
+    .map(n => ({ title: copy[`why${n}_title`] ?? '', desc: copy[`why${n}_text`] ?? '', color: WHY_COLORS[n - 1] }))
+    .filter(x => x.title && x.desc)
   return (
     <section id="why" className="bg-[#F2F1EF] px-6 sm:px-12 py-16 sm:py-20 lg:py-24">
       <div ref={ref as React.RefObject<HTMLDivElement>} className="max-w-[1920px] mx-auto">
-        <div className={`flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 reveal ${inView ? 'visible' : ''}`}>
-          <div>
-            <p className="text-[20px] font-semibold text-[#F85707] mb-4">{P.about.why_eyebrow}</p>
-            <h2 className="font-serif text-[clamp(32px,3vw,48px)] text-[#1C1C1A] leading-tight tracking-[-0.01em]">{P.about.why_title}</h2>
-          </div>
-          <p className="max-w-[460px] text-[18px] text-[#6B6B65] leading-relaxed font-light">{P.about.why_text}</p>
-        </div>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {items.map((t, i) => (
-            <li key={i} className={`bg-white p-6 sm:p-8 flex items-start gap-5 ${i === items.length - 1 && items.length % 2 ? 'md:col-span-2' : ''} reveal reveal-delay-${Math.min(i + 1, 5)} ${inView ? 'visible' : ''}`}>
-              <span className="w-11 h-11 rounded-full flex-none flex items-center justify-center text-[16px] font-semibold text-white" style={{ background: WHY_COLORS[i % WHY_COLORS.length] }} aria-hidden="true">{i + 1}</span>
-              <p className="text-[18px] text-[#1C1C1A] leading-relaxed font-light pt-1.5">{t}</p>
-            </li>
-          ))}
-        </ul>
+        <ValueCards eyebrow={P.about.why_eyebrow} title={P.about.why_title} text={P.about.why_text} items={items} inView={inView} />
       </div>
     </section>
   )

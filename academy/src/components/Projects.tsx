@@ -207,14 +207,20 @@ export default function Projects() {
           </article>
         ))}
       </div>
-      {caseOpen !== null && projects[caseOpen] && <CaseStudy project={projects[caseOpen]} onClose={() => setCaseOpen(null)} />}
+      {caseOpen !== null && projects[caseOpen] && <CaseStudy index={caseOpen} onClose={() => setCaseOpen(null)} onGo={setCaseOpen} />}
     </section>
   )
 }
 
 /* Case study for a project, opened from its card. Text comes from the matching ProFun case study when there is one */
-function CaseStudy({ project, onClose }: { project: (typeof projects)[number]; onClose: () => void }) {
+const hasCase = (p: (typeof projects)[number]) => !!caseBySlug(p.caseSlug) || !!p.body?.length
+function CaseStudy({ index, onClose, onGo }: { index: number; onClose: () => void; onGo: (i: number) => void }) {
+  const project = projects[index]
   const pfCase = caseBySlug(project.caseSlug)
+  // Only the Academy's own projects, in the Academy's order
+  const list = projects.map((p, i) => (hasCase(p) ? i : -1)).filter(i => i >= 0)
+  const at = list.indexOf(index)
+  const slugs = projects.map(p => (caseBySlug(p.caseSlug) ? p.caseSlug : '')).filter(Boolean).join(',')
   return (
     <CaseModal
       data={{
@@ -222,10 +228,11 @@ function CaseStudy({ project, onClose }: { project: (typeof projects)[number]; o
         headline: pfCase?.headline, academy: pfCase?.academy, scope: pfCase?.scope,
         body: pfCase?.body.length ? pfCase.body : (project.body ?? []),
       }}
-      labels={{ academyRole: P.home.projects_academy_role, scope: P.home.projects_scope, full: P.home.projects_case_full }}
-      fullHref={pfCase ? `../profun/index.html#/work/${project.caseSlug}` : undefined}
+      labels={{ academyRole: P.home.projects_academy_role, scope: P.home.projects_scope, full: P.home.projects_case_full, prev: 'Previous project', next: 'Next project' }}
+      fullHref={pfCase ? `../profun/index.html#/work/${project.caseSlug}?from=academy&list=${slugs}` : undefined}
       onClose={onClose}
       lenis={getLenis}
+      nav={{ pos: at + 1, total: list.length, onPrev: () => onGo(list[(at - 1 + list.length) % list.length]), onNext: () => onGo(list[(at + 1) % list.length]) }}
     />
   )
 }

@@ -12,25 +12,36 @@ export type CaseModalData = {
   body: string[]
   scope?: string[]
 }
-export type CaseModalLabels = { academyRole: string; scope: string; full: string }
+export type CaseModalLabels = { academyRole: string; scope: string; full: string; prev?: string; next?: string }
+export type CaseModalNav = { onPrev: () => void; onNext: () => void; pos: number; total: number }
 
-export default function CaseModal({ data, labels, fullHref, onClose, lenis }: {
+export default function CaseModal({ data, labels, fullHref, onClose, lenis, nav }: {
   data: CaseModalData
   labels: CaseModalLabels
   fullHref?: string
   onClose: () => void
   lenis?: () => { stop(): void; start(): void } | null | undefined
+  nav?: CaseModalNav
 }) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const closeFn = useRef(onClose)
   closeFn.current = onClose
+  const navRef = useRef(nav)
+  navRef.current = nav
+  const scrollRef = useRef<HTMLDivElement>(null)
+  // Back to the top when stepping to another project
+  useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }) }, [data.title])
   useEffect(() => {
     const l = lenis?.()
     l?.stop()
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeFn.current() }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeFn.current()
+      if (e.key === 'ArrowRight') navRef.current?.onNext()
+      if (e.key === 'ArrowLeft') navRef.current?.onPrev()
+    }
     window.addEventListener('keydown', onKey)
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; l?.start() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -45,11 +56,34 @@ export default function CaseModal({ data, labels, fullHref, onClose, lenis }: {
         aria-label={data.title}
         onClick={e => e.stopPropagation()}
         data-lenis-prevent
+        ref={scrollRef}
         className="relative w-full max-w-[860px] max-h-[92svh] overflow-y-auto overscroll-contain bg-white shadow-[0_40px_80px_-30px_rgba(0,0,40,0.6)]"
       >
         <div className="relative aspect-[16/8] bg-[#111110]">
           <img src={data.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          {/* Previous / next project, within this site's list */}
+          {nav && nav.total > 1 && (
+            <div className="absolute left-4 top-4 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={nav.onPrev}
+              aria-label={labels.prev ?? 'Previous'}
+              className="w-10 h-10 rounded-full bg-black/45 text-white border border-white/40 flex items-center justify-center transition-colors hover:bg-white hover:text-[#000050]"
+            >
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true" className="rotate-180"><path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+              <span className="px-2 text-[13px] font-medium text-white tabular-nums bg-black/45 py-1">{nav.pos} / {nav.total}</span>
+            <button
+              type="button"
+              onClick={nav.onNext}
+              aria-label={labels.next ?? 'Next'}
+              className="w-10 h-10 rounded-full bg-black/45 text-white border border-white/40 flex items-center justify-center transition-colors hover:bg-white hover:text-[#000050]"
+            >
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true" className=""><path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+            </div>
+          )}
           <button
             ref={closeRef}
             type="button"

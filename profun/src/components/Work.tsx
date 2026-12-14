@@ -3,7 +3,7 @@ import type React from 'react'
 import { useInView } from '../hooks/useInView'
 import { useDeepLink, scrollToId } from '../lib/deeplink'
 import { CLIENTS, CLIENT_GROUPS, SECTORS, REGIONS, CASE_STUDIES, SERVICES, pf, type SectorId, type RegionId } from '../data'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { SectionHead, Arrow } from './ui'
 import { LOCAL_IMG, CASE_DETAIL } from '../content'
 import Projects from './Projects'
@@ -290,7 +290,16 @@ export function CaseStudyPage() {
 
 function CaseStudy({ slug }: { slug: string }) {
   const navigate = useNavigate()
-  const idx = CASE_STUDIES.findIndex(c => CASE_DETAIL[c[0]].slug === slug)
+  // Opened from the Academy site: step only through the Academy's projects, in its order
+  const [params] = useSearchParams()
+  const fromAcademy = params.get('from') === 'academy'
+  const order = (params.get('list') ?? '').split(',').filter(Boolean)
+  const LIST = fromAcademy && order.length
+    ? order.map(s => CASE_STUDIES.find(c => CASE_DETAIL[c[0]]?.slug === s)).filter((c): c is (typeof CASE_STUDIES)[number] => !!c)
+    : CASE_STUDIES
+  const q = fromAcademy && order.length ? `?from=academy&list=${order.join(',')}` : ''
+  const to = (c: (typeof CASE_STUDIES)[number]) => `/work/${CASE_DETAIL[c[0]].slug}${q}`
+  const idx = LIST.findIndex(c => CASE_DETAIL[c[0]].slug === slug)
   const [shown, setShown] = useState(false)
   const [progress, setProgress] = useState(0)
   const bodyRef = useRef<HTMLDivElement>(null)
@@ -311,21 +320,22 @@ function CaseStudy({ slug }: { slug: string }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const n = CASE_STUDIES.length
-  const prev = idx >= 0 ? CASE_STUDIES[(idx - 1 + n) % n] : null
-  const next = idx >= 0 ? CASE_STUDIES[(idx + 1) % n] : null
+  const n = LIST.length
+  const prev = idx >= 0 ? LIST[(idx - 1 + n) % n] : null
+  const next = idx >= 0 ? LIST[(idx + 1) % n] : null
 
   // Arrow keys step through the case studies
   useEffect(() => {
     if (!prev || !next) return
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.closest?.('input, textarea')) return
-      if (e.key === 'ArrowRight') navigate(`/work/${CASE_DETAIL[next[0]].slug}`)
-      if (e.key === 'ArrowLeft') navigate(`/work/${CASE_DETAIL[prev[0]].slug}`)
+      if (e.key === 'ArrowRight') navigate(to(next))
+      if (e.key === 'ArrowLeft') navigate(to(prev))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [prev, next, navigate])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prev, next, navigate, q])
 
   if (idx < 0 || !prev || !next) return (
     <section className="bg-[#F9F8F6] px-6 sm:px-12 py-24 text-center">
@@ -334,13 +344,13 @@ function CaseStudy({ slug }: { slug: string }) {
     </section>
   )
 
-  const [name, services, logo] = CASE_STUDIES[idx]
+  const [name, services, logo] = LIST[idx]
   const d = CASE_DETAIL[name]
   const svcColor = (x: string) => SERVICES.find(v => v.short === x)?.color ?? '#000050'
   const accent = svcColor(services[0])
   const [lead, ...rest] = d.body
   // Related: the case studies that share the most services
-  const related = CASE_STUDIES
+  const related = LIST
     .filter(c => c[0] !== name && c[0] !== next[0])
     .map(c => [c, c[1].filter(x => services.includes(x)).length] as const)
     .sort((a, b) => b[1] - a[1])
@@ -355,11 +365,30 @@ function CaseStudy({ slug }: { slug: string }) {
         <div className="max-w-[1920px] mx-auto">
           <div className={`flex items-center justify-between gap-6 mb-10 sm:mb-14 reveal ${shown ? 'visible' : ''}`}>
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-[#6B6B65] min-w-0">
-              <Link to="/work" className="hover:text-[#F85707] transition-colors">{P.menu.work_label}</Link>
-              <span aria-hidden="true">/</span>
-              <Link to="/work?go=case-studies" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.cases_eyebrow}</Link>
+              {fromAcademy ? (
+                <>
+                  <a href="../academy/index.html#/" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.case_academy}</a>
+                  <span aria-hidden="true">/</span>
+                  <a href="../academy/index.html#/projects" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.case_academy_projects}</a>
+                </>
+              ) : (
+                <>
+                  <Link to="/work" className="hover:text-[#F85707] transition-colors">{P.menu.work_label}</Link>
+                  <span aria-hidden="true">/</span>
+                  <Link to="/work?go=case-studies" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.cases_eyebrow}</Link>
+                </>
+              )}
             </nav>
-            <p className="text-[15px] font-medium text-[#000050] tabular-nums whitespace-nowrap">{pad(idx + 1)} <span className="text-[#A8A59F]">/ {n}</span></p>
+            {/* Previous / next, within this list */}
+            <div className="flex items-center gap-3 sm:gap-4 flex-none">
+              <Link to={to(prev)} aria-label={`${P.work.case_prev}: ${prev[0]}`} title={prev[0]} className="w-11 h-11 rounded-full border border-[#D5D2CC] text-[#000050] flex items-center justify-center transition-all duration-300 hover:bg-[#000050] hover:border-[#000050] hover:text-white hover:-translate-x-0.5">
+                <Arrow className="rotate-180" />
+              </Link>
+              <p className="text-[15px] font-medium text-[#000050] tabular-nums whitespace-nowrap">{pad(idx + 1)} <span className="text-[#A8A59F]">/ {n}</span></p>
+              <Link to={to(next)} aria-label={`${P.work.case_next}: ${next[0]}`} title={next[0]} className="w-11 h-11 rounded-full border border-[#D5D2CC] text-[#000050] flex items-center justify-center transition-all duration-300 hover:bg-[#F85707] hover:border-[#F85707] hover:text-white hover:translate-x-0.5">
+                <Arrow />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -480,7 +509,7 @@ function CaseStudy({ slug }: { slug: string }) {
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {related.map((c, i) => (
               <li key={c[0]} className={`reveal reveal-delay-${i + 1} ${relVisible ? 'visible' : ''}`}>
-                <Link to={`/work/${CASE_DETAIL[c[0]].slug}`} className="group block bg-white h-full">
+                <Link to={to(c)} className="group block bg-white h-full">
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#1C1C1A]">
                     <img src={caseImage(c[0])} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
                     <span className="absolute bottom-0 left-0 right-0 h-1 flex" aria-hidden="true">{c[1].map(x => <span key={x} className="flex-1" style={{ background: svcColor(x) }} />)}</span>
@@ -499,12 +528,12 @@ function CaseStudy({ slug }: { slug: string }) {
 
       {/* Up next */}
       <section className="bg-[#111110] text-white">
-        <Link to={`/work/${CASE_DETAIL[next[0]].slug}`} className="cs-next group relative block overflow-hidden">
+        <Link to={to(next)} className="cs-next group relative block overflow-hidden">
           <img src={caseImage(next[0])} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-40 transition-all duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:opacity-55 group-hover:scale-[1.05]" />
           <span className="absolute inset-0 bg-gradient-to-r from-[#111110] via-[#111110]/75 to-[#111110]/20" aria-hidden="true" />
           <div className="relative max-w-[1920px] mx-auto px-6 sm:px-12 py-16 sm:py-24 lg:py-28 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
             <div className="max-w-[900px]">
-              <p className="text-[16px] font-medium text-white/60 mb-4 tabular-nums">Up next · {pad((idx + 1) % n + 1)} / {n}</p>
+              <p className="text-[16px] font-medium text-white/60 mb-4 tabular-nums">{P.work.case_next} · {pad((idx + 1) % n + 1)} / {n}</p>
               <p className="font-serif text-[clamp(36px,4.6vw,72px)] leading-[1.05] tracking-[-0.015em]">{next[0]}</p>
               <p className="mt-4 text-[18px] text-white/70 font-light">{CASE_DETAIL[next[0]].location}</p>
             </div>
@@ -515,14 +544,21 @@ function CaseStudy({ slug }: { slug: string }) {
         </Link>
         <div className="border-t border-white/10">
           <div className="max-w-[1920px] mx-auto px-6 sm:px-12 py-5 flex items-center justify-between gap-6 text-[15px]">
-            <Link to={`/work/${CASE_DETAIL[prev[0]].slug}`} className="group inline-flex items-center gap-3 text-white/70 hover:text-white transition-colors min-w-0">
+            <Link to={to(prev)} className="group inline-flex items-center gap-3 text-white/70 hover:text-white transition-colors min-w-0">
               <Arrow className="rotate-180 flex-none transition-transform group-hover:-translate-x-1" />
-              <span className="truncate"><span className="hidden sm:inline">Previous: </span>{prev[0]}</span>
+              <span className="truncate"><span className="hidden sm:inline">{P.work.case_prev}: </span>{prev[0]}</span>
             </Link>
-            <Link to="/work?go=case-studies" className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors whitespace-nowrap">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="6" height="6" /><rect x="8" width="6" height="6" /><rect y="8" width="6" height="6" /><rect x="8" y="8" width="6" height="6" /></svg>
-              All {n}
-            </Link>
+            {fromAcademy ? (
+              <a href="../academy/index.html#/projects" className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors whitespace-nowrap">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="6" height="6" /><rect x="8" width="6" height="6" /><rect y="8" width="6" height="6" /><rect x="8" y="8" width="6" height="6" /></svg>
+                All {n}
+              </a>
+            ) : (
+              <Link to="/work?go=case-studies" className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors whitespace-nowrap">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="6" height="6" /><rect x="8" width="6" height="6" /><rect y="8" width="6" height="6" /><rect x="8" y="8" width="6" height="6" /></svg>
+                All {n}
+              </Link>
+            )}
           </div>
         </div>
       </section>
