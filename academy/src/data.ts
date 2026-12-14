@@ -111,12 +111,11 @@ export const TEAM: { name: string; photo: string; role: string; bio: string }[] 
 export const PROJECTS: { title: string; about: string; category: string; location: string; image: string; body?: string[]; caseSlug?: string }[] = [
   {
     title: 'Grand Hyatt Dubai Waterpark',
-    about: "A resort waterpark in the heart of Dubai, with slides, pools and water play for the whole family.",
+    about: "A resort waterpark in the heart of Dubai, opened in November and operated day to day by ProFun.",
     category: 'Commercial Attraction',
     location: 'Dubai, UAE',
     image: './grand-hyatt-waterpark-card.jpg',
     caseSlug: 'grand-hyatt-dubai-waterpark',
-    body: ["Set within one of Dubai's best-known resort destinations, the Grand Hyatt Dubai Waterpark brings slides, pools and water play together for hotel guests and day visitors alike.", "ProFun Academy supported the park's team with tailored training focused on guest safety, attraction operations and service standards, helping staff deliver a consistent, confident experience from the first guest of the day to the last."],
   },
   {
     title: 'Qiddiya City',

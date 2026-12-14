@@ -45,7 +45,7 @@ export const CASE_DETAIL: Record<string, CaseDetail> = {
     "ProFun is currently leading the pre-opening and operational readiness of the Merdeka 118 observation deck. Our work includes developing operating procedures, guest journey and flow strategies, staffing and training plans, safety protocols, and opening-readiness programs. ProFun is working closely with the project team to establish the systems, standards, and operational capabilities required to deliver a safe, efficient, and high-quality guest experience.",
     "Following opening, ProFun will manage the attraction’s ongoing operations, providing continuity from pre-opening planning through day-to-day management and performance optimization.",
   ] },
-  "Grand Hyatt Dubai Waterpark": { slug: "grand-hyatt-dubai-waterpark", location: "Dubai, UAE", image: "./projects/grand-hyatt-dubai-waterpark.jpg", headline: "Opening the Grand Hyatt Dubai waterpark.", client: "Grand Hyatt Dubai",
+  "Grand Hyatt Dubai Waterpark": { slug: "grand-hyatt-dubai-waterpark", location: "Dubai, UAE", image: "./projects/grand-hyatt-dubai-waterpark.jpg", headline: "Opening and operating the Grand Hyatt Dubai Waterpark.", client: "Grand Hyatt Dubai",
     scope: ["Design & Business Planning", "Pre-Opening Implementation", "Technical Services", "Operational Management", "Policy & Procedure Development", "Training Program Design & Delivery"],
     academy: "Recruitment, training programs and SOP development for the pre-opening team, with ongoing staff training since the park opened.",
     body: [
