@@ -407,4 +407,4 @@ export const STATS: { numeric: number; suffix: string; label: string; color: str
   { numeric: 10, suffix: 'K+', label: 'Professionals trained', color: '#8238EB', ink: '#6B2AC9' },
 ]
 
-export const ACADEMY_URL = '../academy/index.html#/'
+export const ACADEMY_URL = '/academy/'

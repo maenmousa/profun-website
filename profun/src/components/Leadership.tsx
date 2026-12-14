@@ -3,10 +3,12 @@ import type React from 'react'
 import { useInView } from '../hooks/useInView'
 import { TEAM_LIST as team } from '../team'
 import { COPY as P } from '../copy'
+import { usePageHeading } from '../lib/heading'
 
 const initials = (name: string) => name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('')
 
 export default function Leadership() {
+  const PageH = usePageHeading()
   const { ref, inView } = useInView()
   const { ref: ref2, inView: inView2 } = useInView()
   const [openIdx, setOpenIdx] = useState<number | null>(null)
@@ -21,9 +23,9 @@ export default function Leadership() {
         >
           <div className="lg:col-span-4">
             <p className="text-[20px] font-semibold text-[#F85707] mb-4">{P.team.head_eyebrow}</p>
-            <h2 className="font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] tracking-[-0.01em]">
+            <PageH className="font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] tracking-[-0.01em]">
               {P.team.head_title}
-            </h2>
+            </PageH>
           </div>
           <div className="lg:col-span-5 lg:col-start-8 flex items-end">
             <p className="text-[19px] text-[#6B6B65] leading-relaxed font-light">

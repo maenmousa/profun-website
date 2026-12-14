@@ -366,9 +366,9 @@ function CaseStudy({ slug }: { slug: string }) {
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-[#6B6B65] min-w-0">
               {fromAcademy ? (
                 <>
-                  <a href="../academy/index.html#/" className="hidden sm:inline hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.case_academy}</a>
+                  <a href="/academy/" className="hidden sm:inline hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.case_academy}</a>
                   <span aria-hidden="true" className="hidden sm:inline">/</span>
-                  <a href="../academy/index.html#/projects" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.case_academy_projects}</a>
+                  <a href="/academy/projects" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.case_academy_projects}</a>
                 </>
               ) : (
                 <>
@@ -526,7 +526,7 @@ function CaseStudy({ slug }: { slug: string }) {
         <div className="border-t border-white/10">
           <div className="max-w-[1920px] mx-auto px-6 sm:px-12 py-5 flex items-center justify-center text-[15px]">
             {fromAcademy ? (
-              <a href="../academy/index.html#/projects" className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors whitespace-nowrap">
+              <a href="/academy/projects" className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors whitespace-nowrap">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="6" height="6" /><rect x="8" width="6" height="6" /><rect y="8" width="6" height="6" /><rect x="8" y="8" width="6" height="6" /></svg>
                 All {n}
               </a>

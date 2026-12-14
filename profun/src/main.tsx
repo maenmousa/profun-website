@@ -3,6 +3,14 @@ import ReactDOM from 'react-dom/client'
 import './index.css'
 import { loadAndApplyCms } from './cms'
 import { setLocalWp } from '../../shared/wp'
+
+// Old links (…/index.html#/about) move to the real page address (/profun/about)
+{
+  const { pathname, hash, search } = window.location
+  const fromHash = hash.startsWith('#/')
+  const path = fromHash ? '/profun' + hash.slice(1) : pathname.replace(/\/index\.html$/, '/')
+  if (fromHash || path !== pathname) history.replaceState(null, '', fromHash ? path : path + search + hash)
+}
 import wpFiles from './wp-manifest.json'
 
 // Old profun.com images already copied into this site are served from here

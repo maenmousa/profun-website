@@ -4,9 +4,11 @@ import type React from 'react'
 import { useInView } from '../hooks/useInView'
 import { COPY as P } from '../copy'
 import { SERVICES as services } from '../data'
+import { usePageHeading } from '../lib/heading'
 
 
 export default function Services() {
+  const PageH = usePageHeading()
   const { ref, inView } = useInView()
 
   return (
@@ -19,9 +21,9 @@ export default function Services() {
         >
           <div>
             <p className="text-[20px] font-semibold text-[#F85707] mb-4">{P.services.head_eyebrow}</p>
-            <h2 className="font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] max-w-[760px] tracking-[-0.01em]">
+            <PageH className="font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] max-w-[760px] tracking-[-0.01em]">
               {P.services.head_title}
-            </h2>
+            </PageH>
           </div>
         </div>
 

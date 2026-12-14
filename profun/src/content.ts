@@ -51,7 +51,7 @@ export const CASE_DETAIL: Record<string, CaseDetail> = {
     body: [
     "The Grand Hyatt Dubai Waterpark is a premier hospitality-integrated waterpark destination located within the iconic Grand Hyatt Dubai, a 5-star luxury resort in the heart of the city. The waterpark enhances the resort’s offering with a curated mix of family-friendly attractions, leisure pools, and immersive guest experiences.",
     "ProFun worked closely with the client and project stakeholders to develop the operational strategy and support the design and business planning for the project. We led the full pre-opening phase, including operational readiness, staffing strategy, recruitment, training programs, SOP development, and safety planning.",
-    "ProFun is now overseeing the day-to-day operation of the waterpark following its opening in November, providing on-site operational management, staff training, hiring support, and financial oversight to optimize performance, enhance the guest experience, and maintain the highest safety standards.",
+    "ProFun is now overseeing the day-to-day operation of the waterpark following its opening in November 2025, providing on-site operational management, staff training, hiring support, and financial oversight to optimize performance, enhance the guest experience, and maintain the highest safety standards.",
   ] },
   "Ferrari World": { slug: "ferrari-world", location: "Abu Dhabi, UAE", image: "2024/05/Ferrari-World.jpg", headline: "Opening the world's first Ferrari theme park.", client: "Ferrari World Abu Dhabi",
     scope: ["Planning", "Pre-Opening Implementation", "Operational Management", "Policy & Procedure Development", "Training Program Design & Delivery"],

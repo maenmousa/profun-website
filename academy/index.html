@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="<!-- figma:lang -->">
   <head>
+    <base href="/academy/" />
     <!-- figma:head-start -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,7 +19,14 @@
   </head>
   <body>
     <!-- figma:body-start -->
-    <div id="root"></div>
+    <div id="root"><div id="boot" aria-hidden="true"></div></div>
+    <style>
+      /* Shown until the site starts: the home hero photo (other pages get a plain dark screen) */
+      #boot { height: 100svh; background: #F2F1EF; }
+      html.home #boot { background: linear-gradient(rgba(10,10,30,.45), rgba(10,10,30,.55)), url(./hero-academy-v5-poster.jpg) center / cover #0A0A1E; }
+      @media (max-width: 900px) { html.home #boot { background-image: linear-gradient(rgba(10,10,30,.45), rgba(10,10,30,.55)), url(./hero-academy-v5-poster-720.jpg); } }
+    </style>
+    <script>if (/^\/academy\/?(index\.html)?$/.test(location.pathname) && !/^#\/./.test(location.hash)) document.documentElement.classList.add('home')</script>
     <script type="module" src="./src/main.tsx"></script>
     <!-- figma:body-end -->
   </body>

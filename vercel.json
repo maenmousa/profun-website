@@ -49,6 +49,19 @@
     {
       "source": "/studio/:path*",
       "destination": "/studio/index.html"
+    },
+    {
+      "source": "/profun/work/:slug",
+      "destination": "/profun/index.html"
+    },
+    {
+      "source": "/profun/:path*",
+      "destination": "/profun/index.html"
+    },
+    {
+      "source": "/academy/:path*",
+      "destination": "/academy/index.html"
     }
-  ]
+  ],
+  "cleanUrls": true
 }

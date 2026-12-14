@@ -66,12 +66,12 @@ export default function Nav() {
               className="h-9 xl:h-10 w-auto max-w-none transition-opacity duration-300"
               style={{ opacity: scrolled ? 1 : 0 }}
             />
-            {/* Color flare, shown over the hero (same as the Academy site) */}
+            {/* White logo, shown over the hero */}
             <img
-              src="./profun-symbol-color.svg"
+              src="./profun-logo-white.svg"
               alt=""
               aria-hidden="true"
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-14 w-auto max-w-none transition-opacity duration-300"
+              className="absolute left-0 top-1/2 -translate-y-1/2 h-9 xl:h-10 w-auto max-w-none transition-opacity duration-300"
               style={{ opacity: scrolled ? 0 : 1 }}
             />
           </Link>
@@ -120,16 +120,16 @@ export default function Nav() {
             style={{ opacity: solid ? 1 : 0 }}
           />
           <img
-            src="./profun-symbol-color.svg"
+            src="./profun-logo-white.svg"
             alt=""
             aria-hidden="true"
-            className="absolute left-0 top-1/2 -translate-y-1/2 h-12 w-auto transition-opacity duration-300"
+            className="absolute left-0 top-1/2 -translate-y-1/2 h-8 w-auto max-w-none transition-opacity duration-300"
             style={{ opacity: solid ? 0 : 1 }}
           />
         </Link>
 
         <div className="flex items-center gap-4">
-        <a href="../academy/index.html#/" className={`profile-pill-mobile inline-flex items-center gap-1.5 pr-1 whitespace-nowrap text-[13px] font-medium tracking-wide uppercase transition-colors ${solid ? 'text-[#000050]' : 'text-white'}`} aria-label="Enter ProFun Academy">
+        <a href="/academy/" className={`profile-pill-mobile inline-flex items-center gap-1.5 pr-1 whitespace-nowrap text-[13px] font-medium tracking-wide uppercase transition-colors ${solid ? 'text-[#000050]' : 'text-white'}`} aria-label="Enter ProFun Academy">
           <img src="./profun-symbol-color.svg" alt="" aria-hidden="true" className="h-4 w-4" />
           <span><span className="max-[419px]:hidden">Enter </span>ProFun Academy</span>
           <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>

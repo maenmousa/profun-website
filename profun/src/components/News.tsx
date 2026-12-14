@@ -158,7 +158,7 @@ function StoryCard({ r, open, onToggle, lead }: { r: NewsItem; open: boolean; on
                     </a>
                   )}
                   {r.cta && (
-                    <a href={`../academy/index.html#${r.cta.to}`} tabIndex={open ? 0 : -1} className="flex w-fit items-center gap-2 text-[15px] font-medium text-[#F85707] hover:gap-3 transition-all duration-200">
+                    <a href={`/academy${r.cta.to}`} tabIndex={open ? 0 : -1} className="flex w-fit items-center gap-2 text-[15px] font-medium text-[#F85707] hover:gap-3 transition-all duration-200">
                       {r.cta.label} <ArrowSm />
                     </a>
                   )}

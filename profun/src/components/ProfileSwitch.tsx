@@ -9,8 +9,8 @@ import { useEffect, useRef, useState } from 'react'
 type Profile = 'profun' | 'academy'
 
 const LINKS = {
-  profun: '../profun/index.html#/',
-  academy: '../academy/index.html#/',
+  profun: '/profun/',
+  academy: '/academy/',
   picker: '../index.html',
 }
 

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 
 export function useCounter(target: number, duration = 1800, active = false, replay = 0) {
-  const [count, setCount] = useState(0)
+  // Starts at the real number, so the page (and search engines) always read the true figure;
+  // the count-up from 0 plays once the number scrolls into view
+  const [count, setCount] = useState(target)
 
   useEffect(() => {
     if (!active) return

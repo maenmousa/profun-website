@@ -6,6 +6,7 @@ import { useInView } from '../hooks/useInView'
 import { PROJECTS as projects } from '../data'
 import { COPY as P } from '../copy'
 import { getLenis } from '../lib/smooth'
+import { usePageHeading } from '../lib/heading'
 
 
 const revealDelays = [
@@ -21,6 +22,7 @@ const revealDelays = [
 ]
 
 export default function Projects() {
+  const PageH = usePageHeading()
   const [openCard, setOpenCard] = useState<number | null>(null)
   const [caseOpen, setCaseOpen] = useState<number | null>(null)
   const { ref, inView } = useInView()
@@ -105,12 +107,12 @@ export default function Projects() {
           <p className="mb-4 text-[20px] font-semibold text-[#F85707]">{P.home.projects_eyebrow}</p>
 
           <div className="flex items-end justify-between gap-8">
-            <h2
+            <PageH
               id="projects-heading"
               className="max-w-[900px] font-serif text-balance text-[clamp(38px,4vw,60px)] leading-[1.1] tracking-[-0.01em] text-white"
             >
               {P.home.projects_title}
-            </h2>
+            </PageH>
             <p className="hidden shrink-0 pb-2 text-[16px] font-medium text-white/50 lg:block">
               {P.home.projects_hint}
             </p>
@@ -229,7 +231,7 @@ function CaseStudy({ index, onClose, onGo }: { index: number; onClose: () => voi
         body: pfCase?.body.length ? pfCase.body : (project.body ?? []),
       }}
       labels={{ academyRole: P.home.projects_academy_role, scope: P.home.projects_scope, full: P.home.projects_case_full, prev: 'Previous project', next: 'Next project' }}
-      fullHref={pfCase ? `../profun/index.html#/work/${project.caseSlug}?from=academy&list=${slugs}` : undefined}
+      fullHref={pfCase ? `/profun/work/${project.caseSlug}?from=academy&list=${slugs}` : undefined}
       onClose={onClose}
       lenis={getLenis}
       nav={{ pos: at + 1, total: list.length, onPrev: () => onGo(list[(at - 1 + list.length) % list.length]), onNext: () => onGo(list[(at + 1) % list.length]) }}

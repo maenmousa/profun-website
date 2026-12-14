@@ -65,12 +65,12 @@ export default function Nav() {
               className="h-14 w-auto max-w-none transition-opacity duration-300"
               style={{ opacity: scrolled ? 1 : 0 }}
             />
-            {/* Color flare, shown over the hero */}
+            {/* White logo, shown over the hero */}
             <img
-              src="./academy-symbol.svg"
+              src="./academy-logo-white.svg"
               alt=""
               aria-hidden="true"
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-14 w-auto transition-opacity duration-300"
+              className="absolute left-0 top-1/2 -translate-y-1/2 h-14 w-auto max-w-none transition-opacity duration-300"
               style={{ opacity: scrolled ? 0 : 1 }}
             />
           </Link>
@@ -119,10 +119,10 @@ export default function Nav() {
             style={{ opacity: solid ? 1 : 0 }}
           />
           <img
-            src="./academy-symbol.svg"
+            src="./academy-logo-white.svg"
             alt=""
             aria-hidden="true"
-            className="absolute left-0 top-1/2 -translate-y-1/2 h-12 w-auto transition-opacity duration-300"
+            className="absolute left-0 top-1/2 -translate-y-1/2 h-12 w-auto max-w-none transition-opacity duration-300"
             style={{ opacity: solid ? 0 : 1 }}
           />
         </Link>

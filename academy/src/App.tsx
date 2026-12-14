@@ -1,7 +1,7 @@
 import { useEffect, lazy, Suspense, type ReactNode } from 'react'
 import Lenis from 'lenis'
 import { setLenis, getLenis, resetScroll } from './lib/smooth'
-import { HashRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
@@ -141,7 +141,7 @@ export default function App() {
   useSmoothScroll()
   usePrefetchPages()
   return (
-    <HashRouter>
+    <BrowserRouter basename="/academy">
       <LinkRouter />
       <ScrollToTop />
       <Seo />
@@ -161,6 +161,6 @@ export default function App() {
         <Route path="/courses" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Home />} />
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   )
 }

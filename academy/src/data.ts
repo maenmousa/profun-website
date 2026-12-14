@@ -111,7 +111,7 @@ export const TEAM: { name: string; photo: string; role: string; bio: string }[] 
 export const PROJECTS: { title: string; about: string; category: string; location: string; image: string; body?: string[]; caseSlug?: string }[] = [
   {
     title: 'Grand Hyatt Dubai Waterpark',
-    about: "A resort waterpark in the heart of Dubai, opened in November and operated day to day by ProFun.",
+    about: "A resort waterpark in the heart of Dubai, opened in November 2025 and operated day to day by ProFun.",
     category: 'Commercial Attraction',
     location: 'Dubai, UAE',
     image: './grand-hyatt-waterpark-card.jpg',

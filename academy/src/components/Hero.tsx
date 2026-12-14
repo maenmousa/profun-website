@@ -63,23 +63,17 @@ export default function Hero() {
         >
           <source src={P.home.hero_video.startsWith('./') ? (small ? './hero-academy-v5-720.mp4' : P.home.hero_video) : P.home.hero_video} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1A]/42 via-[#1C1C1A]/15 to-[#1C1C1A]/22" />
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 52%, rgba(28,28,26,0.34), transparent 70%)' }} aria-hidden="true" />
+        {/* Darker behind the text so the headline and subhead read clearly over busy footage */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A1E]/70 via-[#0A0A1E]/35 to-[#0A0A1E]/40" />
+        <div className="absolute inset-0 lg:hidden" style={{ background: 'radial-gradient(ellipse 85% 60% at 50% 50%, rgba(10,10,30,0.55), transparent 75%)' }} aria-hidden="true" />
+        <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, rgba(10,10,30,0.72) 0%, rgba(10,10,30,0.45) 45%, rgba(10,10,30,0.05) 80%)' }} aria-hidden="true" />
       </div>
 
       {/* Content */}
       <div className="relative z-10 max-w-[1920px] mx-auto px-6 sm:px-12 pt-[72px] pb-[clamp(0px,calc(100svh_-_660px),16svh)] lg:landscape:pt-20 lg:landscape:pb-0 w-full">
         <div className="flex justify-center">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          {/* Mobile: logo above the headline */}
-          <div
-            className="lg:hidden mb-7 sm:mb-9 transition-opacity duration-700"
-            style={{ opacity: ready ? 1 - fade : 0, transitionDelay: ready && fade === 0 ? '0.35s' : '0s' }}
-          >
-            <img src="./academy-logo-white.svg" alt="The ProFun Academy" className="h-14 sm:h-[72px] w-auto mx-auto" />
-          </div>
-
-          {/* Headline + logo lockup: the logo matches the three lines in height */}
+          {/* Headline: the logo matches the three lines in height */}
           <div className="inline-flex items-stretch gap-8 lg:gap-12 mb-7 sm:mb-8 lg:mb-9">
             <h1 className="[text-shadow:0_2px_18px_rgba(0,0,0,0.35)] font-serif text-[clamp(30px,5.6vw,52px)] lg:text-[clamp(30px,4.2vw,62px)] leading-[1.06] text-white tracking-[-0.01em] text-center lg:text-left">
               {LINES.map((line, i) => (
@@ -93,13 +87,6 @@ export default function Hero() {
                 </span>
               ))}
             </h1>
-            <div
-              className="hidden lg:flex items-stretch gap-8 lg:gap-12 flex-shrink-0 transition-opacity duration-700"
-              style={{ opacity: ready ? 1 - fade : 0, transitionDelay: ready && fade === 0 ? '0.7s' : '0s' }}
-            >
-              <span className="block w-px flex-none self-stretch bg-white/35" aria-hidden="true" />
-              <img src="./academy-logo-white.svg" alt="The ProFun Academy" width={807} height={422} className="block self-center text-[clamp(30px,4.2vw,62px)] h-[3.1em] w-auto max-w-none" />
-            </div>
           </div>
 
           <p

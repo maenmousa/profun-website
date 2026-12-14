@@ -222,7 +222,7 @@ export default function Projects({ asPage = false }: { asPage?: boolean }) {
           <CaseModal
             data={{ title: p.title, category: p.category, location: p.location, image: p.image, headline: c.headline, academy: c.academy, scope: c.scope, body: c.body }}
             labels={{ academyRole: P.home.projects_academy_role, scope: P.home.projects_scope, full: P.home.projects_case_full, prev: 'Previous project', next: 'Next project' }}
-            fullHref={`#/work/${c.slug}`}
+            fullHref={`/profun/work/${c.slug}`}
             onClose={() => setCaseOpen(null)}
             lenis={getLenis}
             nav={(() => {

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { COPY as P } from '../copy'
 import { sendMessage } from '../../../shared/form'
+import { usePageHeading } from '../lib/heading'
 
 // Country codes for the phone field (Saudi Arabia first)
 const COUNTRY_CODES: [string, string][] = [
@@ -11,6 +12,7 @@ const COUNTRY_CODES: [string, string][] = [
 ]
 
 export default function Contact() {
+  const PageH = usePageHeading()
   const [form, setForm] = useState({ name: '', organization: '', email: '', code: '+966', phone: '', message: '' })
   const [sent, setSent] = useState<false | 'sent' | 'mail'>(false)
   const [sending, setSending] = useState(false)
@@ -31,9 +33,9 @@ export default function Contact() {
           {/* Left */}
           <div className="lg:col-span-5 lg:pr-8">
             <p className="text-[20px] font-semibold text-[#F85707] mb-4">{P.contact.head_eyebrow}</p>
-            <h2 className="font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] mb-8 tracking-[-0.01em]">
+            <PageH className="font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] mb-8 tracking-[-0.01em]">
               {P.contact.head_title.split('\n').map((l, i) => <span key={i}>{i > 0 && <br className="hidden sm:block" />}{i > 0 ? ' ' : ''}{l}</span>)}
-            </h2>
+            </PageH>
             <p className="text-[20px] text-[#6B6B65] leading-relaxed font-light lg:mb-12">
               {P.contact.head_text}
             </p>

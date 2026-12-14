@@ -3,10 +3,12 @@ import { useInView } from '../hooks/useInView'
 import { COPY as P } from '../copy'
 import { VALUES } from '../data'
 import ValueCards from '../../../shared/ValueCards'
+import { usePageHeading } from '../lib/heading'
 
 
 
 export default function About() {
+  const PageH = usePageHeading()
   const { ref, inView } = useInView()
   const { ref: ref2, inView: inView2 } = useInView()
 
@@ -20,9 +22,9 @@ export default function About() {
           {/* Text column */}
           <div className={`lg:col-span-5 reveal ${inView ? 'visible' : ''}`}>
             <p className="text-[20px] font-semibold text-[#F85707] mb-4">{P.about.intro_eyebrow}</p>
-            <h2 className="font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] mb-8 tracking-[-0.01em]">
+            <PageH className="font-serif text-balance text-[clamp(38px,4vw,60px)] text-[#000050] leading-[1.1] mb-8 tracking-[-0.01em]">
               {P.about.intro_title.split('\n').map((l, i) => <span key={i}>{i > 0 && <br className="hidden lg:block" />}{i > 0 ? ' ' : ''}{l}</span>)}
-            </h2>
+            </PageH>
             <p className="text-[20px] text-[#6B6B65] leading-relaxed font-light mb-6">
               {P.about.intro_text1}
             </p>
