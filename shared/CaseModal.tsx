@@ -59,7 +59,7 @@ export default function CaseModal({ data, labels, fullHref, onClose, lenis, nav 
         ref={scrollRef}
         className="relative w-full max-w-[860px] max-h-[92svh] overflow-y-auto overscroll-contain bg-white shadow-[0_40px_80px_-30px_rgba(0,0,40,0.6)]"
       >
-        <div className="relative aspect-[16/8] bg-[#111110]">
+        <div className="relative aspect-[4/3] sm:aspect-[16/8] bg-[#111110]">
           <img src={data.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
           {/* Previous / next project, within this site's list */}

@@ -367,14 +367,14 @@ function CaseStudy({ slug }: { slug: string }) {
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-[#6B6B65] min-w-0">
               {fromAcademy ? (
                 <>
-                  <a href="../academy/index.html#/" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.case_academy}</a>
-                  <span aria-hidden="true">/</span>
+                  <a href="../academy/index.html#/" className="hidden sm:inline hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.case_academy}</a>
+                  <span aria-hidden="true" className="hidden sm:inline">/</span>
                   <a href="../academy/index.html#/projects" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.case_academy_projects}</a>
                 </>
               ) : (
                 <>
-                  <Link to="/work" className="hover:text-[#F85707] transition-colors">{P.menu.work_label}</Link>
-                  <span aria-hidden="true">/</span>
+                  <Link to="/work" className="hidden sm:inline hover:text-[#F85707] transition-colors whitespace-nowrap">{P.menu.work_label}</Link>
+                  <span aria-hidden="true" className="hidden sm:inline">/</span>
                   <Link to="/work?go=case-studies" className="hover:text-[#F85707] transition-colors whitespace-nowrap">{P.work.cases_eyebrow}</Link>
                 </>
               )}
