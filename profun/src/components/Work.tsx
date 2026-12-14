@@ -351,7 +351,7 @@ function CaseStudy({ slug }: { slug: string }) {
   const [lead, ...rest] = d.body
   // Related: the case studies that share the most services
   const related = LIST
-    .filter(c => c[0] !== name && c[0] !== next[0])
+    .filter(c => c[0] !== name && c[0] !== next[0] && c[0] !== prev[0])
     .map(c => [c, c[1].filter(x => services.includes(x)).length] as const)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3).map(r => r[0])
@@ -496,6 +496,51 @@ function CaseStudy({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {/* Previous / next project, big and up front */}
+      <section className="bg-[#111110] text-white" aria-label={`${P.work.case_prev} / ${P.work.case_next}`}>
+        <div className="grid grid-cols-1 md:grid-cols-2">
+          {[{ c: prev, dir: 'prev' as const, label: P.work.case_prev, num: (idx - 1 + n) % n + 1 }, { c: next, dir: 'next' as const, label: P.work.case_next, num: (idx + 1) % n + 1 }].map(({ c, dir, label, num }) => (
+            <Link
+              key={dir}
+              to={to(c)}
+              className={`cs-nav group relative block overflow-hidden min-h-[300px] sm:min-h-[380px] lg:min-h-[440px] ${dir === 'next' ? 'md:border-l border-white/10' : 'border-b md:border-b-0 border-white/10'}`}
+            >
+              <img src={caseImage(c[0])} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-45 scale-[1.02] transition-all duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:opacity-70 group-hover:scale-[1.09]" />
+              <span className={`absolute inset-0 ${dir === 'next' ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#111110] via-[#111110]/70 to-[#111110]/10`} aria-hidden="true" />
+              {/* Color sweep on hover */}
+              <span className={`absolute inset-y-0 w-1.5 transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:w-3 ${dir === 'next' ? 'right-0 bg-[#F85707]' : 'left-0 bg-[#3985FD]'}`} aria-hidden="true" />
+              <div className={`relative h-full flex flex-col justify-between gap-10 px-6 sm:px-12 py-12 sm:py-16 ${dir === 'next' ? 'items-end text-right' : 'items-start text-left'}`}>
+                <div className={`flex items-center gap-4 ${dir === 'next' ? 'flex-row-reverse' : ''}`}>
+                  <span className={`flex-none w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/50 flex items-center justify-center transition-all duration-500 ${dir === 'next' ? 'group-hover:bg-[#F85707] group-hover:border-[#F85707] group-hover:translate-x-2' : 'group-hover:bg-[#3985FD] group-hover:border-[#3985FD] group-hover:-translate-x-2'}`}>
+                    <svg width="22" height="16" viewBox="0 0 14 10" fill="none" aria-hidden="true" className={dir === 'prev' ? 'rotate-180' : ''}><path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </span>
+                  <p className="text-[16px] font-medium text-white/70 tabular-nums tracking-wide">{label} · {pad(num)} / {n}</p>
+                </div>
+                <div className="max-w-[640px]">
+                  <p className="font-serif text-[clamp(32px,3.6vw,60px)] leading-[1.05] tracking-[-0.015em] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1">{c[0]}</p>
+                  <p className="mt-3 text-[18px] text-white/70 font-light">{CASE_DETAIL[c[0]].location}</p>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="border-t border-white/10">
+          <div className="max-w-[1920px] mx-auto px-6 sm:px-12 py-5 flex items-center justify-center text-[15px]">
+            {fromAcademy ? (
+              <a href="../academy/index.html#/projects" className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors whitespace-nowrap">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="6" height="6" /><rect x="8" width="6" height="6" /><rect y="8" width="6" height="6" /><rect x="8" y="8" width="6" height="6" /></svg>
+                All {n}
+              </a>
+            ) : (
+              <Link to="/work?go=case-studies" className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors whitespace-nowrap">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="6" height="6" /><rect x="8" width="6" height="6" /><rect y="8" width="6" height="6" /><rect x="8" y="8" width="6" height="6" /></svg>
+                All {n}
+              </Link>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Related */}
       <section className="bg-[#F2F1EF] px-6 sm:px-12 py-16 sm:py-20">
         <div ref={relRef as React.RefObject<HTMLDivElement>} className="max-w-[1920px] mx-auto">
@@ -526,42 +571,6 @@ function CaseStudy({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* Up next */}
-      <section className="bg-[#111110] text-white">
-        <Link to={to(next)} className="cs-next group relative block overflow-hidden">
-          <img src={caseImage(next[0])} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-40 transition-all duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:opacity-55 group-hover:scale-[1.05]" />
-          <span className="absolute inset-0 bg-gradient-to-r from-[#111110] via-[#111110]/75 to-[#111110]/20" aria-hidden="true" />
-          <div className="relative max-w-[1920px] mx-auto px-6 sm:px-12 py-16 sm:py-24 lg:py-28 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
-            <div className="max-w-[900px]">
-              <p className="text-[16px] font-medium text-white/60 mb-4 tabular-nums">{P.work.case_next} · {pad((idx + 1) % n + 1)} / {n}</p>
-              <p className="font-serif text-[clamp(36px,4.6vw,72px)] leading-[1.05] tracking-[-0.015em]">{next[0]}</p>
-              <p className="mt-4 text-[18px] text-white/70 font-light">{CASE_DETAIL[next[0]].location}</p>
-            </div>
-            <span className="cs-go flex-none w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/50 flex items-center justify-center transition-all duration-500 group-hover:bg-[#F85707] group-hover:border-[#F85707] group-hover:translate-x-2">
-              <svg width="20" height="15" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M8.5 1L13 5M13 5L8.5 9M13 5H1" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </span>
-          </div>
-        </Link>
-        <div className="border-t border-white/10">
-          <div className="max-w-[1920px] mx-auto px-6 sm:px-12 py-5 flex items-center justify-between gap-6 text-[15px]">
-            <Link to={to(prev)} className="group inline-flex items-center gap-3 text-white/70 hover:text-white transition-colors min-w-0">
-              <Arrow className="rotate-180 flex-none transition-transform group-hover:-translate-x-1" />
-              <span className="truncate"><span className="hidden sm:inline">{P.work.case_prev}: </span>{prev[0]}</span>
-            </Link>
-            {fromAcademy ? (
-              <a href="../academy/index.html#/projects" className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors whitespace-nowrap">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="6" height="6" /><rect x="8" width="6" height="6" /><rect y="8" width="6" height="6" /><rect x="8" y="8" width="6" height="6" /></svg>
-                All {n}
-              </a>
-            ) : (
-              <Link to="/work?go=case-studies" className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors whitespace-nowrap">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="6" height="6" /><rect x="8" width="6" height="6" /><rect y="8" width="6" height="6" /><rect x="8" y="8" width="6" height="6" /></svg>
-                All {n}
-              </Link>
-            )}
-          </div>
-        </div>
-      </section>
     </article>
   )
 }
