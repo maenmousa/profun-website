@@ -22,7 +22,7 @@ const academyTeam = [
   {
     name: 'Ryan Phillips',
     photo: './team-ryan-phillips-v4.jpg',
-    role: 'General Manager',
+    role: 'Head of the ProFun Academy',
     bio: 'Ryan oversees program management and client delivery, with a focus on learning systems design and regional business development across ProFun\'s international portfolio.',
   },
   {
@@ -70,7 +70,7 @@ const academyTeam = [
   {
     name: 'Ibtisam Alotaibi',
     photo: './team-ibtisam-alotaibi-v4.jpg',
-    role: 'Senior Finance Director, KSA',
+    role: 'Senior Finance Associate',
     bio: 'Ibtisam leads finance for ProFun in Saudi Arabia.',
   },
   {
@@ -88,13 +88,13 @@ const academyTeam = [
   {
     name: 'Jhumur Jha',
     photo: './team-jhumur-jha-v4.jpg',
-    role: 'QHSE Specialist, KSA',
+    role: 'QHSE Senior Associate',
     bio: 'Jhumur supports quality, health, safety and environment standards across ProFun\'s work in Saudi Arabia.',
   },
   {
     name: 'Joann Reyes',
     photo: './team-joann-reyes-v4.jpg',
-    role: 'Office Manager, KSA',
+    role: 'Office Manager',
     bio: 'Joann manages office operations for ProFun in Saudi Arabia.',
   },
   {
@@ -109,7 +109,7 @@ const academyTeam = [
   ProFun team: everyone on the Academy site keeps their black-and-white portrait;
   the rest of the ProFun team uses their profun.com headshot until new photos are ready.
 */
-const ORDER = ['Salah Elatrash', 'Michael Oswald', 'Brad Merriman', 'Ray Giang', 'Jim Higashi', 'Ryan Phillips', 'Joel Ward', 'Ron Merriman', 'Chris van der Merwe', 'Ludwig Louw', 'Peter Stapp', 'Samir Bubic', 'John MacDonald', 'Amber Watson', 'Kenny Wagener', 'Robert Baldwin', 'Steven Fulton', 'Alistair Rawlings', 'Lester Silverio', 'David Ciciora', 'Ibtisam Alotaibi', 'Burhan Hanif', 'Raju Lama', 'Jhumur Jha', 'Joann Reyes', 'Jami Thomas', 'Joey Secard', 'Allie Friedman', 'Jake Oswald', 'Abdulelah Khoshaim', 'John Hawkins', 'Maen Mousa']
+const ORDER = ['Salah Elatrash', 'Michael Oswald', 'Brad Merriman', 'Ray Giang', 'Jim Higashi', 'Ryan Phillips', 'Joel Ward', 'Ron Merriman', 'Chris van der Merwe', 'Ludwig Louw', 'Peter Stapp', 'Samir Bubic', 'John MacDonald', 'Amber Watson', 'Kenny Wagener', 'Robert Baldwin', 'Steven Fulton', 'Alistair Rawlings', 'Lester Silverio', 'Ibtisam Alotaibi', 'Burhan Hanif', 'Raju Lama', 'Jhumur Jha', 'Joann Reyes', 'Jami Thomas', 'Joey Secard', 'Allie Friedman', 'Abdulelah Khoshaim', 'John Hawkins', 'Maen Mousa']
 const others = TEAM
   .filter(m => !academyTeam.some(a => a.name.split(' ').pop()!.toLowerCase() === m.name.split(' ').pop()!.toLowerCase() && a.name[0] === m.name[0]))
   .map(m => ({ name: m.name, photo: pf(m.photo), role: m.role, bio: m.bio }))

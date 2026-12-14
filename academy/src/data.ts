@@ -25,7 +25,7 @@ export const TEAM: { name: string; photo: string; role: string; bio: string }[] 
   {
     name: 'Ryan Phillips',
     photo: './team-ryan-phillips-v4.jpg',
-    role: 'General Manager',
+    role: 'Head of the ProFun Academy',
     bio: 'Ryan oversees program management and client delivery, with a focus on learning systems design and regional business development across ProFun\'s international portfolio.',
   },
   {
@@ -73,7 +73,7 @@ export const TEAM: { name: string; photo: string; role: string; bio: string }[] 
   {
     name: 'Ibtisam Alotaibi',
     photo: './team-ibtisam-alotaibi-v4.jpg',
-    role: 'Senior Finance Director, KSA',
+    role: 'Senior Finance Associate',
     bio: 'Ibtisam leads finance for ProFun in Saudi Arabia.',
   },
   {
@@ -91,13 +91,13 @@ export const TEAM: { name: string; photo: string; role: string; bio: string }[] 
   {
     name: 'Jhumur Jha',
     photo: './team-jhumur-jha-v4.jpg',
-    role: 'QHSE Specialist, KSA',
+    role: 'QHSE Senior Associate',
     bio: 'Jhumur supports quality, health, safety and environment standards across ProFun\'s work in Saudi Arabia.',
   },
   {
     name: 'Joann Reyes',
     photo: './team-joann-reyes-v4.jpg',
-    role: 'Office Manager, KSA',
+    role: 'Office Manager',
     bio: 'Joann manages office operations for ProFun in Saudi Arabia.',
   },
   {
@@ -163,7 +163,7 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     body: ["Opened to the general public on October 1, 2021, Expo 2020 Dubai ran through March 31, 2022. Hosted in Dubai South across a 438-hectare site, the Expo brought together 192 participating countries under the theme “Connecting Minds, Creating the Future.” The event welcomed more than 24 million visits and served as a global platform for innovation, sustainability, mobility, and opportunity, while laying the foundation for the long-term legacy district now known as Expo City Dubai.", "ProFun’s involvement in Expo 2020 Dubai was during the early concept development phase. Working alongside Thinkwell, the concept master planner, ProFun provided operational input and insight based on prior World Expo and large-scale event experience. Our role focused on contributing operational perspective to the master planning process, including guest flow, capacity planning considerations, operational zoning, back-of-house planning, and long-term legacy functionality, helping to align the creative vision with practical operational realities."],
   },
   {
-    title: 'Makkah Clock Royal Tower',
+    title: 'Makkah Royal Clock Tower',
     about: "A landmark hotel tower beside the Grand Mosque in Makkah, crowned by its iconic clock and museum.",
     category: 'Science & Culture',
     location: 'Makkah, Kingdom of Saudi Arabia',

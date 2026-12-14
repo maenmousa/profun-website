@@ -267,7 +267,7 @@ export const CASE_DETAIL: Record<string, CaseDetail> = {
     'Hershey’s Chocolate World opened in 1973, after the original Hershey chocolate plant tour was no longer able to accommodate the large visitor demand. The current visitor center has a mix of attractions that includes the Chocolate Tour ride, a 4D theater, a Trolley Tour around the city, a chocolate tasting experience, and an experience that allows guests to create their own custom candy bar. The visitor center sees more than 4 million guests annually.',
     'ProFun was retained to assist the management team in developing a pricing and packaging strategy that would help maximize revenues. The strategy reviewed the capacity of each attraction and took into consideration how to maximize other guest spending categories such as retail and food and beverage. After a thorough review of historical performance, as well as on-site observations, ProFun developed a cohesive strategy that has increased revenue and participation at the various attractions.',
   ] },
-  'Makkah Clock Tower': { slug: 'makkah-clock-tower', location: 'Makkah, Saudi Arabia', image: '2024/04/Makkah-Royal-Clock-Tower.jpg', body: [
+  'Makkah Royal Clock Tower': { slug: 'makkah-clock-tower', location: 'Makkah, Saudi Arabia', image: '2024/04/Makkah-Royal-Clock-Tower.jpg', body: [
     'ProFun worked in Jeddah providing culturally sensitive start-up support for a unique world-class interactive and educational facility at the top of one of the world’s tallest buildings, in the holy city of Makkah. ProFun was retained to provide practical pre-opening support to the King Abdullah Center for Crescent Observation and Astronomy, a facility that hosts a world-class journey of science and knowledge.',
     'ProFun provided pre-opening business planning, development of facility standard operating procedures, recruitment support, and the design and delivery of training programs.',
   ] },
@@ -279,7 +279,7 @@ const CASE_ALIAS: Record<string, string> = {
   'The Vessel': 'Hudson Yards', 'Edge': 'Hudson Yards', 'The Making of Harry Potter': 'Warner Bros. Studio Tour, The Making of Harry Potter',
   'The Henry Ford Museum': 'The Henry Ford', 'CNN Studio Tours': 'CNN Studio Tour', 'Expo 2020': 'Dubai World Expo 2020',
   '2012 Summer Olympics': '2012 London Olympics', 'Expo 2010': 'Expo 2010 Shanghai', 'King Power Mahanakhon Skywalk': 'Mahanakhon Skywalk',
-  'Makkah Royal Clock Tower': 'Makkah Clock Tower', 'World of Coca Cola': 'World of Coca-Cola',
+  'Makkah Clock Tower': 'Makkah Royal Clock Tower', 'Makkah Clock Royal Tower': 'Makkah Royal Clock Tower', 'World of Coca Cola': 'World of Coca-Cola',
 }
 export const caseSlugFor = (name: string) => (CASE_DETAIL[name] ?? CASE_DETAIL[CASE_ALIAS[name]])?.slug
 

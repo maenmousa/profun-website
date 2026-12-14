@@ -127,7 +127,7 @@ export default function Footer() {
         {/* Bottom row */}
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <p className="text-[15px] text-white/35 font-light">
-            © {new Date().getFullYear()} ProFun. All rights reserved. The ProFun Academy is a division of ProFun.
+            © {new Date().getFullYear()} ProFun Management Group Inc. All rights reserved. The ProFun Academy is a division of ProFun.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 md:shrink-0 md:whitespace-nowrap">
           <a href="../profun/index.html#/" className="footer-academy inline-flex items-center gap-2 text-[15px] text-white font-medium">

@@ -43,7 +43,7 @@ export function ProfileSwitch({ current, onDark = false, compact = false }: { cu
       >
         <img src="./profun-symbol-color.svg" alt="" aria-hidden="true" className="h-[18px] w-[18px] transition-transform duration-500 group-hover:rotate-[20deg]" />
         {toAcademy
-          ? <span>Enter <span className={compact ? 'hidden' : 'hidden xl:inline'}>ProFun </span>Academy</span>
+          ? <span>Enter ProFun Academy</span>
           : 'Enter ProFun'}
         <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </a>

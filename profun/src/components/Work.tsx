@@ -171,7 +171,6 @@ function FullClientList({ query }: { query: string }) {
   const [open, setOpen] = useState(false)
   const q = query.trim().toLowerCase()
   const groups = CLIENT_GROUPS.map(g => ({ ...g, clients: q ? g.clients.filter(c => c.toLowerCase().includes(q)) : g.clients })).filter(g => g.clients.length)
-  const total = CLIENT_GROUPS.reduce((n, g) => n + g.clients.length, 0)
   const show = open || !!q
   if (!groups.length) return null
   return (
@@ -183,7 +182,7 @@ function FullClientList({ query }: { query: string }) {
         </div>
         {!q && (
           <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="inline-flex items-center gap-2.5 text-[16px] font-medium text-[#000050] hover:text-[#F85707] transition-colors">
-            {open ? P.work.clients_full_hide : `${P.work.clients_full_show} (${total})`}
+            {open ? P.work.clients_full_hide : P.work.clients_full_show}
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`}><path d="M2 4.5L6 8.5L10 4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         )}
