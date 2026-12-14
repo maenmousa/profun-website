@@ -279,7 +279,7 @@ const caseImage = (name: string) => {
   if (/^(https?:|\.\/)/.test(d.image)) return d.image
   return LOCAL_IMG[d.slug] ? `./projects/${LOCAL_IMG[d.slug]}.jpg` : pf(d.image)
 }
-const pad = (n: number) => String(n).padStart(2, '0')
+const pad = (n: number) => String(n)
 
 export function CaseStudyPage() {
   const { slug } = useParams()

@@ -352,7 +352,7 @@ function ServiceBlock({ s, i, focus }: { s: typeof SERVICES[number]; i: number; 
       <div ref={ref as React.RefObject<HTMLDivElement>} className={`max-w-[1920px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 reveal ${inView ? 'visible' : ''}`}>
         <div className="lg:col-span-5">
           <div className="flex items-center gap-4 mb-6">
-            <span className="font-serif text-[18px] text-[#6B6B65] tabular-nums">0{i + 1}</span>
+            <span className="font-serif text-[18px] text-[#6B6B65] tabular-nums">{i + 1}</span>
             <span className="h-1 w-10" style={{ background: s.color }} aria-hidden="true" />
             <span className="text-[20px] font-semibold text-[#000050]">{s.short}</span>
           </div>

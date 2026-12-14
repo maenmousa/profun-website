@@ -75,9 +75,7 @@ export default function Leadership() {
                 <span className="team-more lg:hidden float-right mt-1 ml-2 w-6 h-6 rounded-full border border-[#D4D2CC] text-[#000050] flex items-center justify-center" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1v8M1 5h8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg></span>
                 <h3 className="font-serif text-[19px] sm:text-[24px] text-[#1C1C1A] leading-tight mb-1">{member.name}</h3>
                 <p className="text-[14px] sm:text-[15px] text-[#F85707] font-medium leading-snug sm:mb-4">{member.role}</p>
-                <p className="team-bio text-[15px] sm:text-[17px] text-[#4A4A45] leading-snug sm:leading-relaxed font-light overflow-hidden">
-                  {member.bio}
-                </p>
+                <div className="team-bio"><p className="text-[15px] sm:text-[17px] text-[#4A4A45] leading-snug sm:leading-relaxed font-light">{member.bio}</p></div>
               </div>
             </div>
           ))}

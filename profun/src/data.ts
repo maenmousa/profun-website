@@ -153,14 +153,14 @@ export const SERVICES: { id: string; short: string; title: string; lead: string;
     id: 'planning', short: 'Planning', title: 'Strategies designed to operate.', color: '#3985FD',
     lead: 'We create plans that are executable, resilient and commercially grounded.',
     desc: 'Ensure projects have realistic and achievable goals to acquire and maintain long-term success. This includes formulated analysis and development of revenue opportunities, capacity and sizing requirements, organizational structure, and operating budgets.',
-    items: ['Strategic, business and operational planning', 'Facility programming and operational input into design', 'Market analysis and ticketing strategy', 'Staffing and workforce planning', 'Owner representation and operational readiness'],
+    items: ['Strategic, Business and Operational Planning', 'Facility Programming and Operational Input into Design', 'Market Analysis and Ticketing Strategy', 'Staffing and Workforce Planning', 'Owner Representation and Operational Readiness'],
     cases: ['Osaka World Expo 2025', 'Dubai World Expo 2020', '2012 London Olympics', 'Absolut Home Experience', 'The Johnnie Walker Experience', 'Newfields', 'Newport Mansions', 'Dubai Parks and Resorts', 'Ain Dubai', 'Baha Mar Bay'],
   },
   {
     id: 'advisory', short: 'Advisory', title: 'Insight that powers operations.', color: '#15D2A4',
     lead: 'We combine sharp analysis with practical recommendations, at every stage of a project, to drive measurable impact.',
     desc: 'Deliver expert advice and consultation to achieve operational efficiencies that maximize attendance and revenues and minimize costs. This includes development of a detailed roadmap on how to reach, measure, and sustain success metrics.',
-    items: ['Operations, marketing and organizational audits', 'Revenue growth strategies (pricing, promotions, ticketing)', 'Employee engagement and leadership training', 'Service excellence improvement programs', 'Destination travel and relationship marketing strategies'],
+    items: ['Operations, Marketing and Organizational Audits', 'Revenue Growth Strategies (Pricing, Promotions, Ticketing)', 'Employee Engagement and Leadership Training', 'Service Excellence Improvement Programs', 'Destination Travel and Relationship Marketing Strategies'],
     cases: ['Osaka World Expo 2025', 'Dubai World Expo 2020', 'Absolut Home Experience', 'The Johnnie Walker Experience', 'Dubai Parks and Resorts', 'Baha Mar Bay', 'Desert Falls Water & Adventure Park', 'Qiddiya', 'Please Touch Museum', 'QUEST'],
   },
   {
@@ -235,7 +235,7 @@ export const CASE_STUDIES: [string, string[], string][] = [
   ['Aquarium of the Pacific', ['Implementation', 'Planning'], '2023/10/Aquarium-of-the-Pacific.jpg'],
   ['Mahanakhon Skywalk', ['Management', 'Training'], '2024/03/Mahanakhon.png'],
   ['Hershey’s Chocolate World', ['Advisory', 'Implementation', 'Management', 'Planning', 'Training'], '2023/10/Hersheys.jpg'],
-  ['Makkah Royal Clock Tower', ['Implementation', 'Planning'], '2023/12/Makkah-ClockRoyal-Tower.png'],
+  ['Makkah Royal Clock Tower', ['Implementation', 'Planning'], './logos/makkah-clock-royal-tower.svg'],
 ]
 
 /* ── Clients & projects (logo wall with Sector / Region / Sort) ─ */
@@ -400,11 +400,11 @@ export const AFFILIATIONS = [
 
 /* ── Key numbers ─────────────────────────────────────────────── */
 export const STATS: { numeric: number; suffix: string; label: string; color: string; ink: string }[] = [
-  { numeric: 45, suffix: '+', label: 'Years in business, since 1980', color: '#3985FD', ink: '#2F6FE0' },
-  { numeric: 500, suffix: '+', label: 'Clients & projects on every continent', color: '#15D2A4', ink: '#0E9F7C' },
-  { numeric: 50, suffix: '+', label: 'Countries served worldwide', color: '#99CA32', ink: '#7DA621' },
-  { numeric: 17, suffix: '', label: 'World expos & Olympiads', color: '#FC026F', ink: '#E0025F' },
-  { numeric: 10, suffix: 'K+', label: 'Professionals trained', color: '#8238EB', ink: '#6B2AC9' },
+  { numeric: 45, suffix: '+', label: 'Years in Business, Since 1980', color: '#3985FD', ink: '#2F6FE0' },
+  { numeric: 500, suffix: '+', label: 'Clients & Projects on Every Continent', color: '#15D2A4', ink: '#0E9F7C' },
+  { numeric: 50, suffix: '+', label: 'Countries Served Worldwide', color: '#99CA32', ink: '#7DA621' },
+  { numeric: 17, suffix: '', label: 'World Expos & Olympiads', color: '#FC026F', ink: '#E0025F' },
+  { numeric: 10, suffix: 'K+', label: 'Professionals Trained', color: '#8238EB', ink: '#6B2AC9' },
 ]
 
 export const ACADEMY_URL = '/academy/'
