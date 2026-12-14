@@ -389,7 +389,7 @@ export const AFFILIATIONS = [
   { name: 'World Waterpark Association', logo: './partner-wwa-hd.png', color: '#F85707', big: true },
   { name: 'American Alliance of Museums', logo: './partner-aam-v2.png', color: '#000050' },
   { name: 'AIMS International', logo: pf('2024/05/3.png'), color: '#15D2A4', big: true },
-  { name: 'MENALAC', logo: pf('2024/05/1.png'), color: '#FC026F', big: true },
+  { name: 'Ellis & Associates', logo: './partner-ellis.png', color: '#00AFDC', big: true },
 ]
 
 /* ── Key numbers ─────────────────────────────────────────────── */
