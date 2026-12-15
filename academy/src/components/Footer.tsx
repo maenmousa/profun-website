@@ -53,7 +53,7 @@ const cols: { title: string; links: [string, string][] }[] = [
   {
     title: 'Academy',
     links: [
-      ['About', '/about'], ['Projects', '/projects'], ['Team', '/team'], ['Partners & Affiliations', '/?go=partners'],
+      ['About', '/about'], ['Projects', '/projects'], ['People', '/team'], ['Partners & Affiliations', '/?go=partners'],
       ['News', '/news'], ['Contact', '/contact'],
     ],
   },

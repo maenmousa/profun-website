@@ -3,7 +3,7 @@ export const SHOW_FIELDS: Record<string, string> = {
   menu_about: 'Menu: About',
   menu_services: 'Menu: Services',
   menu_projects: 'Menu: Projects',
-  menu_team: 'Menu: Team',
+  menu_team: 'Menu: People',
   menu_news: 'Menu: News',
   menu_contact: 'Menu: Contact',
   home_projects: 'Home: Projects at a glance',

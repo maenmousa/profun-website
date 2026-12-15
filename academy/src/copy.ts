@@ -81,7 +81,7 @@ export const COPY = {
     head_title: "The People Who Lead Our Practice",
     head_text: "ProFun's senior team brings decades of hands-on operating experience across every discipline in the leisure and attractions industry. We train as operators, not academics.",
 
-    seo_title: "Team | The ProFun Academy",
+    seo_title: "People | The ProFun Academy",
     seo_description: "The people who lead the ProFun Academy.",  },
   contact: {
     head_eyebrow: "Get Started",
@@ -135,7 +135,7 @@ export const COPY = {
     about_label: "About",
     services_label: "Services",
     projects_label: "Projects",
-    team_label: "Team",
+    team_label: "People",
     news_label: "News",
     contact_label: "Contact",
   },
