@@ -386,3 +386,6 @@ body {
 
 /* Focus ring only for keyboard users, never on mouse click */
 button:focus:not(:focus-visible), a:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }
+
+/* Portrait logos (e.g. The View at 118) get a taller box so their wordmark stays readable */
+.logo-tall { height: 13rem !important; padding: 1.25rem !important; }

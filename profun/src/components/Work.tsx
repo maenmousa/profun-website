@@ -439,7 +439,7 @@ function CaseStudy({ slug }: { slug: string }) {
               <div className="bg-white border border-[#E2E0DB]">
                 {logo && (
                   <div className="h-36 flex items-center justify-center p-8 border-b border-[#E2E0DB]">
-                    <img src={pf(logo)} alt={`${name} logo`} className="max-w-[70%] max-h-full object-contain" />
+                    <img src={pf(logo)} alt={`${name} logo`} className="max-w-[70%] max-h-full object-contain" onLoad={e => { const i = e.currentTarget; i.parentElement?.classList.toggle('logo-tall', i.naturalHeight > i.naturalWidth * 1.1) }} />
                   </div>
                 )}
                 <dl className="p-6 sm:p-8 space-y-5">
