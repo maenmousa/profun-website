@@ -37,13 +37,14 @@ export const CASE_DETAIL: Record<string, CaseDetail> = {
     "The RIG will be the world’s only high-octane, adrenaline-filled lifestyle and adventure experience built on an oil and gas platform in the middle of the Arabian Gulf. This project will feature three hotels, a surf pool, a private yacht marina, an amusement park, a water park, a large arena, an undersea restaurant, and a number of adventure attractions (zip lines, bungee, diving, submersible submarines, and indoor skydiving).",
     "ProFun was engaged to provide business planning services, operational input into the 100% FEED design, and to advise the owner on a strategy for operational management.",
   ] },
-  "Merdeka 118": { slug: "merdeka-118", location: "Kuala Lumpur, Malaysia", image: "./projects/merdeka-118.jpg", headline: "Opening Merdeka 118, the world’s second-tallest building.", client: "Merdeka 118",
-    scope: ["Pre-Opening Support", "Business & Operational Planning", "Training Program Design & Delivery", "Operational Management"],
-    academy: "Staffing and training plans, safety protocols and opening-readiness programs that prepare the observation deck team for opening day.",
+  "The View at 118": { slug: "merdeka-118", location: "Kuala Lumpur, Malaysia", image: "./projects/merdeka-118.jpg", headline: "Supporting the opening of The View at 118, the world’s second-highest observation deck.", client: "PNB Merdeka Ventures",
+    scope: ["Business & Operational Planning", "Pre-Opening Oversight & Implementation Support", "Operational Documentation & Standards Development", "Training Program Design & Delivery", "Sales & Marketing Advisory & Support", "Ticketing, Pricing & Distribution Strategy", "Operational & Commercial Management Oversight"],
+    academy: "Training program design and delivery, from induction through role-based on-the-job training, preparing the team at The View at 118 for opening.",
     body: [
-    "Merdeka 118 is one of the world’s tallest buildings and a defining feature of the Kuala Lumpur skyline. Its observation deck will offer panoramic views across the city and create a landmark visitor experience within this iconic mixed-use development.",
-    "ProFun is currently leading the pre-opening and operational readiness of the Merdeka 118 observation deck. Our work includes developing operating procedures, guest journey and flow strategies, staffing and training plans, safety protocols, and opening-readiness programs. ProFun is working closely with the project team to establish the systems, standards, and operational capabilities required to deliver a safe, efficient, and high-quality guest experience.",
-    "Following opening, ProFun will manage the attraction’s ongoing operations, providing continuity from pre-opening planning through day-to-day management and performance optimization.",
+    "The View at 118 is the world’s second-highest observation deck, located within Merdeka 118, now renamed Merdeka Maybank Tower, in Kuala Lumpur. Now open to visitors, the attraction offers panoramic views across the city from one of the world’s tallest buildings.",
+    "Ahead of opening, ProFun supported PNB Merdeka Ventures with advisory services, planning, operational oversight, recommendations and implementation support. This included business and operational planning, development of operational policies and procedures, guest journey and flow strategies, workforce planning, recruitment support, training program design and delivery, and operational readiness.",
+    "Sales and marketing was a significant part of our scope. ProFun supported sales and marketing planning, commercial strategy, pricing recommendations, ticketing system implementation, distribution strategies, OTA partnerships and travel trade engagement.",
+    "Since opening, ProFun continues to support the client with operational and commercial management oversight, advisory services and performance optimization.",
   ] },
   "Grand Hyatt Dubai Waterpark": { slug: "grand-hyatt-dubai-waterpark", location: "Dubai, UAE", image: "./projects/grand-hyatt-dubai-waterpark.jpg", headline: "Opening and operating the Grand Hyatt Dubai Waterpark.", client: "Grand Hyatt Dubai",
     scope: ["Design & Business Planning", "Pre-Opening Implementation", "Technical Services", "Operational Management", "Policy & Procedure Development", "Training Program Design & Delivery"],
@@ -275,7 +276,7 @@ export const CASE_DETAIL: Record<string, CaseDetail> = {
 
 /* Project names used elsewhere on the site that have a case study page */
 const CASE_ALIAS: Record<string, string> = {
-  QUEST: 'Doha Oasis Quest', 'Doha Quest': 'Doha Oasis Quest', 'Merdeka 118 Observation Deck': 'Merdeka 118',
+  QUEST: 'Doha Oasis Quest', 'Doha Quest': 'Doha Oasis Quest', 'Merdeka 118 Observation Deck': 'The View at 118', 'Merdeka 118': 'The View at 118',
   'The Vessel': 'Hudson Yards', 'Edge': 'Hudson Yards', 'The Making of Harry Potter': 'Warner Bros. Studio Tour, The Making of Harry Potter',
   'The Henry Ford Museum': 'The Henry Ford', 'CNN Studio Tours': 'CNN Studio Tour', 'Expo 2020': 'Dubai World Expo 2020',
   '2012 Summer Olympics': '2012 London Olympics', 'Expo 2010': 'Expo 2010 Shanghai', 'King Power Mahanakhon Skywalk': 'Mahanakhon Skywalk',

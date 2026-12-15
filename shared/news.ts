@@ -105,7 +105,7 @@ const STORIES: NewsItem[] = [
   },
   {
     id: "merdeka", date: "Oct 2026", tag: "ProFun Academy", label: "Project Spotlight", image: "academy:news-merdeka.jpg", pos: "50% 40%",
-    title: "Merdeka 118: training for a landmark destination.",
+    title: "The View at 118: training for a landmark destination.",
     summary: "Over 130 hours of training content for The View at 118, across three phases.",
     body: [
       "ProFun has developed a comprehensive training program for The View at 118, comprising over 130 hours of training content across three phases: Induction, Core Skills Development, and Role-Based On-the-Job Training.",

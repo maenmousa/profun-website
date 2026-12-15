@@ -145,13 +145,13 @@ export const PROJECTS: { title: string; about: string; category: string; locatio
     body: ["Doha Oasis Quest, the “Crown Jewel” of the development, is an indoor theme park located in the heart of Musheireb, State of Qatar. Quest is comprised of 22 attractions, featuring a mix of 7 thrill based, 8 family oriented, and 7 kid focused attractions that opened in 2021. The park is the anchor tenant for a major new development that features a Banyan Tree luxury hotel and residential apartments, a three-story Printemps shopping mall, and a state-of-the-art VOX cinema.", "ProFun was involved in the planning and operation of the project and opened the project in 2021. Our team relocated five senior level executives with international experience to guide the setup of the operation of the park and to hire and train teams in the areas of ride & show operations, finance, marketing, communication, sales, food & beverage, retail, admissions, and human resources."],
   },
   {
-    title: 'Merdeka 118',
-    about: "Malaysia's tallest tower, home to The View at 118, one of the highest observation decks on Earth.",
+    title: 'The View at 118',
+    about: "The world's second-highest observation deck, inside Merdeka Maybank Tower in Kuala Lumpur.",
     category: 'Commercial Attraction',
     location: 'Kuala Lumpur, Malaysia',
     image: './merdeka-118-card.jpg',
     caseSlug: 'merdeka-118',
-    body: ["Merdeka 118 is Malaysia's tallest tower and home to The View at 118, one of the highest observation decks in the world and a landmark visitor experience in the heart of Kuala Lumpur.", "ProFun Academy supported the attraction's operating team with tailored training in guest experience, operational readiness and service delivery, preparing frontline teams to welcome visitors to one of the region's most iconic destinations."],
+    body: ["The View at 118 is the world's second-highest observation deck, located within Merdeka 118, now renamed Merdeka Maybank Tower, in Kuala Lumpur. The attraction is now open to visitors.", "The ProFun Academy supported PNB Merdeka Ventures with training program design and delivery, including over 130 hours of training content across induction, core skills development and role-based on-the-job training, preparing frontline teams to welcome visitors to one of the region's most iconic destinations."],
   },
   {
     title: 'Expo 2020',
