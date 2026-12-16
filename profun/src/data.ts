@@ -235,7 +235,7 @@ export const CASE_STUDIES: [string, string[], string][] = [
   ['Aquarium of the Pacific', ['Implementation', 'Planning'], '2023/10/Aquarium-of-the-Pacific.jpg'],
   ['Mahanakhon Skywalk', ['Management', 'Training'], '2024/03/Mahanakhon.png'],
   ['Hershey’s Chocolate World', ['Advisory', 'Implementation', 'Management', 'Planning', 'Training'], '2023/10/Hersheys.jpg'],
-  ['Makkah Royal Clock Tower', ['Implementation', 'Planning'], './logos/makkah-clock-royal-tower.svg'],
+  ['Makkah Royal Clock Tower', ['Implementation', 'Planning'], './logos/makkah-clock-towers-emblem.png'],
 ]
 
 /* ── Clients & projects (logo wall with Sector / Region / Sort) ─ */
