@@ -233,10 +233,10 @@ export function SectorsPage() {
         side={P.sectors.head_text}
       />
       <div className="sticky top-[72px] lg:top-20 z-20 bg-white/95 backdrop-blur-md border-y border-[#E2E0DB]">
-        <div className="max-w-[1920px] mx-auto px-3 sm:px-12 grid grid-cols-4 sm:flex gap-0 sm:gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="max-w-[1920px] mx-auto px-3 sm:px-12 flex justify-between sm:justify-start gap-0 sm:gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {SECTORS.map(s => (
-            <button key={s.id} type="button" onClick={() => scrollToId(`sector-${s.id}`, 0)} className={`relative flex-none py-4 px-1 sm:px-4 text-[14px] sm:text-[15px] font-medium whitespace-nowrap transition-colors ${active === s.id ? 'text-[#000050]' : 'text-[#6B6B65] hover:text-[#000050]'}`}>
-              <span className="sm:hidden">{s.id === 'commercial' ? 'Commercial' : s.id === 'expos' ? 'Expos' : s.id === 'science' ? 'Culture' : 'Brands'}</span>
+            <button key={s.id} type="button" onClick={() => scrollToId(`sector-${s.id}`, 0)} className={`relative flex-none py-4 px-2 sm:px-4 text-[14px] sm:text-[15px] font-medium whitespace-nowrap transition-colors ${active === s.id ? 'text-[#000050]' : 'text-[#6B6B65] hover:text-[#000050]'}`}>
+              <span className="sm:hidden">{s.id === 'commercial' ? 'Commercial' : s.id === 'expos' ? 'Expos' : s.id === 'science' ? 'Culture' : s.id === 'surf' ? 'Surf' : 'Brands'}</span>
               <span className="hidden sm:inline">{s.name}</span>
               <span className="absolute left-3 right-3 sm:left-4 sm:right-4 bottom-0 h-[3px] transition-opacity" style={{ background: s.color, opacity: active === s.id ? 1 : 0 }} aria-hidden="true" />
             </button>

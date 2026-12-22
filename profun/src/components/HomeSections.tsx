@@ -46,7 +46,7 @@ export function SectorsGrid() {
     <section id="sectors" className="bg-[#F9F8F6] px-6 sm:px-12 py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1920px] mx-auto">
         <SectionHead eyebrow={P.home.sectors_eyebrow} title={P.home.sectors_title} side={P.home.sectors_text} />
-        <div ref={ref as React.RefObject<HTMLDivElement>} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <div ref={ref as React.RefObject<HTMLDivElement>} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
           {SECTORS.map((s, i) => (
             <Link
               key={s.id}

@@ -7,7 +7,7 @@ export const PF = 'https://profun.com/wp-content/uploads/'
 export const pf = (p: string) => wpLocal(/^(https?:|\.\/|\.\.\/)/.test(p) ? p : PF + p)
 
 /* ── Sectors (the four approved tags) ─────────────────────────── */
-export type SectorId = 'commercial' | 'science' | 'brand' | 'expos'
+export type SectorId = 'commercial' | 'science' | 'brand' | 'expos' | 'surf'
 
 export const SECTORS: {
   id: SectorId
@@ -30,12 +30,10 @@ export const SECTORS: {
     body: [
       'The leisure market is crowded and evolving. Guests measure theme parks against not only each other but also movies, gaming, esports and digital entertainment. Competing means creating operations that are lean, scalable and resilient.',
       'ProFun brings nearly 45 years of experience guiding commercial attractions to outperform expectations. We advise on capacity planning, pricing and ticketing strategy, workforce design, operational readiness and ongoing management. The outcome: attractions that deliver memorable guest experiences and strong, repeatable financial returns.',
-      'Through Pro Swell, our joint venture with Swell International, we bring the same discipline to surf parks, wave lagoons and surf resorts, from business planning and development through pre-opening and daily operations.',
     ],
     cover: './projects/ferrari-world.jpg',
     projects: [
       ['Ferrari World', 'Yas Island, Abu Dhabi', './projects/ferrari-world.jpg'],
-      ['Pro Swell', 'Surf parks & wave lagoons', './projects/pro-swell.jpg'],
       ['Ain Dubai', 'Dubai, UAE', './projects/ain-dubai.jpg'],
       ['QUEST', 'Doha, Qatar', './projects/quest.jpg'],
       ['The Vessel', 'New York, USA', './projects/the-vessel.jpg'],
@@ -128,6 +126,26 @@ export const SECTORS: {
       ['Expo 1992', 'Seville, Spain', './projects/expo-1992.jpg'],
       ['Expo 1986', 'Vancouver, Canada', './projects/expo-1986.jpg'],
       ['1984 Summer Olympics', 'Los Angeles, USA', './projects/la-1984.jpg'],
+    ],
+  },
+  {
+    id: 'surf',
+    tag: 'Surf Parks & Resorts',
+    name: 'Surf Parks & Resorts',
+    color: '#00AFDC',
+    title: 'Surf parks, built to operate.',
+    lead: 'Through Pro Swell, we bring 45+ years of attractions operations to surf parks, wave lagoons and surf resorts.',
+    body: [
+      'Concepts inspire and waves excite, but a surf park’s success is decided on the ground: session flow, staffing, water quality and revenue per wave.',
+      'Through Pro Swell, our joint venture with Swell International, ProFun supports surf parks, surf resorts and beach clubs from business planning and development through pre-opening and daily operations. We act for the owner, working alongside the design team, so each venue is designed, procured and commissioned around how it will be run.',
+    ],
+    cover: './projects/surf-cover.jpg',
+    projects: [
+      ['Neptune Beach Surf Club', 'Alameda, USA', './projects/neptune-beach.jpg'],
+      ['PHX Surf', 'Maricopa, USA', './projects/phx-surf.jpg'],
+      ['Los Vientos Resort', 'Punta Cana, Dominican Republic', './projects/los-vientos.jpg'],
+      ['Pegasus Lodges & Resorts', 'Worldwide', './projects/pegasus-lodges.jpg'],
+      ['La Vague Grand Paris', 'Paris, France', './projects/la-vague-grand-paris.jpg'],
     ],
   },
 ]
@@ -250,7 +268,7 @@ export const REGIONS: { id: RegionId; name: string }[] = [
 ]
 // [name, sectors, region, logo]
 export const CLIENTS: [string, SectorId[], RegionId, string][] = [
-  ['Pro Swell', ['commercial'], 'na', './logos/pro-swell.png'],
+  ['Pro Swell', ['surf'], 'na', './logos/pro-swell.png'],
   ['1984 Louisiana World Exposition', ['expos'], 'na', '2023/10/002.png'],
   ['Expo 2010 Shanghai', ['expos'], 'ap', '2023/10/003.png'],
   ['1988 Winter Olympics, Calgary', ['expos'], 'na', '2023/10/004.png'],
@@ -338,11 +356,12 @@ export const CLIENTS: [string, SectorId[], RegionId, string][] = [
 /* Rotating photos behind the Home headline (desktop + lighter phone version). Editable in the dashboard. */
 /* Full client list by sector, as in the capabilities deck (shown under the logo wall) */
 export const CLIENT_GROUPS: { name: string; color: string; clients: string[] }[] = [
-  { name: "Commercial Attractions", color: "#F85707", clients: ["20th Century Fox World Malaysia", "Ain Dubai", "Angry Birds World - Doha", "Baha Mar", "Cartoon Network Water Park – Bali", "Cartoon Network Water Park – Orlando", "Chimelong Forest Kingdom", "Cirque Du Soleil", "City of Irvine, California", "City of Mammoth, California", "City of Miami, Florida", "Desert Falls Water & Adventure Park", "Doha Quest", "Dubai Parks and Resorts", "Electric Playhouse", "Ferrari World Abu Dhabi", "Grand Hyatt Dubai Waterpark", "Hudson Yards", "Katara Hospitality", "Lionsgate", "MahaNakhon Tower Bangkok", "Makkah Royal Clock Tower", "Meow Wolf", "MGM", "Nakheel - Palm Jumeirah", "New Murabba", "Ocean Park Waterpark", "One Vanderbilt", "Paramount Studios", "The Park at OWA", "Pro Swell", "Qiddiya", "The RIG", "Salwa Resort Qatar", "Saudi Entertainment Ventures (SEVEN)", "Sky Deck Chicago (Willis Tower)", "Sony Pictures", "The STRAT", "Takamol", "Toro Verde Urban Park", "uShaka Marine World", "Warner Bros. Abu Dhabi", "Warner Bros. Studio Tour Hollywood", "Warner Bros. Studio Tour London", "Yas Waterworld Abu Dhabi"] },
+  { name: "Commercial Attractions", color: "#F85707", clients: ["20th Century Fox World Malaysia", "Ain Dubai", "Angry Birds World - Doha", "Baha Mar", "Cartoon Network Water Park – Bali", "Cartoon Network Water Park – Orlando", "Chimelong Forest Kingdom", "Cirque Du Soleil", "City of Irvine, California", "City of Mammoth, California", "City of Miami, Florida", "Desert Falls Water & Adventure Park", "Doha Quest", "Dubai Parks and Resorts", "Electric Playhouse", "Ferrari World Abu Dhabi", "Grand Hyatt Dubai Waterpark", "Hudson Yards", "Katara Hospitality", "Lionsgate", "MahaNakhon Tower Bangkok", "Makkah Royal Clock Tower", "Meow Wolf", "MGM", "Nakheel - Palm Jumeirah", "New Murabba", "Ocean Park Waterpark", "One Vanderbilt", "Paramount Studios", "The Park at OWA", "Qiddiya", "The RIG", "Salwa Resort Qatar", "Saudi Entertainment Ventures (SEVEN)", "Sky Deck Chicago (Willis Tower)", "Sony Pictures", "The STRAT", "Takamol", "Toro Verde Urban Park", "uShaka Marine World", "Warner Bros. Abu Dhabi", "Warner Bros. Studio Tour Hollywood", "Warner Bros. Studio Tour London", "Yas Waterworld Abu Dhabi"] },
   { name: "Brand Centers", color: "#8238EB", clients: ["Absolut Home Experience", "Autostadt", "The Boeing Company", "Crayola Experience", "Diageo", "HASBRO", "Heineken", "Hershey’s Chocolate World", "Johnnie Walker Experience", "Las Vegas Raiders (NFL)", "National Basketball Association (NBA)", "National Football League (NFL)", "World of Coca-Cola"] },
   { name: "Expositions & Events", color: "#3985FD", clients: ["British Columbia Tourism", "1982 World’s Fair, Knoxville", "1984 World’s Fair, New Orleans", "Expo 1986 Vancouver", "Expo 1988 Brisbane", "1992 AmeriFlora, Columbus", "Expo 1992 Seville", "1995 World’s Fair, Vienna/Budapest", "1998 Philippine National Exposition", "Expo 1998 Lisbon", "Expo 2000 Hanover", "Expo 2010 Shanghai", "Expo 2015 Canada", "Expo 2020 Dubai", "Expo 2025 Osaka", "Olympics (Multiple Summer and Winter)"] },
   { name: "Cultural Experiences", color: "#15D2A4", clients: ["Academy of Motion Picture Arts & Sciences", "Alliance for Downtown New York", "American Museum of Natural History", "Aquarium of the Pacific", "Audubon Nature Institute", "Baltimore Zoo", "Bill & Melinda Gates Foundation", "Brookfield Zoo", "Brooklyn Botanic Garden", "Buffalo Bill Museum", "California Academy of Sciences", "Children’s Museum of Los Angeles", "Children’s Museum of Manhattan", "Clinton Presidential Center and Park", "College Football Hall of Fame", "Dallas Holocaust & Human Rights Museum", "Delaware Children’s Museum", "EdVenture", "ExpERIEnce Children’s Museum", "Exploratorium", "Federal Hall National Memorial", "Field Museum", "Ford Foundation", "Franklin D. Roosevelt Visitor Center", "Franklin Institute", "Georgia Aquarium", "Grand Ole Opry", "Guggenheim – Abu Dhabi", "The Henry Ford Museum", "Hershey Museum", "Independence Visitor Center", "Indianapolis Museum of Art", "Intrepid Sea, Air, & Space Museum", "Islamic Civilization Village", "Kennedy Space Center", "Liberty Science Center", "Lights of Liberty", "Long Beach Museum of Art", "Longwood Gardens", "Madison Square Garden", "The Mercer Museum", "MoMA", "Museum of Exploration and Innovation", "Museum of the American Revolution", "Mystic Seaport", "National Aquarium", "National Children’s Museum", "National Civil and Human Rights Museum", "National D-Day Museum/ WWII Museum", "National Museum of the US Army", "National Sept. 11th Memorial & Museum", "National Space Park", "Natural History Museum of L.A. County", "New York Botanical Garden", "Newport Mansions", "Obama Foundation", "Omaha Children’s Museum", "Orange County Marine Institute", "Paisley Park", "Philadelphia Zoo", "Please Touch Museum", "Powerhouse Science Center", "Pretend City", "Radio City Music Hall", "Rock & Roll Hall of Fame and Museum", "Ronald O. Perelman Performing Arts Ctr.", "San Antonio Children’s Museum", "SF MoMA", "The Shed", "Shedd Aquarium", "Smithsonian", "Space Center Houston", "Sports Museum of America", "Texas Rangers Hall of Fame", "Tubman African American Museum", "United Nations (UN) Live", "Whitney Museum of American Art", "Zayed National Museum Abu Dhabi"] },
   { name: "Surf Pools", color: "#FC026F", clients: ["Cactus Surf", "Florida Surf Reserve", "La Vague Grand Paris", "Los Vientos Resort", "Neptune Beach Surf Club", "Pegasus Lodges & Resorts", "PHX Surf", "Shell Point Beach & Surf Club", "South Britannia Surf", "Wave House Rancho Mission Viejo"] },
+  { name: "Surf Parks & Resorts", color: "#00AFDC", clients: ["Cactus Surf", "Florida Surf Reserve", "La Vague Grand Paris", "Los Vientos at Macao Beach", "Neptune Beach Surf Club", "Pegasus Lodges & Resorts", "PHX Surf", "Shell Point Beach & Surf Club", "Wave House Rancho Mission Viejo"] },
 ]
 
 export const HERO_SLIDES: { desktop: string; mobile: string; pos?: string }[] = ['ferrari-world', 'the-edge', 'quest-hero', 'amnh-rose', 'makkah-royal', 'mahanakhon']

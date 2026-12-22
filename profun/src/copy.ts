@@ -19,7 +19,7 @@ export const COPY = {
     intro_image2: "./projects/expo-2020.jpg",
     sectors_eyebrow: "Our Sectors",
     sectors_title: "Every kind of attraction, one operating discipline.",
-    sectors_text: "Theme parks, museums, brand centers and world expos each face different pressures. We bring the same rigor to all of them.",
+    sectors_text: "Theme parks, museums, brand centers, world expos and surf parks each face different pressures. We bring the same rigor to all of them.",
     academy_badge: "Our training arm",
     academy_image: "./academy-hero-v2.jpg",
     academy_title: "Training the people behind the world’s greatest experiences.",
@@ -114,7 +114,7 @@ export const COPY = {
     seo_description: "Since 1980, ProFun has advised on, trained for and managed attractions on every continent, bridging creative ambition with operational reality.",  },
   sectors: {
     head_eyebrow: "Our Sectors",
-    head_title: "Four sectors. One operating discipline.",
+    head_title: "Five sectors. One operating discipline.",
     head_text: "Theme parks, museums, brand centers and world expos each face different pressures. ProFun brings commercial and operational rigor to all of them.",
 
     seo_title: "Sectors | ProFun",
