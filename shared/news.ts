@@ -104,15 +104,6 @@ const STORIES: NewsItem[] = [
     cta: { label: "Explore Programs", to: "/services?go=programs" },
   },
   {
-    id: "merdeka", date: "Oct 2026", tag: "ProFun Academy", label: "Project Spotlight", image: "academy:news-merdeka.jpg", pos: "50% 40%",
-    title: "The View at 118: training for a landmark destination.",
-    summary: "Over 130 hours of training content for The View at 118, across three phases.",
-    body: [
-      "ProFun has developed a comprehensive training program for The View at 118, comprising over 130 hours of training content across three phases: Induction, Core Skills Development, and Role-Based On-the-Job Training.",
-      "The program covers workplace standards, guest experience excellence, operational procedures, safety awareness and practical simulations. Supported by dedicated training presentation decks and facilitator guides, it provides a structured approach to developing a competent, confident and service-focused workforce, ensuring operational readiness and consistent guest experience standards.",
-    ],
-  },
-  {
     id: "ellis-sst", date: "Jun 2026", tag: "ProFun Academy", label: "Partnership", image: "academy:news-partnership-v2.jpg",
     title: "A new partnership for the region with SST and Ellis & Associates.",
     summary: "The ProFun Academy becomes an authorized delivery partner for the Ellis portfolio of internationally recognized training and certification programs.",
@@ -275,7 +266,7 @@ export const isLogoImage = (img: string) => /logo|PROFUN-COLORED|MPF-logo|2024\/
 
 /* ── Live content from the dashboard (Sanity) ───────────────────────────── */
 const SANITY = 'https://hxe3wh04.apicdn.sanity.io/v2025-01-01/data/query/production'
-const QUERY = `*[_type == "news" && !(_id in path("drafts.**")) && defined(title)] | order(date desc) {
+const QUERY = `*[_type == "news" && !(_id in path("drafts.**")) && defined(title) && archived != true] | order(date desc) {
   _id, title, date, dateLabel, tag, label, logo, summary, body, link, cta, legacyImage, pos,
   "img": image.asset->url, "hs": image.hotspot
 }`

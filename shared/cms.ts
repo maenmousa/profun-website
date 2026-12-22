@@ -10,7 +10,7 @@ const ENDPOINT = 'https://hxe3wh04.apicdn.sanity.io/v2025-01-01/data/query/produ
 
 /* Every list document has: image (upload) + legacyImage (path from the original site) */
 const LIST = (type: string) =>
-  `"${type}": *[_type == "${type}" && !(_id in path("drafts.**"))] | order(orderRank asc) { ..., "imageUrl": image.asset->url, "imageHs": image.hotspot }`
+  `"${type}": *[_type == "${type}" && !(_id in path("drafts.**")) && archived != true] | order(orderRank asc) { ..., "imageUrl": image.asset->url, "imageHs": image.hotspot }`
 
 export const LIST_TYPES = [
   'pfTeam', 'pfFeatured', 'pfClient', 'pfClientGroup', 'pfAffiliation', 'pfStat', 'pfSector', 'pfService', 'pfCaseStudy', 'pfOffice',

@@ -1,5 +1,6 @@
 import { defineField, defineType } from 'sanity'
 import { NEWS_TAGS } from '../../shared/news'
+import { archived } from './lists'
 
 /* One story. Shows on BOTH the ProFun and the Academy News pages. */
 export const news = defineType({
@@ -7,6 +8,7 @@ export const news = defineType({
   title: 'News story',
   type: 'document',
   fields: [
+    archived,
     defineField({ name: 'title', title: 'Headline', type: 'string', validation: r => r.required().max(120) }),
     defineField({ name: 'date', title: 'Date', type: 'date', description: 'Stories are listed newest first.', validation: r => r.required() }),
     defineField({ name: 'dateLabel', title: 'Date shown on the site (optional)', type: 'string', description: 'Use when the exact day does not matter, e.g. "Nov 2026" or "Oct – Nov 2026". Leave empty to show the date above.' }),

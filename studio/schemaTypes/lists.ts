@@ -15,10 +15,13 @@ const color = defineField({ name: 'color', title: 'Accent color', type: 'string'
 const sectorList = SECTORS.map(s => ({ title: s.name, value: s.id }))
 const regionList = REGIONS.map(r => ({ title: r.name, value: r.id }))
 
+/* Hides an item from the website without deleting it. Switch off to bring it back. */
+export const archived = defineField({ name: 'archived', title: 'Archived (hidden from the website)', type: 'boolean', initialValue: false, description: 'Turn on to hide this from the website without deleting it. Turn off to bring it back.' })
+
 const list = (name: string, title: string, fields: FieldDefinition[], preview: { title: string; subtitle?: string; media?: string }) =>
   defineType({
     name, title, type: 'document',
-    fields: [...fields, orderRankField({ type: name, hidden: true })],
+    fields: [archived, ...fields, orderRankField({ type: name, hidden: true })],
     orderings: [orderRankOrdering],
     preview: { select: { title: preview.title, subtitle: preview.subtitle ?? '', media: preview.media ?? 'image' } },
   })

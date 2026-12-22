@@ -16,7 +16,7 @@ const { COPY: AC } = await import('../academy/src/copy.ts')
 
 const Q = `{
   "pages": *[_id in ["site_picker"] || _id match "pf_*" || _id match "ac_*"]{_id, seo_title, seo_description, seo_image},
-  "cases": *[_type == "pfCaseStudy" && defined(slug)]{name, slug, headline, location, body, legacyImage, image}
+  "cases": *[_type == "pfCaseStudy" && defined(slug) && archived != true]{name, slug, headline, location, body, legacyImage, image}
 }`
 let cms = { pages: [], cases: [] }
 try {
