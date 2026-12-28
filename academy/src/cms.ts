@@ -11,7 +11,7 @@ export function applyCms(c: Cms | null) {
   applyCopy('ac', COPY, c.pages)
   applyShow('ac', SHOW, SHOW_FIELDS, c.pages)
   applyCaseStudies(c.pfCaseStudy) // ProFun case studies, shown inside the Academy project cards
-  fill(TEAM, c.acTeam, r => ({ name: r.name, role: r.role ?? '', bio: r.bio ?? '', photo: rowImage(r, 800) }))
+  fill(TEAM, c.acTeam, r => { const m = r.p ?? r; return { name: m.name, role: m.role ?? '', bio: m.bio ?? '', photo: rowImage(m, 800) } })
   fill(PROJECTS, c.acProject, r => ({
     title: r.title, about: r.about ?? '', category: r.category ?? '', location: r.location ?? '', image: rowImage(r, 1200),
     ...(r.body ? { body: String(r.body).split(/\n\s*\n/).map((p: string) => p.trim()).filter(Boolean) } : {}),

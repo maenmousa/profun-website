@@ -46,17 +46,19 @@ export function SectorsGrid() {
     <section id="sectors" className="bg-[#F9F8F6] px-6 sm:px-12 py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1920px] mx-auto">
         <SectionHead eyebrow={P.home.sectors_eyebrow} title={P.home.sectors_title} side={P.home.sectors_text} />
-        <div ref={ref as React.RefObject<HTMLDivElement>} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
+        <div ref={ref as React.RefObject<HTMLDivElement>} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5 gap-4 sm:gap-5">
           {SECTORS.map((s, i) => (
             <Link
               key={s.id}
               to={`/sectors?go=${s.id}`}
-              className={`group relative block aspect-[4/5] sm:aspect-[3/4] overflow-hidden bg-[#1C1C1A] reveal reveal-delay-${i + 1} ${inView ? 'visible' : ''}`}
+              className={`group relative flex flex-col justify-end min-h-[440px] sm:min-h-[480px] overflow-hidden bg-[#1C1C1A] reveal reveal-delay-${i + 1} ${inView ? 'visible' : ''} ${
+                /* 5 cards: 2 per row on tablets (last one full width), 3 + 2 on laptops, one row on wide screens. Cards grow with their text, so nothing is cut off. */
+                i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${i === SECTORS.length - 1 && SECTORS.length % 2 === 1 ? 'sm:col-span-2 lg:col-span-3' : ''} xl:col-span-1`}
             >
               <img src={s.cover} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-[1.06]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
               <span className="absolute top-0 left-0 right-0 h-1" style={{ background: s.color }} aria-hidden="true" />
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+              <div className="relative p-6 sm:p-8 xl:p-6 2xl:p-8">
                 <p className="text-[14px] font-medium text-white/70 mb-2">{s.projects.length} featured projects</p>
                 <h3 className="font-serif text-[clamp(24px,2vw,30px)] text-white leading-tight mb-3">{s.name}</h3>
                 <p className="text-[16px] text-white/80 font-light leading-snug mb-5">{s.lead}</p>

@@ -9,8 +9,12 @@ import { wpLocal } from './wp'
 const ENDPOINT = 'https://hxe3wh04.apicdn.sanity.io/v2025-01-01/data/query/production'
 
 /* Every list document has: image (upload) + legacyImage (path from the original site) */
+/* Academy team entries point at a ProFun team member, so name, title, bio and photo are kept in one place */
+const EXTRA: Partial<Record<string, string>> = {
+  acTeam: `, "p": person->{ name, role, bio, legacyImage, "imageUrl": image.asset->url, "imageHs": image.hotspot }`,
+}
 const LIST = (type: string) =>
-  `"${type}": *[_type == "${type}" && !(_id in path("drafts.**")) && archived != true] | order(orderRank asc) { ..., "imageUrl": image.asset->url, "imageHs": image.hotspot }`
+  `"${type}": *[_type == "${type}" && !(_id in path("drafts.**")) && archived != true] | order(orderRank asc) { ..., "imageUrl": image.asset->url, "imageHs": image.hotspot${EXTRA[type] ?? ''} }`
 
 export const LIST_TYPES = [
   'pfTeam', 'pfFeatured', 'pfClient', 'pfClientGroup', 'pfAffiliation', 'pfStat', 'pfSector', 'pfService', 'pfCaseStudy', 'pfOffice',

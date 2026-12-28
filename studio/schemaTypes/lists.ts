@@ -70,7 +70,11 @@ export const pfAffiliation = list('pfAffiliation', 'ProFun affiliation', logoRow
 export const pfStat = list('pfStat', 'ProFun key number', stat, { title: 'label', subtitle: 'suffix' })
 
 /* ── Academy ── */
-export const acTeam = list('acTeam', 'Academy team member', person, { title: 'name', subtitle: 'role' })
+/* Academy team: each entry points at a ProFun team member, so edits there show on both sites */
+export const acTeam = list('acTeam', 'Academy team member', [
+  defineField({ name: 'person', title: 'Team member', type: 'reference', to: [{ type: 'pfTeam' }], description: 'Pick the person from the ProFun team. Their name, title, bio and photo come from there, so edit them in ProFun > Team.', validation: req }),
+  ...person.map(f => ({ ...f, hidden: true, validation: undefined })),
+], { title: 'person.name', subtitle: 'person.role', media: 'person.image' })
 export const acProject = list('acProject', 'Academy project', [
   defineField({ name: 'title', title: 'Project name', type: 'string', validation: req }),
   defineField({ name: 'category', title: 'Category', type: 'string', options: { list: ['Commercial Attraction', 'Leisure Destination', 'Mixed-Use Destination', 'Science & Culture', 'Brand Experience', 'Expositions & Mega-Events'] } }),
