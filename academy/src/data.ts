@@ -26,7 +26,7 @@ export const TEAM: { name: string; photo: string; role: string; bio: string }[] 
     name: 'Ryan Phillips',
     photo: './team-ryan-phillips-v4.jpg',
     role: 'Head of the ProFun Academy',
-    bio: 'Ryan oversees program management and client delivery, with a focus on learning systems design and regional business development across ProFun\'s international portfolio.',
+    bio: 'Ryan leads the ProFun Academy, having served as General Manager of Grand Hyatt Dubai Waterpark for ProFun from pre-opening through operation. Before ProFun, he spent nine years as Director of Operations at SST Worldwide, where he led the team that achieved ISO 17024 accreditation and oversaw the certification of more than 4,000 people across 45+ countries. Ryan chairs the Regional Advisory Board of IAAPA MENA’s Safety & Security committee and was named one of blooloop’s 50 Theme Park Influencers in 2026.',
   },
   {
     name: 'Ludwig Louw',
@@ -44,7 +44,7 @@ export const TEAM: { name: string; photo: string; role: string; bio: string }[] 
     name: 'Ron Merriman',
     photo: './team-ron-merriman-v5.jpg',
     role: 'Senior Vice President',
-    bio: 'Ron has been with ProFun since 2010 and is Senior Vice President. He holds an MBA in Corporate Strategy and Operational Management from UC Berkeley. Ron opened and ran ProFun’s Shanghai office as General Manager before becoming Vice President of Strategy. He has delivered strategic and operational planning for clients such as Chimelong Group, New World Development, KOP Entertainment and the Harbin International Snow & Ice Festival, and for IP-licensed projects with Hasbro, the NBA, Discovery Communications, SONY and Ripley’s.',
+    bio: 'Ron has been with ProFun since 2010 and is Senior Vice President of Strategy, having previously led ProFun’s China office as General Manager. He holds an MBA from UC Berkeley’s Haas School of Business and was a Strategy Senior Manager at Accenture. Ron led the team that opened and operated the China Mobile / China Telecom pavilion at Expo 2010 Shanghai, and has delivered strategic and operational planning for Qiddiya, Chimelong Ocean Kingdom, OCT’s Happy Valley parks and Ocean Park Hong Kong, as well as IP projects with Hasbro, the NBA and SONY. He is a founding Asia-Pacific Board Member of the Themed Entertainment Association and a faculty instructor for IAAPA’s Institute for Attraction Managers.',
   },
   {
     name: 'Chris van der Merwe',
@@ -92,7 +92,7 @@ export const TEAM: { name: string; photo: string; role: string; bio: string }[] 
     name: 'Jhumur Jha',
     photo: './team-jhumur-jha-v4.jpg',
     role: 'QHSE Senior Associate',
-    bio: 'Jhumur is an experienced safety and security manager for high-profile events and openings, including the G20 at The Suryaa in New Delhi, Rixos Qetaifan and Meryal Waterpark in Qatar, and Desert Falls Water & Adventure Park.',
+    bio: 'Jhumur is a safety, security and sustainability specialist with a Master’s in Microbiology. Before joining ProFun in 2024, she held safety and security leadership roles at The Suryaa New Delhi, Rixos Qetaifan Island North and Hilton Salwa Beach Resort & Villas. Her work includes establishing HSE, security, medical and food safety systems on the pre-opening team at Meryal Waterpark, supporting the opening of Desert Falls Water & Adventure Park, and coordinating security for the G20 Summit 2023 at The Suryaa New Delhi.',
   },
   {
     name: 'Joann Reyes',
